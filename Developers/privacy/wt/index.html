@@ -1,34 +1,53 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WT — Política de privacidad · Privacy Policy · プライバシーポリシー</title>
 <meta name="description" content="Política de privacidad de WT, el walkie-talkie P2P de gK1wi Developers.">
-<style>
-:root{color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:#0f1012;color:#ece8e4;font:16px/1.65 "Segoe UI",system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif}
-main{max-width:760px;margin:0 auto;padding:48px 22px 80px}
-header{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-header b{font-size:22px;letter-spacing:.5px}
-header span{color:#8e959e;font-size:14px}
-nav{display:flex;gap:8px;margin:18px 0 34px}
-nav a{color:#ece8e4;text-decoration:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);padding:6px 14px;border-radius:999px;font-size:14px}
-nav a:hover{border-color:#ff7a1a}
-section{border-top:1px solid rgba(255,255,255,.09);padding-top:26px;margin-top:34px}
-h1{font-size:28px;margin:0 0 4px}
-h2{font-size:17px;margin:26px 0 6px;color:#ffa45c}
-p,li{color:#cfcac5}
-ul{padding-left:20px}
-small{color:#8e959e}
-a{color:#ffa45c}
-</style>
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#070707">
+<script>try{var t=localStorage.getItem("gk-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;document.querySelector("meta[name=theme-color]").content=t==="light"?"#f5f5f3":"#070707"}}catch(e){}</script>
+<link rel="canonical" href="https://developers.gk1wi.com/privacy/wt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gK1wi Developers">
+<meta property="og:url" content="https://developers.gk1wi.com/privacy/wt/">
+<meta property="og:title" content="WT — Política de privacidad · Privacy Policy · プライバシーポリシー">
+<meta property="og:description" content="Política de privacidad de WT, el walkie-talkie P2P de gK1wi Developers.">
+<meta property="og:image" content="https://developers.gk1wi.com/og-image.png">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/kiwi-logo.css?v=4.0.0">
+<link rel="stylesheet" href="../../assets/site.css?v=4.0.0">
 </head>
-<body>
+<body class="legal">
+<div class="grain" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+<div id="bar" aria-hidden="true"></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="../../" class="brand" id="brand" aria-label="gK1wi Developers"><span class="brand-logo" id="gkLogoWrap"><span id="gkLogo" class="logoShape"></span></span><span class="bt">Developers</span></a>
+    <div class="tools">
+      <button class="pill ghost theme" id="theme" type="button" aria-label="Cambiar a modo claro"><i></i></button>
+    </div>
+  </div>
+</header>
+
 <main>
-<header><b>WT</b><span>gK1wi Developers</span></header>
-<nav><a href="#es">Español</a><a href="#en">English</a><a href="#ja">日本語</a></nav>
+  <article class="doc up" style="--d:.1s">
+    <p class="kicker">gK1wi Developers</p>
+    <h1>WT</h1>
+    <span class="updated">Privacidad · Privacy · プライバシー</span>
+    <nav class="langs" aria-label="Idioma / Language / 言語">
+      <a class="pill ghost" href="#es" lang="es">Español</a>
+      <a class="pill ghost" href="#en" lang="en">English</a>
+      <a class="pill ghost" href="#ja" lang="ja">日本語</a>
+    </nav>
 
 <section id="es" lang="es">
 <h1>Política de privacidad de WT</h1>
@@ -131,6 +150,17 @@ a{color:#ffa45c}
 <h2>お問い合わせ</h2>
 <p>gK1wi Developers · <a href="mailto:contact@gk1wi.com">contact@gk1wi.com</a> · <a href="https://developers.gk1wi.com">developers.gk1wi.com</a></p>
 </section>
+  </article>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> gK1wi Developers · <span class="ver" id="ver">v4.0.0</span></span>
+    <span><a href="../">Privacidad y legal</a><a href="../../">developers.gk1wi.com</a></span>
+  </div>
+</footer>
+
+<script src="../../assets/site.js?v=4.0.0"></script>
+<script src="../../assets/kiwi-logo.js?v=4.0.0"></script>
 </body>
 </html>

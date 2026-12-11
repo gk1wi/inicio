@@ -2,6 +2,7 @@
 window.GK = (() => {
   /* ============ EDITA AQUÍ TUS DATOS ============ */
   const CONFIG = {
+    version:  "4.0.0",                         // versión del sitio (se muestra en el pie de página)
     empresa:  "gK1wi Developers",
     nombre:   "Irving Pardo Canales",
     whatsapp: "14804658632",                    // solo números, con lada
@@ -63,6 +64,12 @@ window.GK = (() => {
   } else rv.forEach(el => el.classList.add("in"));
 
   const yr = $("yr"); if (yr) yr.textContent = new Date().getFullYear();
+  const ver = $("ver"); if (ver) ver.textContent = "v" + CONFIG.version;
+
+  /* barra de avance de lectura (páginas legales) */
+  const bar = $("bar");
+  if (bar) { const f = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")"; };
+    addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); f(); }
 
   return { CONFIG, i18n, get lang() { return lang; }, t: k => dict[lang][k] };
 })();
