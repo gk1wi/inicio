@@ -2,12 +2,12 @@
 window.GK = (() => {
   /* ============ EDITA AQUÍ TUS DATOS ============ */
   const CONFIG = {
-    version:  "4.2.0",                         // versión del sitio (se muestra en el pie de página)
+    version:  "4.2.1",                         // versión del sitio (se muestra en el pie de página)
     empresa:  "gK1wi Developers",
     nombre:   "Irving Pardo Canales",
     correo:   "developers@gk1wi.com",
     apiContacto: "https://developers.gk1wi.com/api/contacto",  // Cloudflare Worker (ruta) que envía el formulario
-    turnstile: "",                              // Site Key de Cloudflare Turnstile (anti-spam). Vacío = desactivado
+    turnstile: "0x4AAAAAAGrefhyOHMSAOJhr",                              // Site Key de Cloudflare Turnstile (anti-spam). Vacío = desactivado
     urlSitio: "https://developers.gk1wi.com"    // el QR apunta a urlSitio + /contacto/
   };
 
