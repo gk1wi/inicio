@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/kiwi-logo.css?v=4.1.2">
-<link rel="stylesheet" href="../assets/site.css?v=4.1.2">
+<link rel="stylesheet" href="../assets/kiwi-logo.css?v=4.2.0">
+<link rel="stylesheet" href="../assets/site.css?v=4.2.0">
 </head>
 <body class="contact">
 <div class="grain" aria-hidden="true"></div>
@@ -55,8 +55,19 @@
           <input class="input" id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required data-i18n-ph="f.nameph" placeholder="Nombre y apellido">
         </div>
         <div class="field">
+          <label for="pais" data-i18n="f.country">¿En qué país necesitas el servicio?</label>
+          <div class="sel"><select class="input" id="pais" name="pais" required></select></div>
+        </div>
+        <div class="field">
           <label for="telefono" data-i18n="f.tel">Tu WhatsApp</label>
-          <input class="input" id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required data-i18n-ph="f.telph" placeholder="Ej. 771 123 4567">
+          <div class="tel">
+            <div class="cc" title="Lada">
+              <span id="ccTxt">+52</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+              <select id="telPais" aria-label="Lada del país"></select>
+            </div>
+            <input class="input" id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" required data-i18n-ph="f.telph" placeholder="Número a 10 dígitos">
+          </div>
+          <p class="help" id="telHelp"></p>
         </div>
         <div class="field">
           <label for="correo" data-i18n="f.mail2">Tu correo <span class="mute">(opcional)</span></label>
@@ -76,6 +87,7 @@
           <textarea class="input" id="msg" name="msg" maxlength="1500" data-i18n-ph="f.msgph" placeholder="Ej. Tengo una tienda y quiero controlar mis ventas."></textarea>
         </div>
         <div class="hp" aria-hidden="true"><label>Web <input type="text" name="web" id="web" tabindex="-1" autocomplete="off"></label></div>
+        <div id="ts" class="ts"></div>
         <div class="actions">
           <button class="btn solid block" type="submit" id="send">
             <span class="spin" aria-hidden="true"></span>
@@ -83,7 +95,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
           <p class="hint" id="hint" role="status" aria-live="polite"></p>
-          <p class="or"><span data-i18n="f.or">¿Prefieres escribirnos ahora?</span> <a href="#" id="waLink" target="_blank" rel="noopener" data-i18n="f.wa">Abrir WhatsApp</a></p>
+          <p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/></svg><span data-i18n="f.safe">Tus datos solo se usan para contactarte.</span> <a href="../privacy/" data-i18n="f.priv">Privacidad</a></p>
         </div>
       </form>
 
@@ -106,12 +118,13 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> gK1wi Developers · <span class="ver" id="ver">v4.1.2</span></span>
+    <span>© <span id="yr"></span> gK1wi Developers · <span class="ver" id="ver">v4.2.0</span></span>
     <span><a href="../privacy/" data-i18n="foot.priv">Privacidad y legal</a></span>
   </div>
 </footer>
 
-<script src="../assets/site.js?v=4.1.2"></script>
+<script src="../assets/paises.js?v=4.2.0"></script>
+<script src="../assets/site.js?v=4.2.0"></script>
 <script>
 GK.i18n({
   es: {
@@ -120,23 +133,25 @@ GK.i18n({
     "c.h": "Hablemos de tu <em>proyecto.</em>",
     "c.p": "Déjanos tus datos y te contactamos personalmente. Toma menos de un minuto.",
     "f.name": "Tu nombre", "f.nameph": "Nombre y apellido",
+    "f.country": "¿En qué país necesitas el servicio?",
+    "f.tel": "Tu WhatsApp", "f.telph": "Tu número",
+    "f.mail2": "Tu correo <span class=\"mute\">(opcional)</span>", "f.mailph": "tucorreo@ejemplo.com",
     "f.need": "¿Qué necesitas?",
     o1: "Un sistema para mi negocio", o2: "Una aplicación", o3: "Una página web", o4: "Otra cosa",
     "f.msg": "Cuéntanos un poco <span class=\"mute\">(opcional)</span>",
     "f.msgph": "Ej. Tengo una tienda y quiero controlar mis ventas.",
-    "f.tel": "Tu WhatsApp", "f.telph": "Ej. 771 123 4567",
-    "f.mail2": "Tu correo <span class=\"mute\">(opcional)</span>", "f.mailph": "tucorreo@ejemplo.com",
-    "f.send": "Enviar solicitud", "f.or": "¿Prefieres escribirnos ahora?", "f.wa": "Abrir WhatsApp",
-    "d.home": "Conocer gK1wi Developers",
-    sending: "Enviando…", errTel: "Escribe un WhatsApp o teléfono válido.", errMail: "Revisa tu correo.",
-    errSend: "No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp.",
-    doneT: n => `¡Listo, ${n}!`,
-    doneP: () => "Recibimos tu solicitud. Te contactaremos muy pronto por WhatsApp.",
-    "c.alt": "¿Quieres conocernos primero?", "c.go": "Conocer gK1wi Developers",
+    "f.send": "Enviar solicitud", "f.safe": "Tus datos solo se usan para contactarte.", "f.priv": "Privacidad",
+    "c.alt": "¿Quieres conocernos primero?", "c.go": "Conocer gK1wi Developers", "d.home": "Conocer gK1wi Developers",
     "foot.priv": "Privacidad y legal",
-    errName: "Escribe tu nombre para continuar.", errNeed: "Elige qué necesitas.",
-    subject: "Nuevo proyecto",
-    msg: (n, need, m) => `Hola, soy ${n}. Me interesa: ${need}.` + (m ? `\n\n${m}` : "") + `\n\n(Enviado desde developers.gk1wi.com)`
+    telHelp: (p, n) => `${p}: número a ${n} dígitos, sin la lada.`,
+    errName: "Escribe tu nombre para continuar.", errCountry: "Elige el país.",
+    errTel: (p, n) => `Revisa tu número: para ${p} debe tener ${n} dígitos, sin la lada.`,
+    errMail: "Revisa tu correo.", errNeed: "Elige qué necesitas.",
+    errBot: "Estamos verificando que eres una persona. Intenta de nuevo en un momento.",
+    errRate: "Ya recibimos varias solicitudes desde tu conexión. Intenta más tarde.",
+    errSend: "No pudimos enviar tu solicitud. Intenta de nuevo en un momento o escríbenos a developers@gk1wi.com.",
+    doneT: n => `¡Listo, ${n}!`,
+    doneP: () => "Recibimos tu solicitud. Te contactaremos muy pronto por WhatsApp."
   },
   en: {
     title: "Contact | gK1wi Developers",
@@ -144,79 +159,144 @@ GK.i18n({
     "c.h": "Let's talk about your <em>project.</em>",
     "c.p": "Leave your details and we'll reach out personally. It takes less than a minute.",
     "f.name": "Your name", "f.nameph": "First and last name",
+    "f.country": "Which country do you need the service in?",
+    "f.tel": "Your WhatsApp", "f.telph": "Your number",
+    "f.mail2": "Your email <span class=\"mute\">(optional)</span>", "f.mailph": "you@example.com",
     "f.need": "What do you need?",
     o1: "A system for my business", o2: "An app", o3: "A website", o4: "Something else",
     "f.msg": "Tell us a little <span class=\"mute\">(optional)</span>",
     "f.msgph": "E.g. I have a store and want to keep track of my sales.",
-    "f.tel": "Your WhatsApp", "f.telph": "E.g. +1 480 123 4567",
-    "f.mail2": "Your email <span class=\"mute\">(optional)</span>", "f.mailph": "you@example.com",
-    "f.send": "Send request", "f.or": "Rather talk now?", "f.wa": "Open WhatsApp",
-    "d.home": "Discover gK1wi Developers",
-    sending: "Sending…", errTel: "Please enter a valid WhatsApp or phone number.", errMail: "Please check your email.",
-    errSend: "We couldn't send your request. Please try again or message us on WhatsApp.",
-    doneT: n => `All set, ${n}!`,
-    doneP: () => "We received your request. We'll reach out very soon on WhatsApp.",
-    "c.alt": "Want to know us first?", "c.go": "Discover gK1wi Developers",
+    "f.send": "Send request", "f.safe": "Your details are only used to contact you.", "f.priv": "Privacy",
+    "c.alt": "Want to know us first?", "c.go": "Discover gK1wi Developers", "d.home": "Discover gK1wi Developers",
     "foot.priv": "Privacy & legal",
-    errName: "Please enter your name.", errNeed: "Choose what you need.",
-    subject: "New project",
-    msg: (n, need, m) => `Hi, I'm ${n}. I'm interested in: ${need}.` + (m ? `\n\n${m}` : "") + `\n\n(Sent from developers.gk1wi.com)`
+    telHelp: (p, n) => `${p}: ${n}-digit number, without the country code.`,
+    errName: "Please enter your name.", errCountry: "Please choose a country.",
+    errTel: (p, n) => `Check your number: for ${p} it must have ${n} digits, without the country code.`,
+    errMail: "Please check your email.", errNeed: "Choose what you need.",
+    errBot: "We're checking that you're a person. Please try again in a moment.",
+    errRate: "We've already received several requests from your connection. Please try later.",
+    errSend: "We couldn't send your request. Please try again in a moment or email us at developers@gk1wi.com.",
+    doneT: n => `All set, ${n}!`,
+    doneP: () => "We received your request. We'll reach out very soon on WhatsApp."
   }
 });
 
 (() => {
-  const $ = id => document.getElementById(id), opts = $("opts"), hint = $("hint"), form = $("form"), send = $("send");
+  const $ = id => document.getElementById(id), P = window.GK_PAISES;
+  const form = $("form"), send = $("send"), hint = $("hint"), opts = $("opts");
+  const selPais = $("pais"), selTel = $("telPais"), tel = $("telefono");
   const t0 = Date.now();
-  const err = (k, el) => { hint.textContent = GK.t(k); if (el) el.focus(); };
+  let telManual = false;
+
+  /* ---------- países (nombres en el idioma de la página) ---------- */
+  const TOP = ["MX", "US", "CA", "ES", "CO", "AR", "CL", "PE", "GT"];
+  function detectar() {
+    const ls = navigator.languages || [navigator.language || ""];
+    for (const l of ls) { const r = (l.split("-")[1] || "").toUpperCase(); if (P.by[r]) return r; }
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    if (/^America\/(Mexico_City|Monterrey|Merida|Cancun|Chihuahua|Ciudad_Juarez|Hermosillo|Mazatlan|Tijuana|Matamoros|Ojinaga|Bahia_Banderas)$/.test(tz)) return "MX";
+    return GK.lang === "en" ? "US" : "MX";
+  }
+  const nombrePais = (() => { let dn = null, l = null;
+    return iso => { if (l !== GK.lang) { l = GK.lang; try { dn = new Intl.DisplayNames([l], { type: "region" }); } catch (e) { dn = null; } }
+      try { return (dn && dn.of(iso)) || iso; } catch (e) { return iso; } }; })();
+  function llenar() {
+    const keep = selPais.value || detectar(), keepTel = selTel.value || keep;
+    const all = P.list.filter(p => nombrePais(p.iso) !== p.iso || TOP.includes(p.iso))
+      .sort((a, b) => nombrePais(a.iso).localeCompare(nombrePais(b.iso), GK.lang));
+    const opt = (p, cc) => `<option value="${p.iso}">${nombrePais(p.iso)}${cc ? " (+" + p.cc + ")" : ""}</option>`;
+    const top = TOP.map(i => P.by[i]);
+    selPais.innerHTML = top.map(p => opt(p)).join("") + '<option disabled>──────────</option>' + all.map(p => opt(p)).join("");
+    selTel.innerHTML = top.map(p => opt(p, 1)).join("") + '<option disabled>──────────</option>' + all.map(p => opt(p, 1)).join("");
+    selPais.value = keep; selTel.value = keepTel; pintarTel();
+  }
+  function pintarTel() {
+    const p = P.by[selTel.value]; if (!p) return;
+    $("ccTxt").textContent = "+" + p.cc;
+    const n = p.lens.length === 1 ? String(p.lens[0]) : p.lens[0] + "–" + p.lens[p.lens.length - 1];
+    $("telHelp").textContent = GK.t("telHelp")(nombrePais(p.iso), n);
+  }
+  selPais.addEventListener("change", () => { if (!telManual) { selTel.value = selPais.value; pintarTel(); } hint.textContent = ""; });
+  selTel.addEventListener("change", () => { telManual = true; pintarTel(); tel.focus(); });
+  document.addEventListener("gk:lang", llenar);
+  llenar();
+
+  /* ---------- opciones ---------- */
   opts.addEventListener("click", e => {
     const b = e.target.closest(".opt"); if (!b) return;
     opts.querySelectorAll(".opt").forEach(o => o.setAttribute("aria-pressed", o === b));
     hint.textContent = "";
   });
-  form.addEventListener("input", () => hint.textContent = "");
+  form.addEventListener("input", () => { hint.textContent = ""; tel.removeAttribute("aria-invalid"); });
 
-  const datos = () => ({
-    nombre: $("nombre").value.trim(), telefono: $("telefono").value.trim(), correo: $("correo").value.trim(),
-    necesidad: (opts.querySelector("[aria-pressed=true]") || {}).textContent?.trim() || "", mensaje: $("msg").value.trim()
-  });
+  /* ---------- verificación anti-bots (Cloudflare Turnstile) ---------- */
+  let tsToken = "", tsWait = [], tsId = null;
+  const tsKey = GK.CONFIG.turnstile;
+  if (tsKey) {
+    window.gkTs = () => {
+      tsId = turnstile.render("#ts", {
+        sitekey: tsKey, appearance: "interaction-only", action: "contacto",
+        theme: document.documentElement.dataset.theme === "light" ? "light" : "dark",
+        language: GK.lang,
+        callback: t => { tsToken = t; tsWait.splice(0).forEach(f => f(t)); },
+        "expired-callback": () => { tsToken = ""; },
+        "error-callback": () => { tsToken = ""; }
+      });
+    };
+    const sc = document.createElement("script");
+    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=gkTs";
+    sc.async = true; sc.defer = true; document.head.appendChild(sc);
+  }
+  const token = () => !tsKey ? Promise.resolve("") : tsToken ? Promise.resolve(tsToken)
+    : new Promise(res => { tsWait.push(res); setTimeout(() => res(""), 12000); });
+
+  /* ---------- validar y enviar ---------- */
+  const err = (msg, el) => { hint.textContent = msg; if (el) { el.focus(); if (el === tel) tel.setAttribute("aria-invalid", "true"); } return false; };
+  function datos() {
+    return {
+      nombre: $("nombre").value.trim(), pais: selPais.value, telPais: selTel.value,
+      telefono: P.local(selTel.value, tel.value), correo: $("correo").value.trim(),
+      necesidad: (opts.querySelector("[aria-pressed=true]") || {}).textContent?.trim() || "",
+      mensaje: $("msg").value.trim()
+    };
+  }
   function validar(d) {
-    if (d.nombre.length < 2) return err("errName", $("nombre")), false;
-    const dig = d.telefono.replace(/\D/g, "");
-    if (dig.length < 8 || dig.length > 15) return err("errTel", $("telefono")), false;
-    if (d.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.correo)) return err("errMail", $("correo")), false;
-    if (!d.necesidad) return err("errNeed"), false;
+    if (d.nombre.length < 2 || !/\p{L}/u.test(d.nombre)) return err(GK.t("errName"), $("nombre"));
+    if (!P.by[d.pais]) return err(GK.t("errCountry"), selPais);
+    if (!P.valid(d.telPais, d.telefono)) {
+      const p = P.by[d.telPais], n = p.lens.length === 1 ? p.lens[0] : p.lens[0] + "–" + p.lens[p.lens.length - 1];
+      return err(GK.t("errTel")(nombrePais(d.telPais), n), tel);
+    }
+    if (d.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.correo)) return err(GK.t("errMail"), $("correo"));
+    if (!d.necesidad) return err(GK.t("errNeed"));
     return true;
   }
-  /* WhatsApp directo (opción secundaria y respaldo si falla el envío) */
-  function waUrl() {
-    const d = datos();
-    const m = d.nombre && d.necesidad ? GK.t("msg")(d.nombre, d.necesidad.toLowerCase(), d.mensaje) : (GK.lang === "en" ? "Hi! I'd like information about your services." : "¡Hola! Me gustaría información sobre sus servicios.");
-    return "https://wa.me/" + GK.CONFIG.whatsapp + "?text=" + encodeURIComponent(m);
-  }
-  $("waLink").addEventListener("click", e => { e.currentTarget.href = waUrl(); });
-
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const d = datos(); if (!validar(d)) return;
     send.classList.add("busy"); send.disabled = true; hint.textContent = "";
     try {
+      const ts = await token();
+      if (tsKey && !ts) throw new Error("bot");
       const r = await fetch(GK.CONFIG.apiContacto, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...d, lang: GK.lang, web: $("web").value, t: t0 })
+        body: JSON.stringify({ ...d, lang: GK.lang, web: $("web").value, t: t0, ts })
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.error || r.status);
       $("doneTitle").textContent = GK.t("doneT")(d.nombre.split(" ")[0]);
-      $("doneText").textContent = GK.t("doneP")(!!d.correo);
+      $("doneText").textContent = GK.t("doneP")();
       form.hidden = true; document.querySelectorAll(".c-card > h1, .c-card > .lead, .c-card > .alt").forEach(el => el.hidden = true);
       $("done").hidden = false; requestAnimationFrame(() => $("done").classList.add("in"));
       $("done").focus({ preventScroll: true }); scrollTo({ top: 0, behavior: "smooth" });
     } catch (x) {
-      err("errSend");
+      const m = String(x.message);
+      hint.textContent = GK.t(m === "bot" || m === "verificacion" ? "errBot" : m === "rate" ? "errRate" : "errSend");
+      if (tsKey && window.turnstile && tsId !== null) { tsToken = ""; turnstile.reset(tsId); }
     } finally { send.classList.remove("busy"); send.disabled = false; }
   });
 })();
 </script>
-<script src="../assets/kiwi-logo.js?v=4.1.2"></script>
+<script src="../assets/kiwi-logo.js?v=4.2.0"></script>
 </body>
 </html>

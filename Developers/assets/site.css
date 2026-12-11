@@ -23,7 +23,7 @@ html.lock{overflow:hidden}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:400;font-size:1rem;line-height:1.6;font-feature-settings:'cv11','ss01';transition:background .5s,color .5s;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-text-size-adjust:100%;overflow-x:hidden;min-height:100vh;min-height:100dvh}
 a{color:inherit;text-decoration:none}
-button,input,textarea{font:inherit;color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer}
 :focus-visible{outline:1.5px solid var(--fg);outline-offset:4px;border-radius:8px}
 ::selection{background:var(--fg);color:var(--bg)}
@@ -240,6 +240,26 @@ html[lang=es] .doc [data-lang=es],html[lang=en] .doc [data-lang=en]{display:bloc
 .done.in .check circle{animation:draw .9s var(--ease) .1s forwards}
 .done.in .check path{animation:draw .6s var(--ease) .6s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
+
+/* país y lada */
+.sel{position:relative}
+.sel::after{content:"";position:absolute;right:1.1rem;top:50%;width:8px;height:8px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+select.input{padding-right:2.6rem;cursor:pointer;text-overflow:ellipsis}
+select.input option{background:var(--bg);color:var(--fg)}
+.tel{display:flex;gap:.5rem}
+.tel .input{flex:1;min-width:0}
+.cc{position:relative;flex:none;display:flex;align-items:center;gap:.35rem;padding:0 .85rem 0 1rem;border:1px solid var(--line);border-radius:16px;background:var(--card);font-size:max(16px,1.02rem);font-variant-numeric:tabular-nums;transition:border-color .3s}
+.cc svg{width:16px;height:16px;color:var(--mute)}
+.cc select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.cc:focus-within{border-color:var(--fg)}
+.help{font-size:.85rem;color:var(--dim);margin-top:.55rem}
+.input[aria-invalid=true]{border-color:var(--err)}
+.ts{display:flex;justify-content:center}
+.ts:empty{display:none}
+.safe{display:flex;align-items:center;justify-content:center;gap:.45rem;flex-wrap:wrap;font-size:.84rem;color:var(--dim);text-align:center}
+.safe svg{width:15px;height:15px;flex:none}
+.safe a{color:var(--mute);border-bottom:1px solid var(--line2)}
+.safe a:hover{color:var(--fg)}
 
 /* responsivo */
 @media(max-width:1024px){
