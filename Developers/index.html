@@ -1,1410 +1,219 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>gK1wi Developers | Desarrollo de software</title>
-<meta name="description" content="gK1wi Developers es un estudio de desarrollo de software: apps de escritorio y móviles, plataformas web y en la nube, sistemas empresariales, IA, multimedia y videojuegos, para clientes en cualquier país.">
-<meta name="theme-color" content="#000000">
-<meta property="og:title" content="gK1wi Developers | Desarrollo de software">
-<meta property="og:description" content="Software sin límites, para el universo. Escritorio, móvil, web, nube, IA, multimedia y videojuegos.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzIDIwLjgwKSBzY2FsZSgwLjQ2NzcpIHRyYW5zbGF0ZSgtNDMuMSAtMTE1LjUpIj48cGF0aCBkPSJtIDEyNy45NzI4OCwxMjAuNDAyMTIgYyAtMy4xMTA4OSwtMC4xNjg2NiAtNi4zMzQ5NywwLjE2ODMzIC05LjI3NjE3LDAuODQyOTcgLTMuMTEwODgsMC42NzQ2MyAtNi4xMDg5NCwxLjkxMTQyIC04LjY1NDIsMy43MTA0NCAtMC44NDg0MiwwLjU2MjIgLTIuNjAxNzcsMS42MzAzNiAtMi45OTc3LDIuNTg2MDkgLTAuNTA5MDUsMS4zNDkyNiAwLjM5NjI5LDEyLjY0OTcyIDEuMTg4MTUsMTYuNTI4ODcgMC42Nzg3MywzLjM3MzE2IDEuNjk2NjYsNi44MDIwNyAzLjIyMzgyLDkuOTUwMzYgMS4yNDQzNSwyLjY0MjMxIDMuNTYzMjcsNS43MzQ3NCA2LjczMDcyLDYuMzUzMTUgMS40NzA2LDAuMjgxMSAzLjExMDkzLDAuNDQ5MzQgNC42MzgxLDAuNTA1NTYgMS42NDAyOCwwIDQuNTgxNDcsMC4xNjg4OCA1Ljc2OTI2LC0xLjE4MDM4IDEuMDc0NjYsLTEuMTgwNjIgMS43NTM2LC0yLjg2NzMxIDIuNTQ1NDYsLTQuMjE2NTcgMC4zMzkzNywtMC41MDU5OCAxLjY5NjYsLTAuNDQ5NzEgMS43NTMxNiwwLjE2ODcxIDAuMDU2NiwxLjI5MzA0IDAuMzM5MjksMi44MTA4NSAwLjM5NTg1LDQuMTAzOSAwLjA1NjUsMC40NDk3NSAwLjQ1MjQsMC44NDM3MiAwLjk2MTQ2LDAuNzg3NSAyLjQ4ODcxLC0wLjIyNDg4IDUuMjAzOSwtMC45NTYwMiA2LjYxNzk0LC0yLjg2NzQ4IDEuNDE0MDQsLTEuNzk5MDIgMi4zNzUzNSwtNi4wMTUyMiAzLjA1NDEsLTguNzY5OTggMC45NjE1NCwtNC4yMTY0NSAxLjY5Njg2LC04LjQ4OTUxIDIuMDM2MjMsLTEyLjgxODQgMC4yODI4MSwtMi44MTA5NyAwLjU2NjAxLC01Ljk1ODg1IDAuMDU3LC04LjgyNjAzIC0wLjE2OTY5LC0xLjAxMTk1IC0wLjk2MTkzLC0xLjc0MyAtMS45MjM0OCwtMS45Njc4OCAtMi44ODQ2MywtMC42MTg0MSAtNS43MTI1OSwtMS4yMzY4MiAtOC41OTcyMiwtMS44NTUyMyAtMC41NjU2MiwtMC4xMTI0NCAtMS4wNzQ4MSwwLjI4MTM1IC0xLjA3NDgxLDAuODQzNTQgbCAtMC4yODI1MSwxMS42OTM1IGMgMCwwLjE2ODY2IDAuMDU2MiwwLjI4MTAyIDAuMTEyNzgsMC4zOTM0NiAxLjQxNDA0LDIuODY3MTggMi42NTg4OCw1Ljg0NjgxIDMuNTYzODUsOC44ODI2NSAwLjE2OTY5LDAuNjE4NDEgLTEuNjk3MjIsMC4zMzcyMiAtMS45MjM0NiwtMC4zMzc0MiAtMC41NjU2MiwtMS45Njc2NyAtMS4zNTcxNSwtMy45MzUgLTIuMTQ5MDEsLTUuODQ2NDUgLTAuMTEzMTMsLTAuMTY4NjYgLTAuMjgyOTEsLTAuMTY4NjYgLTAuMzM5NDcsMCAtMS4wMTgxMSwyLjkyMzQgLTIuNjU4NCw1LjUwOTA0IC00LjQ2ODM3LDguMDk1MTMgLTAuMzM5MzcsMC41MDU5NyAtMi4xNDkyNiwtMC4xNjg1IC0xLjY5Njc3LC0wLjc4NjkxIDIuMjA1OSwtMy4yNjA3MyA0LjE4NTY5LC02LjUyMTcyIDQuOTc3NTUsLTEwLjQ1NzA4IHYgLTAuMjI0NzYgYyAtMC4yODI4MSwtMy4yNjA3MiAtMC42NzkyNiwtNi40NjUwNiAtMS4xMzE3NSwtOS42Njk1NiAtMC4xMTMxMiwtMC44OTk1MSAtMC4yODI1NiwtMS43NDI4MSAtMC40NTIyNSwtMi41ODYxIC0wLjA1NjYsLTAuMjgxMSAtMC4xMTMsLTAuNjE4MzIgLTAuMjI2MTIsLTAuOTU1NjQgLTAuMjI2MjUsLTEuMTgwNiAtMS4yNDQzMSwtMi4wMjM3NCAtMi40MzIxMSwtMi4wNzk5NiB6IG0gLTI3LjQ5MjUsMC4zNjI1OCBjIC0wLjMyNTIzLDAuMDAyIC0wLjY0NjkwOSwwLjAxNjggLTAuOTU3OTk3LDAuMDMwOSAtMi43MTQ5NTQsMC4xNjg2NiAtNS40MzAwNDEsMC4zOTM2MiAtOC4xNDQ5OTQsMC44OTk1OSAtMi4zMTkwMjMsMC4zOTM1NCAtNS45OTUyOTcsMS4yOTI4MiAtNi45NTY4NDQsMy4wMzU2MiAtMC4xMTMxMjIsMC4yODEwOSAtMC4xNjk5NiwwLjU2MjA0IC0wLjI4MzA4MywwLjc4NjkxIC0wLjA1NjU2LDAuMzM3MzIgLTAuMDU2MzgsMC42MTgzMyAtMC4wNTYzOCwwLjk1NTY0IC0wLjA1NjU2LDEuOTExNDYgMC43MzU0MDYsNC4zODUyIDEuNjQwMzkxLDYuMDcxNzggMC43OTE4NjIsMS41NzQxNCAyLjU0NTIwOSwxLjYzMDU1IDQuMjk4NjE3LDEuMjM3MDIgMS4xODc3OTIsLTAuMjgxMSAyLjI2MjMyMywtMC43MzA4NiAzLjM5MzU1NCwtMS4yOTMwNiAwLjY3ODczOCwtMC4zMzczMSAyLjgyODA1MiwwLjc4NzI1IDEuODY2NTA1LDEuMjM3IC0wLjg0ODQxNywwLjQ0OTc1IC0xLjg2NjgxLDAuODQzMjUgLTIuODg0OTE3LDEuMTI0MzUgMC43MzUzLDYuODAyNTUgMS40NzEwODMsMTMuMzc5OTUgMi4yNjI5NDEsMjAuMjM4NzIgMC4xNjk2ODQsMS41MTc5MiAwLjQ1MjUxNSwzLjcxMDc0IDAuNzM1MzIzLDQuNzIyNyAwLjY3ODczOCwyLjEzNjMzIDIuOTQxMDc3LDEuNTE3ODMgNC42OTQ0ODQsMC45NTU2NCAxLjMwMDkyLC0wLjQ0OTc2IDEuOTc5NDMsLTAuNzMxMDcgMi40ODg0OCwtMS45Njc4OSAwLjYyMjE4LC0xLjU3NDE0IDEuMDE4MjgsLTQuMjE2MSAxLjI0NDUzLC01Ljg0NjQ3IDEuMzU3NDgsLTguNzE0IDIuMDkyODEsLTIyLjk5NDIgMC43MzUzNCwtMjkuMDY1ODkgLTAuMTY5NjksLTAuODQzMyAtMC41MDkyNCwtMi4wNzk3MyAtMS4yNDQ1NCwtMi41Mjk0OCAtMC44NDg0MiwtMC41MDU5OCAtMS44NTU3MiwtMC42MDA5NyAtMi44MzE0MSwtMC41OTMwNSB6IG0gLTI4LjQ1NTY4NiwwLjA1MiBjIC0xLjAzMDQ3OSwwLjAwMyAtMi4wMTM3MywwLjA0ODggLTIuODc2MjkzLDAuMDkxIC0xLjY5Njg0NSwwLjA1NjMgLTMuMzkzNDg1LDAuMTY4OTggLTUuMDkwMzMsMC40NTAwOCAtMS45MjMwOTMsMC4zMzczMSAtMy42MTk2MzEsMS40MDUyNSAtNC43NTA4NjIsMy4wMzU2MSAtMS45MjMwOTEsMi44NjcxOCAtMi45NDE0Niw2LjUyMTcyIC0zLjQ1MDUxNSw5Ljg5NDg4IC0wLjExMzEyMywwLjY3NDY0IC0yLjAzNjA3MiwwLjExMjMgLTIuMDkyNjM0LC0wLjUwNjExIC0wLjIyNjI0NiwtMi4wMjM5IC0wLjMzOTQ0OCwtNy45MjcxNCAtMC45MDUwNjQsLTguOTk1MzIgLTAuMzM5MzY4LC0wLjczMDg1IC0xLjI0NDMzNCwtMC41MDU3MiAtMS44NjY1MTEsLTAuNDQ5NSAtMS45MjMwOTMsMC4yMjQ4OCAtNS4wOTA3NTksMC40NDk3NyAtNS44ODI2MjEsMi41ODYxIC0wLjc5MTg2LDIuMTkyNTUgLTAuNDUyMTkzLDUuMTE1OSAtMC4yODI1MDksNy40MjA4OSAwLjIyNjI0NiwzLjgyMjkyIDAuNjIxNzgyLDcuNTg5MzcgMS4yNDM5NTksMTEuMzU2MDcgMC41MDkwNTMsMy4yNjA3MyAxLjA3NTEwMiw2LjU3NzkyIDIuMDkzMjA5LDkuNzI2MiAwLjI4MjgwOCwwLjc4NzA3IDAuNTY1MjE5LDIuMDc5OTUgMS4yNDM5NTgsMi42NDIxNSAxLjA3NDY2OSwwLjk1NTczIDMuNTA3MDYsMC43ODcyNiA1LjMxNzAyOCwwLjY3NDgyIDAuMzk1OTMyLDAgMC42MjE5MjksLTAuMzkzNTYgMC40NTIyNDQsLTAuNzMwODggLTAuMDU2NTYsLTAuMTY4NjYgLTAuMTY5NTYsLTAuMzM3NDYgLTAuMjI2MTIyLC0wLjUwNjEyIC0wLjkwNDk4NCwtMi4wMjM4OSAtMS4wNzQzOTgsLTMuNzY2NCAtMS4wMTc4MzYsLTYuMDE1MTcgMCwtMC42MTg0MSAxLjQ3MDQ4LC0wLjIyNTE4IDEuNTI3MDQyLDAuMjgwNzkgMC4wNTY1NiwxLjM0OTI3IDAuMDU2MzIsMi42OTg2IDAuNDUyMjQzLDQuMDQ3ODYgMC4zOTU5MzEsMS4yMzY4MyAwLjk2MTc1MywzLjIwNDU4IDEuOTc5ODYxLDQuMDQ3ODcgMS45Nzk2NTQsMS41NzQxNCA2LjMzNDk5OSwxLjc0MjU1IDguNzEwNTgzLDEuNzQyNTUgMi4wOTI3NzcsLTAuMDU2MiA0LjQ2ODM4NCwtMC4xNjg2OCA2LjUwNDU5OSwtMC43MzA4OCAxLjgwOTk3LC0wLjU2MjE5IDEuNTgzMzc4LC0yLjAyMzg1IDEuNDEzNjkzLC0zLjcxMDQzIC0wLjU2NTYxNiwtNC4xMDQwMSAtMi41NDUzMSwtNy44MTQ0NCAtNC42MzgwODcsLTExLjMwMDA1IC0wLjA1NjU2LC0wLjE2ODY2IC0wLjExMzEyMywtMC4zMzcwNyAwLC0wLjQ0OTUxIDIuNjAxODMxLC0xLjkxMTQ2IDQuNTgxODA3LC01LjA1OTk0IDYuMjIyMDkxLC03LjcwMjI1IDEuODY2NTMxLC0zLjAzNTg0IDMuOTAyNTM4LC02LjI5NjQgNS4wOTAzMywtOS42Njk1NiAwLjYyMjE3OCwtMS42ODY1OSAwLjczNTMyNCwtMy41NDIxMyAtMC41NjU1OTEsLTQuODkxNDEgLTEuOTkzNzk0LC0xLjk4MTczIC01LjUxNDQyMywtMi4zNTAxNSAtOC42MDU4NjUsLTIuMzM5NjIgeiBtIDkxLjEyOTQxNiwxNi41MDcxMiBjIC0zLjIyNDAxLC0wLjExMjQzIC02LjQ0ODIxLDAuMDU2NCAtOS42MTU2NSwwLjUwNjEzIC0xLjQxNDA0LDAuMTY4NjYgLTIuOTQwOTgsMC41MDU2OCAtMy43ODk0MiwxLjU3Mzg1IC0wLjQ1MjQ5LDAuNTYyMTkgLTAuNjIyMTksMS4yMzcyMSAtMC43MzUzMiwxLjkxMTg0IC0wLjIyNjI0LDEuNDYxNyAtMC4wNTY5LDIuOTc5NDQgMC4xMTI3Nyw0LjQ5NzM3IDAuNjIyMTgsNS44NDY4MSAxLjkyMzQ4LDEyLjg3NDQ2IDEuOTIzNDgsMTIuODc0NDYgMCwwIDAuMjgyNCwyLjgxMDc4IDQuNDExMzksMy4yMDQzMSA0LjE4NTU2LDAuMzkzNTQgOC4wMzIyMiwtMC44NDM1NCA4LjAzMjIyLC0wLjg0MzU0IDIuNzcxNTIsLTAuNjc0NjMgMi4xNDg3OSwtMTcuMDM0MjUgMi4wMzU2NywtMjAuOTY5NjEgMCwtMC4zMzczMSAtMC4yMjYxNywtMS42ODY2MSAtMC4zOTU4NiwtMi4wMjM5MiAtMC4zOTU5MywtMC42MTg0MiAtMS4yNDM5OCwtMC43MzA4OSAtMS45NzkyOCwtMC43MzA4OSB6Ii8+PHBhdGggZD0ibSAxNTQuMjYxNzQsMTI2LjA2NDA1IGMgLTAuOTEwNDksLTUuOTQxMzQgMC44NDI3MywtOC41MTg1MiAxLjA1Mjc2LC04LjgwMjE3IDAuMDExMSwtMC4wMTc0IDAuMDI0NCwtMC4wMzQzIDAuMDM5MSwtMC4wNTA0IDAuMTUyMSwtMC4xNjc2OCAwLjQxMTM4LC0wLjE4MDMxIDAuNTc5MDgsLTAuMDI4MiBsIC00LjNlLTQsNi41ZS00IGMgMC4wMTI1LDAuMDEwOSAyLjQzNzU3LDIuMTQ5MzYgMi41NTMyNiw4LjUxOTcyIDAuODk5NDQsLTAuOTEwMzggMi41NzcyLC0yLjI4MDg0IDQuODA3ODMsLTIuNjYwMDMgMC4wMTY0LC0wLjAwNiAwLjAzMzIsLTAuMDA2IDAuMDUwNSwtMC4wMDggMC4yMjUzMywtMC4wMjE3IDAuNDI1NjEsMC4xNDM1NSAwLjQ0NzI3LDAuMzY4ODggbCAtMC40MDgwOCwwLjAzODcgMC40MDY1MSwtMC4wMzg1IGMgNS40ZS00LDAuMDA5IDAuMzE1NDUsMi44OTQwMSAtMi4zOTA5NCw1LjQ2MDQgMS41Mzc4LC0wLjE0OTk1IDMuODE4MTcsLTAuMjMxNjUgNC4yMTQ5MSwwLjUzODg1IDAuMDU4MSwwLjEwNDU2IDAuMDcsMC4yMzM1OCAwLjAyMjQsMC4zNTMxMSBsIC05LjNlLTQsLTMuN2UtNCBjIC0wLjAxMzIsMC4wMzM4IC0wLjY3NDc4LDEuNjkzMDQgLTQuNTQ0NTYsMi42NTU3MiAwLjU3MjUyLDAuMjQ1NSAxLjE2MzQyLDAuNTUyMzggMS40MDg1NSwwLjg1MzIyIDAuMDQyNywwLjA0MjggMC4wNzY1LDAuMDk1NCAwLjA5NzUsMC4xNTY2NiAwLjA3MzUsMC4yMTQyMiAtMC4wNDA5LDAuNDQ3MzggLTAuMjU0OTcsMC41MjA3MSBsIC0xLjhlLTQsLTQuN2UtNCBjIC0wLjAwNyw5LjZlLTQgLTIuMTIxMzcsMC43NDM5MSAtNC4xNDQ1MSwtMC4wMTY4IGwgMC4xMDUzMiwxLjIzNTExIGMgMC4wMTkzLDAuMjI1NTggLTAuMTQ4MTMsMC40MjQxMSAtMC4zNzM2NSwwLjQ0MzM2IGwgLTEuNDM5NzksMC4xMjI3NyBjIC0wLjIyNTU0LDAuMDE5MyAtMC40MjQwNSwtMC4xNDgxMiAtMC40NDMzLC0wLjM3MzY1IGwgLTAuMTA1NDMsLTEuMjM1MTIgYyAtMS43NTUyLDEuMDI4MTQgLTMuODE1MzIsMC43NTg2OCAtNC4wNTc3MywwLjcyMjM2IC0wLjIwNDk5LC0wLjAyIC0wLjM2NjIxLC0wLjE5MjA3IC0wLjM2ODc3LC0wLjQwMjg3IGwgNC44ZS00LDJlLTUgYyAtMC4wMDMsLTAuMzcyMzEgMC42NjMyNiwtMC44OTYyOCAxLjMxNzgzLC0xLjMyMDY1IC0zLjYyOTg3LC0wLjI2NzYyIC00LjcyMzkyLC0xLjU1OTkgLTQuOTAxNDcsLTEuODA3MiAtMC4wNzIzLC0wLjA5MDQgLTAuMTA1ODUsLTAuMjEwOTkgLTAuMDgyMywtMC4zMzM2MiBsIDkuNGUtNCwxLjdlLTQgYyAwLjE3MDMxLC0wLjg3MDUxIDIuNTAwOTYsLTEuMTg3ODUgNC4wNzc1NSwtMS4zMDMxNyAtMi44OTU0OCwtMS45MzMwMSAtMy4yNDM3OSwtNC41ODUwMSAtMy4yNzc5MSwtNC45MzY5NyAtMC4wMDMsLTAuMDIyNSAtMC4wMDcsLTAuMDQ1NCAtMC4wMDUsLTAuMDY4OCAtOS42ZS00LC0wLjIyNjM1IDAuMTgxNDUsLTAuNDEwODYgMC40MDc4OCwtMC40MTE5OSBsIC0yZS01LDMuMmUtNCBjIDIuMjcyODMsLTAuMDExNCA0LjE2NzY1LDEuMDYgNS4yMTE3OCwxLjgwNzM4IHoiLz48L2c+PC9zdmc+">
+<title>gK1wi Developers | Desarrollo de software a la medida</title>
+<meta name="description" content="gK1wi Developers diseña y construye software a la medida: sistemas para negocios, aplicaciones y plataformas web seguras y confiables.">
+<meta name="theme-color" content="#070707">
+<meta property="og:title" content="gK1wi Developers">
+<meta property="og:description" content="Software a la medida, hecho para durar.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#000;--panel:#111113;--panel2:#1a1a1d;--line:#26262a;--line2:#3a3a40;--mute:#8e8e93;--fg:#ededea;--live:#6fd3a1;
-  --inv-bg:#ededea;--inv-fg:#000;
-  --d:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;--b:'Geist','Helvetica Neue',Arial,sans-serif;--m:'Geist Mono',ui-monospace,monospace;
-  --ease:cubic-bezier(.2,.7,.1,1)
-}
-[data-theme=light]{--bg:#f3f4f5;--panel:#fff;--panel2:#eceef0;--line:#dcdee1;--line2:#c3c6cb;--mute:#62656b;--fg:#0a0a0b;--live:#1b9a5f;--inv-bg:#0a0a0b;--inv-fg:#f3f4f5}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{background:var(--bg);color:var(--fg);font-family:var(--b);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:hidden;transition:background .4s,color .4s}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:6px}
-::selection{background:var(--fg);color:var(--bg)}
-.wrap{width:min(1220px,100% - 2.5rem);margin-inline:auto}
-h1,h2,h3{font-family:var(--d);font-weight:600;letter-spacing:-.035em;line-height:.98;font-variation-settings:'opsz' 96}
-h2{font-size:clamp(2.3rem,5.6vw,4.4rem);max-width:15ch}
-.mute{color:var(--mute)}
-#bar{position:fixed;top:0;left:0;right:0;height:2px;background:var(--fg);transform:scaleX(0);transform-origin:left;z-index:90}
-
-/* header */
-header{position:fixed;inset:0 0 auto;z-index:80;padding-top:env(safe-area-inset-top,0);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .3s}
-header.scrolled{border-color:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{font-family:var(--d);font-weight:700;font-size:1.2rem;letter-spacing:-.04em}
-.brand .bt{font-weight:400;color:var(--mute)}
-.nav ul{display:flex;gap:2rem;list-style:none}
-.nav ul a{font-size:.93rem;color:var(--mute);transition:color .2s}
-.nav ul a:hover{color:var(--fg)}
-.tools{display:flex;align-items:center;gap:.6rem}
-.theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:border-color .2s}
-.theme:hover{border-color:var(--fg)}
-.lang{font:600 .72rem/1 inherit;letter-spacing:.06em;color:var(--fg)}
-.theme i{width:14px;height:14px;border-radius:50%;background:linear-gradient(90deg,var(--fg) 50%,transparent 50%);border:1.5px solid var(--fg);transition:transform .5s var(--ease)}
-[data-theme=light] .theme i{transform:rotate(180deg)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.6rem;border-radius:999px;border:1px solid var(--line2);font-weight:500;font-size:.95rem;transition:background .25s,color .25s,border-color .25s,transform .3s var(--ease)}
-.btn:hover{border-color:var(--fg)}
-.btn.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.btn.solid:hover{background:transparent;color:var(--fg)}
-.btn.sm{padding:.55rem 1.1rem;font-size:.88rem}
-@media(max-width:820px){.nav ul{display:none}}
-
-/* hero */
-.hero{min-height:100svh;padding:clamp(7rem,14vh,9rem) 0 3rem;display:flex;align-items:center}
-.hero .wrap{display:grid;grid-template-columns:1fr minmax(0,560px);gap:clamp(2rem,5vw,4.5rem);align-items:center}
-.hero h1{font-size:clamp(2.7rem,6vw,5.4rem);letter-spacing:-.05em;line-height:.92;font-weight:650}
-html[lang=en] .hero h1{font-size:clamp(2.35rem,6vw,5.4rem)}
-.hero .wrap>*{min-width:0}.menu{grid-template-columns:repeat(2,minmax(0,1fr))}.pos-body{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-.tools .btn{white-space:nowrap}@media(max-width:400px){.tools{gap:.4rem}.tools .theme{width:36px;height:36px}.brand .bt{display:none}}
-.ln{display:block;overflow:hidden;padding-bottom:.06em}
-.ln>span{display:block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
-.ln:nth-child(2)>span{animation-delay:.08s}.ln:nth-child(3)>span{animation-delay:.16s}
-.ln.dim>span{color:var(--mute)}
-@keyframes rise{to{transform:none}}
-.lead{margin-top:2rem;max-width:42ch;font-size:1.15rem;color:var(--mute);opacity:0;animation:fade .9s ease .5s forwards}
-.lead b{color:var(--fg);font-weight:500}
-.cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem;opacity:0;animation:fade .9s ease .65s forwards}
-@keyframes fade{to{opacity:1}}
-@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}.hero{min-height:auto}}
-
-
-/* hero vivo */
-@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
-.hero{position:relative;overflow:hidden;isolation:isolate}
-.hero>.wrap{position:relative;z-index:1}
-.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
-.orb.o1{width:46vw;height:46vw;max-width:640px;max-height:640px;right:-8%;top:-14%;background:color-mix(in srgb,var(--fg) 13%,transparent);animation:orbA 20s ease-in-out infinite alternate}
-.orb.o2{width:34vw;height:34vw;max-width:480px;max-height:480px;right:18%;bottom:-18%;background:color-mix(in srgb,var(--live) 26%,transparent);animation:orbB 24s ease-in-out infinite alternate}
-.orb.o3{width:26vw;height:26vw;max-width:380px;max-height:380px;left:-8%;top:20%;background:color-mix(in srgb,var(--fg) 7%,transparent);animation:orbA 28s ease-in-out infinite alternate-reverse}
-[data-theme=light] .orb.o1{background:color-mix(in srgb,#9aa3ad 30%,transparent)}
-@keyframes orbA{to{transform:translate(-6%,8%) scale(1.12)}}
-@keyframes orbB{to{transform:translate(10%,-10%) scale(.9)}}
-.shine{font-style:normal;background:linear-gradient(100deg,var(--fg) 0 38%,var(--live) 48%,#fff 52%,var(--fg) 62% 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s var(--ease) 1.4s infinite}
-[data-theme=light] .shine{background-image:linear-gradient(100deg,var(--fg) 0 38%,var(--live) 50%,var(--fg) 62% 100%)}
-@keyframes shine{0%{background-position:100% 0}45%,100%{background-position:0 0}}
-.demo{position:relative}
-.stage{position:relative;isolation:isolate;transform-style:preserve-3d;transition:transform .6s var(--ease)}
-.stage::before,.stage::after{content:"";position:absolute;inset:-1px;border-radius:21px;z-index:-1;background:conic-gradient(from var(--ang),transparent 0 62%,color-mix(in srgb,var(--fg) 70%,transparent) 76%,var(--live) 84%,transparent 94%);animation:spin 7s linear infinite}
-.stage::after{inset:6px;filter:blur(28px);opacity:.45}
-@keyframes spin{to{--ang:360deg}}
-.float{position:absolute;z-index:3;display:flex;align-items:center;gap:.55rem;padding:.6rem .9rem;border-radius:14px;border:1px solid var(--line2);background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:.82rem;white-space:nowrap;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);animation:bob 6s ease-in-out infinite}
-.float small{display:block;color:var(--mute);font-size:.72rem;line-height:1.2}
-.float b{font-weight:500;display:block;line-height:1.25}
-.float .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--fg);color:var(--bg);flex:none}
-.float .ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.float.f1{right:-.4rem;top:-.35rem}
-.float.f2{right:1.2rem;bottom:-1.6rem;animation-delay:-3s}
-.float.f2 .ic{background:var(--live);color:#04140b}
-@keyframes bob{50%{transform:translateY(-8px)}}
-@media(max-width:620px){.float{display:none}}
-
-
-
-/* espacio */
-#stars{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
-header{z-index:80}main,footer{position:relative;z-index:1}
-section{position:relative}
-section>.wrap{position:relative;z-index:1}
-.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.sky .p{position:absolute;border-radius:50%;will-change:transform}
-.p-moon{width:clamp(90px,10vw,150px);aspect-ratio:1;right:5%;top:3%;
-  background:radial-gradient(circle at 62% 58%,rgba(0,0,0,.35) 0 7%,transparent 8%),radial-gradient(circle at 38% 66%,rgba(0,0,0,.3) 0 5%,transparent 6%),radial-gradient(circle at 55% 30%,rgba(0,0,0,.28) 0 4%,transparent 5%),radial-gradient(circle at 34% 30%,#e4e4df,#8b8c91 45%,#2a2a2e 75%,#0d0d0f);
-  box-shadow:inset -14px -16px 30px rgba(0,0,0,.75),0 0 60px rgba(237,237,234,.12)}
-.p-gas{width:clamp(220px,26vw,380px);aspect-ratio:1;left:-8%;top:18%;overflow:hidden;
-  background:repeating-linear-gradient(168deg,rgba(237,237,234,.07) 0 10px,transparent 10px 26px,rgba(111,211,161,.08) 26px 32px,transparent 32px 50px),radial-gradient(circle at 70% 30%,#3b3e44,#17181b 50%,#050506 78%);
-  box-shadow:inset 30px -30px 70px rgba(0,0,0,.85),0 0 90px color-mix(in srgb,var(--live) 18%,transparent)}
-.p-small{width:34px;aspect-ratio:1;left:42%;top:14%;background:radial-gradient(circle at 35% 30%,#bfeed5,var(--live) 40%,#0b3a24 85%);box-shadow:0 0 26px color-mix(in srgb,var(--live) 50%,transparent)}
-.p-ring{width:clamp(60px,6vw,96px);aspect-ratio:1;right:12%;top:7%}
-.p-ring .ball{position:absolute;inset:0;border-radius:50%;z-index:1;background:radial-gradient(circle at 34% 30%,#d9d9d4,#6d6e73 45%,#1a1a1d 75%);box-shadow:inset -8px -10px 18px rgba(0,0,0,.7)}
-.p-ring .ring{position:absolute;left:-60%;right:-60%;top:38%;height:24%;border-radius:50%;border:2px solid rgba(237,237,234,.5);transform:rotate(14deg)}
-.p-ring .ring.front{z-index:2;-webkit-mask-image:linear-gradient(transparent 50%,#000 50%);mask-image:linear-gradient(transparent 50%,#000 50%)}
-.nebula{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none}
-.nb1{width:50vw;height:30vw;left:20%;top:10%;background:color-mix(in srgb,var(--live) 12%,transparent)}
-.nb2{width:40vw;height:40vw;right:-10%;top:-10%;background:color-mix(in srgb,var(--fg) 8%,transparent)}
-.horizon{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 34% 30% at 50% 45%,rgba(237,237,234,.06),transparent 70%),radial-gradient(ellipse 90% 150% at 50% 112%,#1c1e22 0,#0b0c0e 57%,color-mix(in srgb,var(--live) 85%,transparent) 58.4%,color-mix(in srgb,var(--live) 28%,transparent) 60.5%,color-mix(in srgb,var(--live) 8%,transparent) 66%,transparent 75%)}
-footer{overflow:hidden;border-top:0!important;padding-top:clamp(8rem,13vw,11rem)!important}
-footer .wrap{position:relative;z-index:1}
-.rocket{position:absolute;width:26px;left:-60px;top:30%;opacity:.9;animation:fly 22s linear infinite}
-.rocket svg{width:100%;fill:var(--fg)}
-.rocket::after{content:"";position:absolute;left:-46px;top:46%;width:48px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--live) 80%,transparent))}
-@keyframes fly{0%{transform:translate(0,0) rotate(-12deg)}100%{transform:translate(calc(100vw + 120px),-18vh) rotate(-12deg)}}
-[data-theme=light] .p-moon,[data-theme=light] .p-ring .ball{background:radial-gradient(circle at 34% 30%,#fff,#c3c6cb 50%,#8d929a 80%);box-shadow:inset -10px -12px 22px rgba(40,50,60,.35)}
-[data-theme=light] .p-gas{background:repeating-linear-gradient(168deg,rgba(10,10,11,.05) 0 10px,transparent 10px 26px,rgba(27,154,95,.08) 26px 32px,transparent 32px 50px),radial-gradient(circle at 70% 30%,#fff,#d5d8dc 50%,#a9aeb5 80%);box-shadow:inset 30px -30px 70px rgba(40,50,60,.3),0 0 90px color-mix(in srgb,var(--live) 14%,transparent)}
-[data-theme=light] .p-ring .ring{border-color:rgba(10,10,11,.35)}
-[data-theme=light] .horizon{background:radial-gradient(ellipse 90% 150% at 50% 112%,#e9ecef 0,#cfd3d8 57%,color-mix(in srgb,var(--live) 85%,transparent) 58.4%,color-mix(in srgb,var(--live) 22%,transparent) 61%,transparent 74%)}
-@media(max-width:700px){.horizon{background-size:260% 100%;background-position:50% 0;background-repeat:no-repeat}.p-gas{left:-30%;opacity:.6}.p-small{display:none}.p-moon{opacity:.7}}
-@media(prefers-reduced-motion:reduce){.rocket{display:none}}
-.planet{position:absolute;border-radius:50%;will-change:transform;transition:translate 1.2s var(--ease)}
-.planet.big{width:clamp(380px,46vw,700px);aspect-ratio:1;right:clamp(-260px,-14vw,-120px);bottom:clamp(-420px,-26vw,-220px);
-  background:radial-gradient(circle at 32% 28%,#3a3d42 0%,#1b1c20 38%,#0a0a0c 62%,#000 78%);
-  box-shadow:inset -40px -50px 90px rgba(0,0,0,.85),inset 18px 14px 40px rgba(237,237,234,.08),0 0 80px 10px color-mix(in srgb,var(--live) 22%,transparent),0 0 220px 40px color-mix(in srgb,var(--live) 10%,transparent);overflow:hidden;opacity:0;animation:planetIn 2.2s var(--ease) .3s forwards}
-.planet.big .surf{position:absolute;inset:0;border-radius:50%;opacity:.55;mix-blend-mode:screen;
-  background:repeating-linear-gradient(172deg,transparent 0 22px,rgba(237,237,234,.05) 22px 30px,transparent 30px 58px,rgba(111,211,161,.05) 58px 64px);
-  background-size:100% 400%;animation:spinSurf 60s linear infinite;
-  -webkit-mask-image:radial-gradient(circle at 35% 30%,#000 25%,transparent 72%);mask-image:radial-gradient(circle at 35% 30%,#000 25%,transparent 72%)}
-.planet.big .atmo{position:absolute;inset:-2px;border-radius:50%;background:radial-gradient(circle at 30% 25%,transparent 55%,color-mix(in srgb,var(--live) 45%,transparent) 68%,transparent 71%);opacity:.7}
-@keyframes spinSurf{to{background-position:0 100%}}
-@keyframes planetIn{from{opacity:0;transform:translateY(60px) scale(.96)}to{opacity:1}}
-.orbit{position:absolute;width:clamp(520px,62vw,940px);aspect-ratio:1;right:clamp(-340px,-22vw,-200px);bottom:clamp(-500px,-34vw,-300px);border-radius:50%;border:1px dashed color-mix(in srgb,var(--fg) 9%,transparent);animation:orbit 46s linear infinite;opacity:0;animation-name:orbit,fadeO;animation-duration:46s,2s;animation-timing-function:linear,ease;animation-delay:0s,1s;animation-fill-mode:none,forwards;animation-iteration-count:infinite,1}
-.moon{position:absolute;top:50%;left:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2f2ee,#8e8e93 55%,#2a2a2e);box-shadow:0 0 18px rgba(237,237,234,.35)}
-@keyframes orbit{to{transform:rotate(360deg)}}
-@keyframes fadeO{to{opacity:1}}
-.planet.ringed{width:clamp(54px,6vw,86px);aspect-ratio:1;left:46%;top:15%;animation:floatP 14s ease-in-out infinite;opacity:.95}
-.planet.ringed .ball{position:absolute;inset:0;border-radius:50%;z-index:1;background:radial-gradient(circle at 34% 30%,#d9d9d4,#6d6e73 45%,#1a1a1d 75%);box-shadow:inset -8px -10px 18px rgba(0,0,0,.7),0 0 30px rgba(237,237,234,.15)}
-.planet.ringed .ring{position:absolute;left:-55%;right:-55%;top:38%;height:24%;border-radius:50%;border:2px solid rgba(237,237,234,.55);box-shadow:0 0 12px rgba(237,237,234,.2);transform:rotate(-18deg)}
-.planet.ringed .ring.back{z-index:0}
-.planet.ringed .ring.front{z-index:2;-webkit-mask-image:linear-gradient(transparent 50%,#000 50%);mask-image:linear-gradient(transparent 50%,#000 50%)}
-@keyframes floatP{50%{transform:translate(10px,-14px) rotate(4deg)}}
-[data-theme=light] .planet.big{background:radial-gradient(circle at 32% 28%,#ffffff 0%,#dfe2e6 40%,#b9bec5 70%,#9aa0a8 85%);box-shadow:inset -40px -50px 90px rgba(40,50,60,.35),0 0 80px 10px color-mix(in srgb,var(--live) 18%,transparent),0 0 200px 40px color-mix(in srgb,var(--live) 8%,transparent)}
-[data-theme=light] .planet.big .surf{mix-blend-mode:multiply;opacity:.4}
-[data-theme=light] .planet.ringed .ball{background:radial-gradient(circle at 34% 30%,#fff,#c3c6cb 50%,#8d929a 80%);box-shadow:inset -8px -10px 18px rgba(40,50,60,.35)}
-[data-theme=light] .planet.ringed .ring{border-color:rgba(10,10,11,.4);box-shadow:none}
-[data-theme=light] .moon{background:radial-gradient(circle at 35% 30%,#fff,#9aa0a8 60%,#5a5f66);box-shadow:none}
-@media(max-width:980px){.planet.ringed{left:auto;right:8%;top:8%}.planet.big{bottom:-34%;right:-40%}.orbit{display:none}}
-@media(prefers-reduced-motion:reduce){.planet,.orbit,.surf{animation:none!important;opacity:1!important}}
-
-/* demo POS */
-.demo{opacity:0;transform:translateY(24px) scale(.985);animation:demoIn 1.1s var(--ease) .45s forwards}
-@keyframes demoIn{to{opacity:1;transform:none}}
-.pos{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
-[data-theme=light] .pos{box-shadow:0 40px 80px -45px rgba(20,30,50,.35)}
-.pos::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,70%) var(--my,0%),color-mix(in srgb,var(--fg) 7%,transparent),transparent 60%)}
-.pos-top{display:flex;align-items:center;gap:.7rem;padding:.85rem 1.1rem;border-bottom:1px solid var(--line);font-size:.86rem}
-.live{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 var(--live);animation:pulse 2.4s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--live) 55%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.pos-top .clock{margin-left:auto;font-family:var(--m);color:var(--mute);font-size:.8rem}
-.pos-body{display:grid;grid-template-columns:1.15fr 1fr}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;padding:1rem;align-content:start}
-.item{position:relative;text-align:left;padding:.8rem .85rem;border-radius:12px;background:var(--panel2);border:1px solid transparent;transition:transform .15s var(--ease),border-color .2s,background .2s}
-.item:hover{border-color:var(--line2)}
-.item:active,.item.press{transform:scale(.96);border-color:var(--fg)}
-.item b{display:block;font-weight:500;font-size:.92rem;line-height:1.25;padding-right:1.6rem}
-.item span{font-family:var(--m);font-size:.78rem;color:var(--mute)}
-.item em{position:absolute;top:.5rem;right:.55rem;font-style:normal;font-family:var(--m);font-size:.72rem;min-width:1.4rem;height:1.4rem;padding:0 .35rem;border-radius:99px;background:var(--fg);color:var(--bg);display:grid;place-items:center;transform:scale(0);transition:transform .25s var(--ease)}
-.item em.on{transform:scale(1)}
-.ticket{display:flex;flex-direction:column;border-left:1px solid var(--line);padding:1rem;min-height:300px}
-.t-head{display:flex;justify-content:space-between;font-size:.86rem;color:var(--mute);padding-bottom:.6rem;border-bottom:1px dashed var(--line2)}
-.t-list{list-style:none;flex:1;padding:.5rem 0;overflow:hidden;font-size:.9rem}
-.t-list li{display:flex;justify-content:space-between;gap:.5rem;padding:.3rem 0;animation:slideIn .35s var(--ease)}
-.t-list li span:last-child{font-family:var(--m);font-size:.84rem}
-.t-list .empty{color:var(--mute);font-size:.86rem;animation:none;display:block;padding-top:.8rem}
-@keyframes slideIn{from{opacity:0;transform:translateX(10px)}}
-.t-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:.7rem;border-top:1px dashed var(--line2)}
-.t-total b{font-family:var(--d);font-size:1.9rem;letter-spacing:-.03em;font-weight:600}
-.pay{margin-top:.8rem;padding:.8rem;border-radius:12px;background:var(--fg);color:var(--bg);font-weight:600;transition:opacity .2s,transform .15s}
-.pay:active{transform:scale(.97)}
-.pay[disabled]{opacity:.35;cursor:not-allowed}
-.ticket.print .t-list,.ticket.print .t-total{animation:printOut .55s var(--ease)}
-@keyframes printOut{50%{opacity:0;transform:translateY(-14px)}51%{transform:translateY(14px)}}
-.pos-foot{display:flex;align-items:center;gap:1rem;padding:.9rem 1.1rem;border-top:1px solid var(--line)}
-.pos-foot small{display:block;font-size:.78rem;color:var(--mute)}
-.pos-foot b{font-family:var(--d);font-size:1.35rem;font-weight:600;letter-spacing:-.02em}
-.spark{flex:1;height:38px}
-.spark path{fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.spark .area{fill:color-mix(in srgb,var(--fg) 8%,transparent);stroke:none}
-.toast{position:absolute;left:50%;bottom:4.6rem;transform:translate(-50%,20px);opacity:0;background:var(--fg);color:var(--bg);font-size:.84rem;padding:.55rem .95rem;border-radius:99px;white-space:nowrap;transition:opacity .3s,transform .4s var(--ease);pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.demo-note{margin-top:.9rem;font-size:.88rem;color:var(--mute);display:flex;align-items:center;gap:.5rem}
-.demo-note::before{content:"";width:18px;height:1px;background:var(--line2)}
-@media(max-width:520px){
-  .pos-body{grid-template-columns:minmax(0,1fr)}
-  .ticket{border-left:0;border-top:1px solid var(--line);min-height:210px}
-  .menu{gap:.45rem;padding:.8rem}
-  .item{padding:.6rem .7rem}.item b{font-size:.86rem;padding-right:1rem}.item em{top:.35rem;right:.35rem;min-width:1.15rem;height:1.15rem;font-size:.65rem}
-}
-
-/* vitrina con pestañas */
-.dtabs{position:relative;display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--panel);margin-bottom:.9rem;max-width:100%}
-.dtabs button{position:relative;z-index:1;padding:.5rem 1rem;font-size:.86rem;color:var(--mute);border-radius:999px;white-space:nowrap;transition:color .35s}
-.dtabs button:hover{color:var(--fg)}
-.dtabs button[aria-selected=true]{color:var(--bg)}
-.dtab-ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--fg);transition:transform .55s var(--ease),width .55s var(--ease)}
-.stage{display:grid;grid-template-columns:minmax(0,1fr)}
-.pane{grid-area:1/1;min-width:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(12px) scale(.985);transition:opacity .45s var(--ease),transform .6s var(--ease),visibility 0s .6s}
-.pane.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s var(--ease) .05s,transform .6s var(--ease),visibility 0s}
-.pane>.pos{flex:1;display:flex;flex-direction:column}
-#pos .pos-body{flex:1}
-@media(max-width:420px){.dtabs button{padding:.45rem .75rem;font-size:.8rem}}
-
-/* nube */
-.term{flex:1;padding:1rem 1.1rem;font-family:var(--m);font-size:.8rem;line-height:1.8;min-height:170px;overflow:hidden}
-.term div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:slideIn .35s var(--ease)}
-.term .c{color:var(--fg)}.term .m{color:var(--mute)}.term .ok{color:var(--live)}
-.cur{display:inline-block;width:.55em;height:1.05em;margin-left:1px;background:var(--fg);vertical-align:-2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.regions{border-top:1px solid var(--line);padding:.55rem 1.1rem}
-.rg{display:grid;grid-template-columns:8px minmax(0,7.5rem) 1fr 3.4rem;gap:.75rem;align-items:center;padding:.3rem 0;font-size:.84rem}
-.rg .dot{width:8px;height:8px;border-radius:50%;background:var(--line2);transition:background .4s}
-.rg.up .dot{background:var(--live)}
-.rg .lb{height:4px;border-radius:9px;background:var(--panel2);overflow:hidden}
-.rg .lb i{display:block;height:100%;width:0;background:var(--fg);border-radius:inherit;transition:width .9s var(--ease)}
-.rg em{font-style:normal;font-family:var(--m);font-size:.74rem;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
-#cloud .pos-foot .btn{flex:none}
-#cloud .pos-foot .btn[disabled]{opacity:.4;pointer-events:none}
-
-/* franja de plataformas */
-.strip{border-block:1px solid var(--line);overflow:hidden;padding:1.15rem 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.strip-in{display:flex;width:max-content;animation:marq 42s linear infinite}
-.strip:hover .strip-in{animation-play-state:paused}
-.strip span{display:flex;align-items:center;font-family:var(--d);font-size:clamp(1.35rem,3vw,2.1rem);font-weight:600;letter-spacing:-.035em;color:var(--mute);white-space:nowrap;transition:color .3s}
-.strip span:hover{color:var(--fg)}
-.strip span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--line2);margin:0 1.6rem}
-@keyframes marq{to{transform:translateX(-50%)}}
-
-/* global */
-.clocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-bottom:clamp(2rem,4vw,3rem)}
-.clk{padding:1.1rem 0;border-bottom:1px solid var(--line)}
-.clk+.clk{padding-left:1.2rem;border-left:1px solid var(--line)}
-.clk small{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--mute)}
-.clk small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--live)}
-.clk b{display:block;font-family:var(--d);font-weight:600;font-size:clamp(1.7rem,3.6vw,2.6rem);letter-spacing:-.04em;margin-top:.2rem;font-variant-numeric:tabular-nums}
-.gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
-.gcard{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:1.5rem;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .45s var(--ease),border-color .3s}
-.gcard:hover{transform:translateY(-4px);border-color:var(--line2)}
-.gcard small{font-family:var(--m);font-size:.75rem;color:var(--mute);letter-spacing:.06em}
-.gcard h3{font-size:1.55rem;margin-bottom:.5rem}
-.gcard p{color:var(--mute);font-size:.95rem}
-@media(max-width:980px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.clocks{grid-template-columns:repeat(2,minmax(0,1fr))}.clk:nth-child(3){padding-left:0;border-left:0}}
-@media(max-width:520px){.gl{grid-template-columns:1fr}.gcard{min-height:0;gap:2rem}}
-@media(prefers-reduced-motion:reduce){.strip-in{animation:none!important}}
-
-/* secciones */
-section{padding:clamp(5rem,10vw,8.5rem) 0}
-.head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:clamp(2.5rem,5vw,3.8rem)}
-.head p{color:var(--mute);max-width:40ch;justify-self:end}
-@media(max-width:820px){.head{grid-template-columns:1fr}.head p{justify-self:start}}
-
-/* servicios */
-.svc{border-top:1px solid var(--line)}
-.svc-row{border-bottom:1px solid var(--line)}
-.svc-btn{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px;gap:1.5rem;align-items:center;text-align:left;padding:1.6rem 0}
-.svc-btn h3{font-size:clamp(1.45rem,2.8vw,2.2rem);transition:transform .4s var(--ease)}
-.svc-btn p{color:var(--mute)}
-.svc-btn:hover h3{transform:translateX(.4rem)}
-.pl{width:20px;height:20px;position:relative;justify-self:end;transition:transform .45s var(--ease)}
-.pl::before,.pl::after{content:"";position:absolute;background:currentColor}
-.pl::before{left:0;right:0;top:50%;height:1.5px}.pl::after{top:0;bottom:0;left:50%;width:1.5px}
-.svc-row.open .pl{transform:rotate(135deg)}
-.svc-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
-.svc-row.open .svc-more{grid-template-rows:1fr}
-.svc-more>div{overflow:hidden}
-.svc-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px;gap:1.5rem;padding:0 0 1.8rem}
-.svc-in .ex{color:var(--mute);font-size:.95rem}
-.svc-in .ex b{display:block;color:var(--fg);font-weight:500;margin-bottom:.2rem}
-.tags{display:flex;flex-wrap:wrap;gap:.45rem;align-content:start}
-.tags span{font-size:.84rem;padding:.35rem .8rem;border:1px solid var(--line2);border-radius:99px}
-@media(max-width:760px){.svc-btn{grid-template-columns:1fr 24px;gap:.4rem}.svc-btn p{grid-column:1;grid-row:2;font-size:.95rem}.svc-btn .pl{grid-column:2;grid-row:1}.svc-in{grid-template-columns:1fr;gap:1rem}}
-
-
-/* proceso */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
-.step{position:relative;padding-top:1.4rem}
-.step::before,.step::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line)}
-.step::after{background:var(--fg);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease)}
-.step.in::after{transform:scaleX(1)}
-.step:nth-child(2)::after{transition-delay:.15s}.step:nth-child(3)::after{transition-delay:.3s}.step:nth-child(4)::after{transition-delay:.45s}
-.step small{font-family:var(--d);font-size:1rem;color:var(--mute);display:block;margin-bottom:3rem}
-.step h3{font-size:1.65rem;margin-bottom:.6rem}
-.step p{color:var(--mute);font-size:.98rem}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr);row-gap:3rem}}
-@media(max-width:520px){.steps{grid-template-columns:1fr}}
-
-/* estilo */
-.big div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2rem;border-bottom:1px solid var(--line);padding:.3rem 0}
-.big h3{font-size:clamp(3.2rem,12vw,9.5rem);letter-spacing:-.06em;line-height:1;color:var(--line2);transition:color .5s}
-.big div.on h3{color:var(--fg)}
-.big p{color:var(--mute);max-width:26ch;text-align:right}
-@media(max-width:700px){.big div{grid-template-columns:1fr;gap:.3rem}.big p{text-align:left;padding-bottom:1rem}}
-
-/* contacto */
-.mail{display:inline-block;font-family:var(--d);font-size:clamp(1.7rem,5.2vw,4.2rem);font-weight:600;letter-spacing:-.04em;line-height:1.05;margin:1.4rem 0 clamp(2.5rem,5vw,3.8rem);word-break:break-word;background:linear-gradient(var(--fg),var(--fg)) 0 100%/100% 1px no-repeat;padding-bottom:.6rem;transition:background-size .5s var(--ease),opacity .25s}
-.mail:hover{background-size:0 1px}
-.copied{font-size:.9rem;color:var(--mute);margin-left:.8rem;opacity:0;transition:opacity .3s}
-.copied.on{opacity:1}
-.cgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:start}
-.quote{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(1.4rem,3vw,2.2rem)}
-.quote h3{font-size:1.7rem;margin-bottom:.3rem}
-.quote>p{color:var(--mute);font-size:.95rem;margin-bottom:1.6rem}
-.q{margin-bottom:1.4rem}
-.q legend{font-size:.92rem;margin-bottom:.6rem;color:var(--mute)}
-fieldset{border:0}
-.chips{display:flex;flex-wrap:wrap;gap:.45rem}
-.chip{padding:.5rem .95rem;border-radius:99px;border:1px solid var(--line2);font-size:.9rem;transition:background .2s,color .2s,border-color .2s}
-.chip:hover{border-color:var(--fg)}
-.chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.field{display:grid;gap:.3rem;font-size:.92rem;color:var(--mute);margin-bottom:1.1rem}
-.field input,.field textarea{font:inherit;color:var(--fg);background:transparent;border:0;border-bottom:1px solid var(--line2);padding:.6rem 0;width:100%;border-radius:0;transition:border-color .25s}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--fg)}
-.field textarea{min-height:76px;resize:vertical}
-.send{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
-.hint{font-size:.88rem;color:var(--mute);margin-top:.8rem;min-height:1.4em}
-.side .methods{list-style:none;border-top:1px solid var(--line)}
-.methods a,.methods button{width:100%;display:flex;justify-content:space-between;gap:1rem;padding:1.05rem 0;border-bottom:1px solid var(--line);text-align:left;transition:padding .3s var(--ease)}
-.methods span:first-child{color:var(--mute)}
-.methods a:hover,.methods button:hover{padding-left:.6rem}
-.qr{margin-top:2rem;display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center}
-#qrcode{background:#fff;padding:10px;border-radius:12px;line-height:0;width:132px;height:132px}
-#qrcode img,#qrcode canvas{width:100%!important;height:auto!important}
-.qr p{font-size:.92rem;color:var(--mute);margin-bottom:.7rem}
-@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
-
-footer{border-top:1px solid var(--line);padding:2rem 0 calc(2rem + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:.9rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
-
-@media(max-width:520px){.cta .btn{flex:1;padding:.9rem .6rem;font-size:.9rem;white-space:nowrap}.step small{margin-bottom:1rem}.steps{row-gap:2.2rem}section{padding:4.5rem 0}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
-  .ln>span{transform:none}.lead,.cta,.demo{opacity:1;transform:none}.step::after{transform:scaleX(1)}html{scroll-behavior:auto}}
-.logoShape {
-    -webkit-mask-image: url("data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%20standalone%3D%22no%22%3F%3E%0A%3C%21--%20Created%20with%20Inkscape%20%28http%3A//www.inkscape.org/%29%20--%3E%0A%0A%3Csvg%0A%20%20%20width%3D%22124.0mm%22%0A%20%20%20height%3D%2247.900000000000006mm%22%0A%20%20%20viewBox%3D%2243.1%20115.5%20124.0%2047.900000000000006%22%0A%20%20%20version%3D%221.1%22%0A%20%20%20id%3D%22svg1%22%0A%20%20%20inkscape%3Aexport-filename%3D%22..%5CKiwiWhite.png%22%0A%20%20%20inkscape%3Aexport-xdpi%3D%22851.46729%22%0A%20%20%20inkscape%3Aexport-ydpi%3D%22851.46729%22%0A%20%20%20inkscape%3Aversion%3D%221.4.3%20%280d15f75%2C%202025-12-25%29%22%0A%20%20%20sodipodi%3Adocname%3D%22Kiwi.svg%22%0A%20%20%20xml%3Aspace%3D%22preserve%22%0A%20%20%20xmlns%3Ainkscape%3D%22http%3A//www.inkscape.org/namespaces/inkscape%22%0A%20%20%20xmlns%3Asodipodi%3D%22http%3A//sodipodi.sourceforge.net/DTD/sodipodi-0.dtd%22%0A%20%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%0A%20%20%20xmlns%3Asvg%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Csodipodi%3Anamedview%0A%20%20%20%20%20id%3D%22namedview1%22%0A%20%20%20%20%20pagecolor%3D%22%23ffffff%22%0A%20%20%20%20%20bordercolor%3D%22%23000000%22%0A%20%20%20%20%20borderopacity%3D%220.25%22%0A%20%20%20%20%20inkscape%3Ashowpageshadow%3D%222%22%0A%20%20%20%20%20inkscape%3Apageopacity%3D%220.0%22%0A%20%20%20%20%20inkscape%3Apagecheckerboard%3D%220%22%0A%20%20%20%20%20inkscape%3Adeskcolor%3D%22%23d1d1d1%22%0A%20%20%20%20%20inkscape%3Adocument-units%3D%22mm%22%0A%20%20%20%20%20inkscape%3Azoom%3D%220.7616793%22%0A%20%20%20%20%20inkscape%3Acx%3D%22188.3995%22%0A%20%20%20%20%20inkscape%3Acy%3D%22465.41898%22%0A%20%20%20%20%20inkscape%3Awindow-width%3D%221920%22%0A%20%20%20%20%20inkscape%3Awindow-height%3D%221057%22%0A%20%20%20%20%20inkscape%3Awindow-x%3D%22-8%22%0A%20%20%20%20%20inkscape%3Awindow-y%3D%22-8%22%0A%20%20%20%20%20inkscape%3Awindow-maximized%3D%221%22%0A%20%20%20%20%20inkscape%3Acurrent-layer%3D%22layer1%22%0A%20%20%20%20%20showgrid%3D%22false%22%20/%3E%3Cdefs%0A%20%20%20%20%20id%3D%22defs1%22%3E%3Cstyle%0A%20%20%20%20%20%20%20type%3D%22text/css%22%0A%20%20%20%20%20%20%20id%3D%22style1%22%3E%0A%20%20%20%3C%21%5BCDATA%5B%0A%20%20%20%20.fil1%20%7Bfill%3A%23ffffff%3Bfill-rule%3Anonzero%7D%0A%20%20%20%20.fil0%20%7Bfill%3Aurl%28%23id0%29%7D%0A%20%20%20%5D%5D%3E%0A%20%20%3C/style%3E%3CradialGradient%0A%20%20%20%20%20%20%20id%3D%22id0%22%0A%20%20%20%20%20%20%20gradientUnits%3D%22userSpaceOnUse%22%0A%20%20%20%20%20%20%20cx%3D%222.5%22%0A%20%20%20%20%20%20%20cy%3D%221.66667%22%0A%20%20%20%20%20%20%20r%3D%222.5%22%0A%20%20%20%20%20%20%20fx%3D%222.5%22%0A%20%20%20%20%20%20%20fy%3D%221.66667%22%3E%0A%20%20%20%3Cstop%0A%20%20%20offset%3D%220%22%0A%20%20%20style%3D%22stop-color%3A%23FEFEFE%22%0A%20%20%20id%3D%22stop1%22%20/%3E%0A%20%20%20%3Cstop%0A%20%20%20offset%3D%221%22%0A%20%20%20style%3D%22stop-color%3A%23E6E6E6%22%0A%20%20%20id%3D%22stop2%22%20/%3E%0A%20%20%3C/radialGradient%3E%3Cstyle%0A%20%20%20%20%20%20%20type%3D%22text/css%22%0A%20%20%20%20%20%20%20id%3D%22style1-0%22%3E%0A%20%20%20%3C%21%5BCDATA%5B%0A%20%20%20%20.fil1%20%7Bfill%3A%23ffffff%3Bfill-rule%3Anonzero%7D%0A%20%20%20%20.fil0%20%7Bfill%3Aurl%28%23id0%29%7D%0A%20%20%20%5D%5D%3E%0A%20%20%3C/style%3E%3CradialGradient%0A%20%20%20%20%20%20%20id%3D%22id0-9%22%0A%20%20%20%20%20%20%20gradientUnits%3D%22userSpaceOnUse%22%0A%20%20%20%20%20%20%20cx%3D%222.5%22%0A%20%20%20%20%20%20%20cy%3D%221.66667%22%0A%20%20%20%20%20%20%20r%3D%222.5%22%0A%20%20%20%20%20%20%20fx%3D%222.5%22%0A%20%20%20%20%20%20%20fy%3D%221.66667%22%3E%0A%20%20%20%3Cstop%0A%20%20%20offset%3D%220%22%0A%20%20%20style%3D%22stop-color%3A%23FEFEFE%22%0A%20%20%20id%3D%22stop1-4%22%20/%3E%0A%20%20%20%3Cstop%0A%20%20%20offset%3D%221%22%0A%20%20%20style%3D%22stop-color%3A%23E6E6E6%22%0A%20%20%20id%3D%22stop2-8%22%20/%3E%0A%20%20%3C/radialGradient%3E%3Cstyle%0A%20%20%20%20%20%20%20type%3D%22text/css%22%0A%20%20%20%20%20%20%20id%3D%22style1-09%22%3E%0A%20%20%20%3C%21%5BCDATA%5B%0A%20%20%20%20.fil1%20%7Bfill%3A%23ffffff%3Bfill-rule%3Anonzero%7D%0A%20%20%20%20.fil0%20%7Bfill%3Aurl%28%23id0%29%7D%0A%20%20%20%5D%5D%3E%0A%20%20%3C/style%3E%3CradialGradient%0A%20%20%20%20%20%20%20id%3D%22id0-4%22%0A%20%20%20%20%20%20%20gradientUnits%3D%22userSpaceOnUse%22%0A%20%20%20%20%20%20%20cx%3D%222.5%22%0A%20%20%20%20%20%20%20cy%3D%221.66667%22%0A%20%20%20%20%20%20%20r%3D%222.5%22%0A%20%20%20%20%20%20%20fx%3D%222.5%22%0A%20%20%20%20%20%20%20fy%3D%221.66667%22%3E%0A%20%20%20%3Cstop%0A%20%20%20offset%3D%220%22%0A%20%20%20style%3D%22stop-color%3A%23FEFEFE%22%0A%20%20%20id%3D%22stop1-8%22%20/%3E%0A%20%20%20%3Cstop%0A%20%20%20offset%3D%221%22%0A%20%20%20style%3D%22stop-color%3A%23E6E6E6%22%0A%20%20%20id%3D%22stop2-82%22%20/%3E%0A%20%20%3C/radialGradient%3E%3C/defs%3E%3Cg%0A%20%20%20%20%20inkscape%3Alabel%3D%22Layer%201%22%0A%20%20%20%20%20inkscape%3Agroupmode%3D%22layer%22%0A%20%20%20%20%20id%3D%22layer1%22%3E%3Cpath%0A%20%20%20%20%20%20%20id%3D%22text1%22%0A%20%20%20%20%20%20%20style%3D%22font-size%3A50.8px%3Bfont-family%3AExclamation%3B-inkscape-font-specification%3A%27Exclamation%2C%20Normal%27%3Bwriting-mode%3Alr-tb%3Bdirection%3Altr%3Bfill%3A%23ffffff%3Bfill-opacity%3A1%3Bstroke-width%3A28.1951%22%0A%20%20%20%20%20%20%20d%3D%22m%20127.97288%2C120.40212%20c%20-3.11089%2C-0.16866%20-6.33497%2C0.16833%20-9.27617%2C0.84297%20-3.11088%2C0.67463%20-6.10894%2C1.91142%20-8.6542%2C3.71044%20-0.84842%2C0.5622%20-2.60177%2C1.63036%20-2.9977%2C2.58609%20-0.50905%2C1.34926%200.39629%2C12.64972%201.18815%2C16.52887%200.67873%2C3.37316%201.69666%2C6.80207%203.22382%2C9.95036%201.24435%2C2.64231%203.56327%2C5.73474%206.73072%2C6.35315%201.4706%2C0.2811%203.11093%2C0.44934%204.6381%2C0.50556%201.64028%2C0%204.58147%2C0.16888%205.76926%2C-1.18038%201.07466%2C-1.18062%201.7536%2C-2.86731%202.54546%2C-4.21657%200.33937%2C-0.50598%201.6966%2C-0.44971%201.75316%2C0.16871%200.0566%2C1.29304%200.33929%2C2.81085%200.39585%2C4.1039%200.0565%2C0.44975%200.4524%2C0.84372%200.96146%2C0.7875%202.48871%2C-0.22488%205.2039%2C-0.95602%206.61794%2C-2.86748%201.41404%2C-1.79902%202.37535%2C-6.01522%203.0541%2C-8.76998%200.96154%2C-4.21645%201.69686%2C-8.48951%202.03623%2C-12.8184%200.28281%2C-2.81097%200.56601%2C-5.95885%200.057%2C-8.82603%20-0.16969%2C-1.01195%20-0.96193%2C-1.743%20-1.92348%2C-1.96788%20-2.88463%2C-0.61841%20-5.71259%2C-1.23682%20-8.59722%2C-1.85523%20-0.56562%2C-0.11244%20-1.07481%2C0.28135%20-1.07481%2C0.84354%20l%20-0.28251%2C11.6935%20c%200%2C0.16866%200.0562%2C0.28102%200.11278%2C0.39346%201.41404%2C2.86718%202.65888%2C5.84681%203.56385%2C8.88265%200.16969%2C0.61841%20-1.69722%2C0.33722%20-1.92346%2C-0.33742%20-0.56562%2C-1.96767%20-1.35715%2C-3.935%20-2.14901%2C-5.84645%20-0.11313%2C-0.16866%20-0.28291%2C-0.16866%20-0.33947%2C0%20-1.01811%2C2.9234%20-2.6584%2C5.50904%20-4.46837%2C8.09513%20-0.33937%2C0.50597%20-2.14926%2C-0.1685%20-1.69677%2C-0.78691%202.2059%2C-3.26073%204.18569%2C-6.52172%204.97755%2C-10.45708%20v%20-0.22476%20c%20-0.28281%2C-3.26072%20-0.67926%2C-6.46506%20-1.13175%2C-9.66956%20-0.11312%2C-0.89951%20-0.28256%2C-1.74281%20-0.45225%2C-2.5861%20-0.0566%2C-0.2811%20-0.113%2C-0.61832%20-0.22612%2C-0.95564%20-0.22625%2C-1.1806%20-1.24431%2C-2.02374%20-2.43211%2C-2.07996%20z%20m%20-27.4925%2C0.36258%20c%20-0.32523%2C0.002%20-0.646909%2C0.0168%20-0.957997%2C0.0309%20-2.714954%2C0.16866%20-5.430041%2C0.39362%20-8.144994%2C0.89959%20-2.319023%2C0.39354%20-5.995297%2C1.29282%20-6.956844%2C3.03562%20-0.113122%2C0.28109%20-0.16996%2C0.56204%20-0.283083%2C0.78691%20-0.05656%2C0.33732%20-0.05638%2C0.61833%20-0.05638%2C0.95564%20-0.05656%2C1.91146%200.735406%2C4.3852%201.640391%2C6.07178%200.791862%2C1.57414%202.545209%2C1.63055%204.298617%2C1.23702%201.187792%2C-0.2811%202.262323%2C-0.73086%203.393554%2C-1.29306%200.678738%2C-0.33731%202.828052%2C0.78725%201.866505%2C1.237%20-0.848417%2C0.44975%20-1.86681%2C0.84325%20-2.884917%2C1.12435%200.7353%2C6.80255%201.471083%2C13.37995%202.262941%2C20.23872%200.169684%2C1.51792%200.452515%2C3.71074%200.735323%2C4.7227%200.678738%2C2.13633%202.941077%2C1.51783%204.694484%2C0.95564%201.30092%2C-0.44976%201.97943%2C-0.73107%202.48848%2C-1.96789%200.62218%2C-1.57414%201.01828%2C-4.2161%201.24453%2C-5.84647%201.35748%2C-8.714%202.09281%2C-22.9942%200.73534%2C-29.06589%20-0.16969%2C-0.8433%20-0.50924%2C-2.07973%20-1.24454%2C-2.52948%20-0.84842%2C-0.50598%20-1.85572%2C-0.60097%20-2.83141%2C-0.59305%20z%20m%20-28.455686%2C0.052%20c%20-1.030479%2C0.003%20-2.01373%2C0.0488%20-2.876293%2C0.091%20-1.696845%2C0.0563%20-3.393485%2C0.16898%20-5.09033%2C0.45008%20-1.923093%2C0.33731%20-3.619631%2C1.40525%20-4.750862%2C3.03561%20-1.923091%2C2.86718%20-2.94146%2C6.52172%20-3.450515%2C9.89488%20-0.113123%2C0.67464%20-2.036072%2C0.1123%20-2.092634%2C-0.50611%20-0.226246%2C-2.0239%20-0.339448%2C-7.92714%20-0.905064%2C-8.99532%20-0.339368%2C-0.73085%20-1.244334%2C-0.50572%20-1.866511%2C-0.4495%20-1.923093%2C0.22488%20-5.090759%2C0.44977%20-5.882621%2C2.5861%20-0.79186%2C2.19255%20-0.452193%2C5.1159%20-0.282509%2C7.42089%200.226246%2C3.82292%200.621782%2C7.58937%201.243959%2C11.35607%200.509053%2C3.26073%201.075102%2C6.57792%202.093209%2C9.7262%200.282808%2C0.78707%200.565219%2C2.07995%201.243958%2C2.64215%201.074669%2C0.95573%203.50706%2C0.78726%205.317028%2C0.67482%200.395932%2C0%200.621929%2C-0.39356%200.452244%2C-0.73088%20-0.05656%2C-0.16866%20-0.16956%2C-0.33746%20-0.226122%2C-0.50612%20-0.904984%2C-2.02389%20-1.074398%2C-3.7664%20-1.017836%2C-6.01517%200%2C-0.61841%201.47048%2C-0.22518%201.527042%2C0.28079%200.05656%2C1.34927%200.05632%2C2.6986%200.452243%2C4.04786%200.395931%2C1.23683%200.961753%2C3.20458%201.979861%2C4.04787%201.979654%2C1.57414%206.334999%2C1.74255%208.710583%2C1.74255%202.092777%2C-0.0562%204.468384%2C-0.16868%206.504599%2C-0.73088%201.80997%2C-0.56219%201.583378%2C-2.02385%201.413693%2C-3.71043%20-0.565616%2C-4.10401%20-2.54531%2C-7.81444%20-4.638087%2C-11.30005%20-0.05656%2C-0.16866%20-0.113123%2C-0.33707%200%2C-0.44951%202.601831%2C-1.91146%204.581807%2C-5.05994%206.222091%2C-7.70225%201.866531%2C-3.03584%203.902538%2C-6.2964%205.09033%2C-9.66956%200.622178%2C-1.68659%200.735324%2C-3.54213%20-0.565591%2C-4.89141%20-1.993794%2C-1.98173%20-5.514423%2C-2.35015%20-8.605865%2C-2.33962%20z%20m%2091.129416%2C16.50712%20c%20-3.22401%2C-0.11243%20-6.44821%2C0.0564%20-9.61565%2C0.50613%20-1.41404%2C0.16866%20-2.94098%2C0.50568%20-3.78942%2C1.57385%20-0.45249%2C0.56219%20-0.62219%2C1.23721%20-0.73532%2C1.91184%20-0.22624%2C1.4617%20-0.0569%2C2.97944%200.11277%2C4.49737%200.62218%2C5.84681%201.92348%2C12.87446%201.92348%2C12.87446%200%2C0%200.2824%2C2.81078%204.41139%2C3.20431%204.18556%2C0.39354%208.03222%2C-0.84354%208.03222%2C-0.84354%202.77152%2C-0.67463%202.14879%2C-17.03425%202.03567%2C-20.96961%200%2C-0.33731%20-0.22617%2C-1.68661%20-0.39586%2C-2.02392%20-0.39593%2C-0.61842%20-1.24398%2C-0.73089%20-1.97928%2C-0.73089%20z%22%0A%20%20%20%20%20%20%20sodipodi%3Anodetypes%3D%22sccccccccccccccccccccccccccccccscssscccccccscccccccccssccccccccccccccccccccccccccccccccccccccccc%22%20/%3E%3Cpath%0A%20%20%20%20%20%20%20class%3D%22fil1%22%0A%20%20%20%20%20%20%20d%3D%22m%20154.26174%2C126.06405%20c%20-0.91049%2C-5.94134%200.84273%2C-8.51852%201.05276%2C-8.80217%200.0111%2C-0.0174%200.0244%2C-0.0343%200.0391%2C-0.0504%200.1521%2C-0.16768%200.41138%2C-0.18031%200.57908%2C-0.0282%20l%20-4.3e-4%2C6.5e-4%20c%200.0125%2C0.0109%202.43757%2C2.14936%202.55326%2C8.51972%200.89944%2C-0.91038%202.5772%2C-2.28084%204.80783%2C-2.66003%200.0164%2C-0.006%200.0332%2C-0.006%200.0505%2C-0.008%200.22533%2C-0.0217%200.42561%2C0.14355%200.44727%2C0.36888%20l%20-0.40808%2C0.0387%200.40651%2C-0.0385%20c%205.4e-4%2C0.009%200.31545%2C2.89401%20-2.39094%2C5.4604%201.5378%2C-0.14995%203.81817%2C-0.23165%204.21491%2C0.53885%200.0581%2C0.10456%200.07%2C0.23358%200.0224%2C0.35311%20l%20-9.3e-4%2C-3.7e-4%20c%20-0.0132%2C0.0338%20-0.67478%2C1.69304%20-4.54456%2C2.65572%200.57252%2C0.2455%201.16342%2C0.55238%201.40855%2C0.85322%200.0427%2C0.0428%200.0765%2C0.0954%200.0975%2C0.15666%200.0735%2C0.21422%20-0.0409%2C0.44738%20-0.25497%2C0.52071%20l%20-1.8e-4%2C-4.7e-4%20c%20-0.007%2C9.6e-4%20-2.12137%2C0.74391%20-4.14451%2C-0.0168%20l%200.10532%2C1.23511%20c%200.0193%2C0.22558%20-0.14813%2C0.42411%20-0.37365%2C0.44336%20l%20-1.43979%2C0.12277%20c%20-0.22554%2C0.0193%20-0.42405%2C-0.14812%20-0.4433%2C-0.37365%20l%20-0.10543%2C-1.23512%20c%20-1.7552%2C1.02814%20-3.81532%2C0.75868%20-4.05773%2C0.72236%20-0.20499%2C-0.02%20-0.36621%2C-0.19207%20-0.36877%2C-0.40287%20l%204.8e-4%2C2e-5%20c%20-0.003%2C-0.37231%200.66326%2C-0.89628%201.31783%2C-1.32065%20-3.62987%2C-0.26762%20-4.72392%2C-1.5599%20-4.90147%2C-1.8072%20-0.0723%2C-0.0904%20-0.10585%2C-0.21099%20-0.0823%2C-0.33362%20l%209.4e-4%2C1.7e-4%20c%200.17031%2C-0.87051%202.50096%2C-1.18785%204.07755%2C-1.30317%20-2.89548%2C-1.93301%20-3.24379%2C-4.58501%20-3.27791%2C-4.93697%20-0.003%2C-0.0225%20-0.007%2C-0.0454%20-0.005%2C-0.0688%20-9.6e-4%2C-0.22635%200.18145%2C-0.41086%200.40788%2C-0.41199%20l%20-2e-5%2C3.2e-4%20c%202.27283%2C-0.0114%204.16765%2C1.06%205.21178%2C1.80738%20z%22%0A%20%20%20%20%20%20%20id%3D%22path2%22%0A%20%20%20%20%20%20%20style%3D%22clip-rule%3Aevenodd%3Bfill%3A%23ffffff%3Bfill-opacity%3A1%3Bfill-rule%3Aevenodd%3Bstroke-width%3A12.1302%3Bimage-rendering%3AoptimizeQuality%3Bshape-rendering%3AgeometricPrecision%3Btext-rendering%3AgeometricPrecision%22%0A%20%20%20%20%20%20%20sodipodi%3Anodetypes%3D%22cccccccccccccccccccccssssccccccccccccccc%22%20/%3E%3C/g%3E%3C/svg%3E%0A");
-    mask-image: url("data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%20standalone%3D%22no%22%3F%3E%0A%3C%21--%20Created%20with%20Inkscape%20%28http%3A//www.inkscape.org/%29%20--%3E%0A%0A%3Csvg%0A%20%20%20width%3D%22124.0mm%22%0A%20%20%20height%3D%2247.900000000000006mm%22%0A%20%20%20viewBox%3D%2243.1%20115.5%20124.0%2047.900000000000006%22%0A%20%20%20version%3D%221.1%22%0A%20%20%20id%3D%22svg1%22%0A%20%20%20inkscape%3Aexport-filename%3D%22..%5CKiwiWhite.png%22%0A%20%20%20inkscape%3Aexport-xdpi%3D%22851.46729%22%0A%20%20%20inkscape%3Aexport-ydpi%3D%22851.46729%22%0A%20%20%20inkscape%3Aversion%3D%221.4.3%20%280d15f75%2C%202025-12-25%29%22%0A%20%20%20sodipodi%3Adocname%3D%22Kiwi.svg%22%0A%20%20%20xml%3Aspace%3D%22preserve%22%0A%20%20%20xmlns%3Ainkscape%3D%22http%3A//www.inkscape.org/namespaces/inkscape%22%0A%20%20%20xmlns%3Asodipodi%3D%22http%3A//sodipodi.sourceforge.net/DTD/sodipodi-0.dtd%22%0A%20%20%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%0A%20%20%20xmlns%3Asvg%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Csodipodi%3Anamedview%0A%20%20%20%20%20id%3D%22namedview1%22%0A%20%20%20%20%20pagecolor%3D%22%23ffffff%22%0A%20%20%20%20%20bordercolor%3D%22%23000000%22%0A%20%20%20%20%20borderopacity%3D%220.25%22%0A%20%20%20%20%20inkscape%3Ashowpageshadow%3D%222%22%0A%20%20%20%20%20inkscape%3Apageopacity%3D%220.0%22%0A%20%20%20%20%20inkscape%3Apagecheckerboard%3D%220%22%0A%20%20%20%20%20inkscape%3Adeskcolor%3D%22%23d1d1d1%22%0A%20%20%20%20%20inkscape%3Adocument-units%3D%22mm%22%0A%20%20%20%20%20inkscape%3Azoom%3D%220.7616793%22%0A%20%20%20%20%20inkscape%3Acx%3D%22188.3995%22%0A%20%20%20%20%20inkscape%3Acy%3D%22465.41898%22%0A%20%20%20%20%20inkscape%3Awindow-width%3D%221920%22%0A%20%20%20%20%20inkscape%3Awindow-height%3D%221057%22%0A%20%20%20%20%20inkscape%3Awindow-x%3D%22-8%22%0A%20%20%20%20%20inkscape%3Awindow-y%3D%22-8%22%0A%20%20%20%20%20inkscape%3Awindow-maximized%3D%221%22%0A%20%20%20%20%20inkscape%3Acurrent-layer%3D%22layer1%22%0A%20%20%20%20%20showgrid%3D%22false%22%20/%3E%3Cdefs%0A%20%20%20%20%20id%3D%22defs1%22%3E%3Cstyle%0A%20%20%20%20%20%20%20type%3D%22text/css%22%0A%20%20%20%20%20%20%20id%3D%22style1%22%3E%0A%20%20%20%3C%21%5BCDATA%5B%0A%20%20%20%20.fil1%20%7Bfill%3A%23ffffff%3Bfill-rule%3Anonzero%7D%0A%20%20%20%20.fil0%20%7Bfill%3Aurl%28%23id0%29%7D%0A%20%20%20%5D%5D%3E%0A%20%20%3C/style%3E%3CradialGradient%0A%20%20%20%20%20%20%20id%3D%22id0%22%0A%20%20%20%20%20%20%20gradientUnits%3D%22userSpaceOnUse%22%0A%20%20%20%20%20%20%20cx%3D%222.5%22%0A%20%20%20%20%20%20%20cy%3D%221.66667%22%0A%20%20%20%20%20%20%20r%3D%222.5%22%0A%20%20%20%20%20%20%20fx%3D%222.5%22%0A%20%20%20%20%20%20%20fy%3D%221.66667%22%3E%0A%20%20%20%3Cstop%0A%20%20%20offset%3D%220%22%0A%20%20%20style%3D%22stop-color%3A%23FEFEFE%22%0A%20%20%20id%3D%22stop1%22%20/%3E%0A%20%20%20%3Cstop%0A%20%20%20offset%3D%221%22%0A%20%20%20style%3D%22stop-color%3A%23E6E6E6%22%0A%20%20%20id%3D%22stop2%22%20/%3E%0A%20%20%3C/radialGradient%3E%3Cstyle%0A%20%20%20%20%20%20%20type%3D%22text/css%22%0A%20%20%20%20%20%20%20id%3D%22style1-0%22%3E%0A%20%20%20%3C%21%5BCDATA%5B%0A%20%20%20%20.fil1%20%7Bfill%3A%23ffffff%3Bfill-rule%3Anonzero%7D%0A%20%20%20%20.fil0%20%7Bfill%3Aurl%28%23id0%29%7D%0A%20%20%20%5D%5D%3E%0A%20%20%3C/style%3E%3CradialGradient%0A%20%20%20%20%20%20%20id%3D%22id0-9%22%0A%20%20%20%20%20%20%20gradientUnits%3D%22userSpaceOnUse%22%0A%20%20%20%20%20%20%20cx%3D%222.5%22%0A%20%20%20%20%20%20%20cy%3D%221.66667%22%0A%20%20%20%20%20%20%20r%3D%222.5%22%0A%20%20%20%20%20%20%20fx%3D%222.5%22%0A%20%20%20%20%20%20%20fy%3D%221.66667%22%3E%0A%20%20%20%3Cstop%0A%20%20%20offset%3D%220%22%0A%20%20%20style%3D%22stop-color%3A%23FEFEFE%22%0A%20%20%20id%3D%22stop1-4%22%20/%3E%0A%20%20%20%3Cstop%0A%20%20%20offset%3D%221%22%0A%20%20%20style%3D%22stop-color%3A%23E6E6E6%22%0A%20%20%20id%3D%22stop2-8%22%20/%3E%0A%20%20%3C/radialGradient%3E%3Cstyle%0A%20%20%20%20%20%20%20type%3D%22text/css%22%0A%20%20%20%20%20%20%20id%3D%22style1-09%22%3E%0A%20%20%20%3C%21%5BCDATA%5B%0A%20%20%20%20.fil1%20%7Bfill%3A%23ffffff%3Bfill-rule%3Anonzero%7D%0A%20%20%20%20.fil0%20%7Bfill%3Aurl%28%23id0%29%7D%0A%20%20%20%5D%5D%3E%0A%20%20%3C/style%3E%3CradialGradient%0A%20%20%20%20%20%20%20id%3D%22id0-4%22%0A%20%20%20%20%20%20%20gradientUnits%3D%22userSpaceOnUse%22%0A%20%20%20%20%20%20%20cx%3D%222.5%22%0A%20%20%20%20%20%20%20cy%3D%221.66667%22%0A%20%20%20%20%20%20%20r%3D%222.5%22%0A%20%20%20%20%20%20%20fx%3D%222.5%22%0A%20%20%20%20%20%20%20fy%3D%221.66667%22%3E%0A%20%20%20%3Cstop%0A%20%20%20offset%3D%220%22%0A%20%20%20style%3D%22stop-color%3A%23FEFEFE%22%0A%20%20%20id%3D%22stop1-8%22%20/%3E%0A%20%20%20%3Cstop%0A%20%20%20offset%3D%221%22%0A%20%20%20style%3D%22stop-color%3A%23E6E6E6%22%0A%20%20%20id%3D%22stop2-82%22%20/%3E%0A%20%20%3C/radialGradient%3E%3C/defs%3E%3Cg%0A%20%20%20%20%20inkscape%3Alabel%3D%22Layer%201%22%0A%20%20%20%20%20inkscape%3Agroupmode%3D%22layer%22%0A%20%20%20%20%20id%3D%22layer1%22%3E%3Cpath%0A%20%20%20%20%20%20%20id%3D%22text1%22%0A%20%20%20%20%20%20%20style%3D%22font-size%3A50.8px%3Bfont-family%3AExclamation%3B-inkscape-font-specification%3A%27Exclamation%2C%20Normal%27%3Bwriting-mode%3Alr-tb%3Bdirection%3Altr%3Bfill%3A%23ffffff%3Bfill-opacity%3A1%3Bstroke-width%3A28.1951%22%0A%20%20%20%20%20%20%20d%3D%22m%20127.97288%2C120.40212%20c%20-3.11089%2C-0.16866%20-6.33497%2C0.16833%20-9.27617%2C0.84297%20-3.11088%2C0.67463%20-6.10894%2C1.91142%20-8.6542%2C3.71044%20-0.84842%2C0.5622%20-2.60177%2C1.63036%20-2.9977%2C2.58609%20-0.50905%2C1.34926%200.39629%2C12.64972%201.18815%2C16.52887%200.67873%2C3.37316%201.69666%2C6.80207%203.22382%2C9.95036%201.24435%2C2.64231%203.56327%2C5.73474%206.73072%2C6.35315%201.4706%2C0.2811%203.11093%2C0.44934%204.6381%2C0.50556%201.64028%2C0%204.58147%2C0.16888%205.76926%2C-1.18038%201.07466%2C-1.18062%201.7536%2C-2.86731%202.54546%2C-4.21657%200.33937%2C-0.50598%201.6966%2C-0.44971%201.75316%2C0.16871%200.0566%2C1.29304%200.33929%2C2.81085%200.39585%2C4.1039%200.0565%2C0.44975%200.4524%2C0.84372%200.96146%2C0.7875%202.48871%2C-0.22488%205.2039%2C-0.95602%206.61794%2C-2.86748%201.41404%2C-1.79902%202.37535%2C-6.01522%203.0541%2C-8.76998%200.96154%2C-4.21645%201.69686%2C-8.48951%202.03623%2C-12.8184%200.28281%2C-2.81097%200.56601%2C-5.95885%200.057%2C-8.82603%20-0.16969%2C-1.01195%20-0.96193%2C-1.743%20-1.92348%2C-1.96788%20-2.88463%2C-0.61841%20-5.71259%2C-1.23682%20-8.59722%2C-1.85523%20-0.56562%2C-0.11244%20-1.07481%2C0.28135%20-1.07481%2C0.84354%20l%20-0.28251%2C11.6935%20c%200%2C0.16866%200.0562%2C0.28102%200.11278%2C0.39346%201.41404%2C2.86718%202.65888%2C5.84681%203.56385%2C8.88265%200.16969%2C0.61841%20-1.69722%2C0.33722%20-1.92346%2C-0.33742%20-0.56562%2C-1.96767%20-1.35715%2C-3.935%20-2.14901%2C-5.84645%20-0.11313%2C-0.16866%20-0.28291%2C-0.16866%20-0.33947%2C0%20-1.01811%2C2.9234%20-2.6584%2C5.50904%20-4.46837%2C8.09513%20-0.33937%2C0.50597%20-2.14926%2C-0.1685%20-1.69677%2C-0.78691%202.2059%2C-3.26073%204.18569%2C-6.52172%204.97755%2C-10.45708%20v%20-0.22476%20c%20-0.28281%2C-3.26072%20-0.67926%2C-6.46506%20-1.13175%2C-9.66956%20-0.11312%2C-0.89951%20-0.28256%2C-1.74281%20-0.45225%2C-2.5861%20-0.0566%2C-0.2811%20-0.113%2C-0.61832%20-0.22612%2C-0.95564%20-0.22625%2C-1.1806%20-1.24431%2C-2.02374%20-2.43211%2C-2.07996%20z%20m%20-27.4925%2C0.36258%20c%20-0.32523%2C0.002%20-0.646909%2C0.0168%20-0.957997%2C0.0309%20-2.714954%2C0.16866%20-5.430041%2C0.39362%20-8.144994%2C0.89959%20-2.319023%2C0.39354%20-5.995297%2C1.29282%20-6.956844%2C3.03562%20-0.113122%2C0.28109%20-0.16996%2C0.56204%20-0.283083%2C0.78691%20-0.05656%2C0.33732%20-0.05638%2C0.61833%20-0.05638%2C0.95564%20-0.05656%2C1.91146%200.735406%2C4.3852%201.640391%2C6.07178%200.791862%2C1.57414%202.545209%2C1.63055%204.298617%2C1.23702%201.187792%2C-0.2811%202.262323%2C-0.73086%203.393554%2C-1.29306%200.678738%2C-0.33731%202.828052%2C0.78725%201.866505%2C1.237%20-0.848417%2C0.44975%20-1.86681%2C0.84325%20-2.884917%2C1.12435%200.7353%2C6.80255%201.471083%2C13.37995%202.262941%2C20.23872%200.169684%2C1.51792%200.452515%2C3.71074%200.735323%2C4.7227%200.678738%2C2.13633%202.941077%2C1.51783%204.694484%2C0.95564%201.30092%2C-0.44976%201.97943%2C-0.73107%202.48848%2C-1.96789%200.62218%2C-1.57414%201.01828%2C-4.2161%201.24453%2C-5.84647%201.35748%2C-8.714%202.09281%2C-22.9942%200.73534%2C-29.06589%20-0.16969%2C-0.8433%20-0.50924%2C-2.07973%20-1.24454%2C-2.52948%20-0.84842%2C-0.50598%20-1.85572%2C-0.60097%20-2.83141%2C-0.59305%20z%20m%20-28.455686%2C0.052%20c%20-1.030479%2C0.003%20-2.01373%2C0.0488%20-2.876293%2C0.091%20-1.696845%2C0.0563%20-3.393485%2C0.16898%20-5.09033%2C0.45008%20-1.923093%2C0.33731%20-3.619631%2C1.40525%20-4.750862%2C3.03561%20-1.923091%2C2.86718%20-2.94146%2C6.52172%20-3.450515%2C9.89488%20-0.113123%2C0.67464%20-2.036072%2C0.1123%20-2.092634%2C-0.50611%20-0.226246%2C-2.0239%20-0.339448%2C-7.92714%20-0.905064%2C-8.99532%20-0.339368%2C-0.73085%20-1.244334%2C-0.50572%20-1.866511%2C-0.4495%20-1.923093%2C0.22488%20-5.090759%2C0.44977%20-5.882621%2C2.5861%20-0.79186%2C2.19255%20-0.452193%2C5.1159%20-0.282509%2C7.42089%200.226246%2C3.82292%200.621782%2C7.58937%201.243959%2C11.35607%200.509053%2C3.26073%201.075102%2C6.57792%202.093209%2C9.7262%200.282808%2C0.78707%200.565219%2C2.07995%201.243958%2C2.64215%201.074669%2C0.95573%203.50706%2C0.78726%205.317028%2C0.67482%200.395932%2C0%200.621929%2C-0.39356%200.452244%2C-0.73088%20-0.05656%2C-0.16866%20-0.16956%2C-0.33746%20-0.226122%2C-0.50612%20-0.904984%2C-2.02389%20-1.074398%2C-3.7664%20-1.017836%2C-6.01517%200%2C-0.61841%201.47048%2C-0.22518%201.527042%2C0.28079%200.05656%2C1.34927%200.05632%2C2.6986%200.452243%2C4.04786%200.395931%2C1.23683%200.961753%2C3.20458%201.979861%2C4.04787%201.979654%2C1.57414%206.334999%2C1.74255%208.710583%2C1.74255%202.092777%2C-0.0562%204.468384%2C-0.16868%206.504599%2C-0.73088%201.80997%2C-0.56219%201.583378%2C-2.02385%201.413693%2C-3.71043%20-0.565616%2C-4.10401%20-2.54531%2C-7.81444%20-4.638087%2C-11.30005%20-0.05656%2C-0.16866%20-0.113123%2C-0.33707%200%2C-0.44951%202.601831%2C-1.91146%204.581807%2C-5.05994%206.222091%2C-7.70225%201.866531%2C-3.03584%203.902538%2C-6.2964%205.09033%2C-9.66956%200.622178%2C-1.68659%200.735324%2C-3.54213%20-0.565591%2C-4.89141%20-1.993794%2C-1.98173%20-5.514423%2C-2.35015%20-8.605865%2C-2.33962%20z%20m%2091.129416%2C16.50712%20c%20-3.22401%2C-0.11243%20-6.44821%2C0.0564%20-9.61565%2C0.50613%20-1.41404%2C0.16866%20-2.94098%2C0.50568%20-3.78942%2C1.57385%20-0.45249%2C0.56219%20-0.62219%2C1.23721%20-0.73532%2C1.91184%20-0.22624%2C1.4617%20-0.0569%2C2.97944%200.11277%2C4.49737%200.62218%2C5.84681%201.92348%2C12.87446%201.92348%2C12.87446%200%2C0%200.2824%2C2.81078%204.41139%2C3.20431%204.18556%2C0.39354%208.03222%2C-0.84354%208.03222%2C-0.84354%202.77152%2C-0.67463%202.14879%2C-17.03425%202.03567%2C-20.96961%200%2C-0.33731%20-0.22617%2C-1.68661%20-0.39586%2C-2.02392%20-0.39593%2C-0.61842%20-1.24398%2C-0.73089%20-1.97928%2C-0.73089%20z%22%0A%20%20%20%20%20%20%20sodipodi%3Anodetypes%3D%22sccccccccccccccccccccccccccccccscssscccccccscccccccccssccccccccccccccccccccccccccccccccccccccccc%22%20/%3E%3Cpath%0A%20%20%20%20%20%20%20class%3D%22fil1%22%0A%20%20%20%20%20%20%20d%3D%22m%20154.26174%2C126.06405%20c%20-0.91049%2C-5.94134%200.84273%2C-8.51852%201.05276%2C-8.80217%200.0111%2C-0.0174%200.0244%2C-0.0343%200.0391%2C-0.0504%200.1521%2C-0.16768%200.41138%2C-0.18031%200.57908%2C-0.0282%20l%20-4.3e-4%2C6.5e-4%20c%200.0125%2C0.0109%202.43757%2C2.14936%202.55326%2C8.51972%200.89944%2C-0.91038%202.5772%2C-2.28084%204.80783%2C-2.66003%200.0164%2C-0.006%200.0332%2C-0.006%200.0505%2C-0.008%200.22533%2C-0.0217%200.42561%2C0.14355%200.44727%2C0.36888%20l%20-0.40808%2C0.0387%200.40651%2C-0.0385%20c%205.4e-4%2C0.009%200.31545%2C2.89401%20-2.39094%2C5.4604%201.5378%2C-0.14995%203.81817%2C-0.23165%204.21491%2C0.53885%200.0581%2C0.10456%200.07%2C0.23358%200.0224%2C0.35311%20l%20-9.3e-4%2C-3.7e-4%20c%20-0.0132%2C0.0338%20-0.67478%2C1.69304%20-4.54456%2C2.65572%200.57252%2C0.2455%201.16342%2C0.55238%201.40855%2C0.85322%200.0427%2C0.0428%200.0765%2C0.0954%200.0975%2C0.15666%200.0735%2C0.21422%20-0.0409%2C0.44738%20-0.25497%2C0.52071%20l%20-1.8e-4%2C-4.7e-4%20c%20-0.007%2C9.6e-4%20-2.12137%2C0.74391%20-4.14451%2C-0.0168%20l%200.10532%2C1.23511%20c%200.0193%2C0.22558%20-0.14813%2C0.42411%20-0.37365%2C0.44336%20l%20-1.43979%2C0.12277%20c%20-0.22554%2C0.0193%20-0.42405%2C-0.14812%20-0.4433%2C-0.37365%20l%20-0.10543%2C-1.23512%20c%20-1.7552%2C1.02814%20-3.81532%2C0.75868%20-4.05773%2C0.72236%20-0.20499%2C-0.02%20-0.36621%2C-0.19207%20-0.36877%2C-0.40287%20l%204.8e-4%2C2e-5%20c%20-0.003%2C-0.37231%200.66326%2C-0.89628%201.31783%2C-1.32065%20-3.62987%2C-0.26762%20-4.72392%2C-1.5599%20-4.90147%2C-1.8072%20-0.0723%2C-0.0904%20-0.10585%2C-0.21099%20-0.0823%2C-0.33362%20l%209.4e-4%2C1.7e-4%20c%200.17031%2C-0.87051%202.50096%2C-1.18785%204.07755%2C-1.30317%20-2.89548%2C-1.93301%20-3.24379%2C-4.58501%20-3.27791%2C-4.93697%20-0.003%2C-0.0225%20-0.007%2C-0.0454%20-0.005%2C-0.0688%20-9.6e-4%2C-0.22635%200.18145%2C-0.41086%200.40788%2C-0.41199%20l%20-2e-5%2C3.2e-4%20c%202.27283%2C-0.0114%204.16765%2C1.06%205.21178%2C1.80738%20z%22%0A%20%20%20%20%20%20%20id%3D%22path2%22%0A%20%20%20%20%20%20%20style%3D%22clip-rule%3Aevenodd%3Bfill%3A%23ffffff%3Bfill-opacity%3A1%3Bfill-rule%3Aevenodd%3Bstroke-width%3A12.1302%3Bimage-rendering%3AoptimizeQuality%3Bshape-rendering%3AgeometricPrecision%3Btext-rendering%3AgeometricPrecision%22%0A%20%20%20%20%20%20%20sodipodi%3Anodetypes%3D%22cccccccccccccccccccccssssccccccccccccccc%22%20/%3E%3C/g%3E%3C/svg%3E%0A");
-    -webkit-mask-size: contain; mask-size: contain;
-    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-    -webkit-mask-position: center; mask-position: center;
-    background-color: #ffffff;
-  }
-.brand{display:inline-flex;align-items:center;gap:.7rem;line-height:1}
-.brand-logo{position:relative;width:84px;aspect-ratio:124/47.9;isolation:isolate;flex:none;margin-top:-4px}
-.brand-logo #gkLogo{position:absolute;inset:0;width:100%;height:100%;opacity:0;background-color:#fff}
-[data-theme=light] .brand-logo{filter:invert(1)}
-.brand .bt{font-family:var(--d);font-weight:500;font-size:1.02rem;letter-spacing:-.01em;color:var(--mute);padding-left:.7rem;border-left:1px solid var(--line2);height:1.15rem;display:inline-flex;align-items:center;margin-top:5px;transition:opacity .5s ease,transform .5s var(--ease)}
-@media(max-width:400px){.brand-logo{width:74px}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kiwi-logo.css">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<canvas id="stars" aria-hidden="true"></canvas>
-<script>try{const t=localStorage.getItem('gk-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<div id="bar" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
 
 <header id="hdr">
   <div class="wrap nav">
-    <a href="#inicio" class="brand" id="brand" aria-label="gK1wi Developers"><span class="brand-logo" id="gkLogoWrap"><span id="gkLogo" class="logoShape"></span></span><span class="bt">Developers</span></a>
-    <ul>
-      <li><a href="#servicios" data-i18n="nav.svc">Servicios</a></li>
-      <li><a href="#global" data-i18n="nav.global">Global</a></li>
-      <li><a href="#proceso" data-i18n="nav.proc">Proceso</a></li>
-      <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
-    </ul>
+    <a href="./" class="brand" id="brand" aria-label="gK1wi Developers"><span class="brand-logo" id="gkLogoWrap"><span id="gkLogo" class="logoShape"></span></span><span class="bt">Developers</span></a>
     <div class="tools">
-      <button class="theme lang" id="lang" type="button" data-i18n-aria="aria.lang" aria-label="Switch to English">EN</button>
-      <button class="theme" id="theme" type="button" data-i18n-aria="aria.theme" aria-label="Cambiar entre modo claro y oscuro"><i></i></button>
-      <a class="btn solid sm" href="#contacto" data-i18n="nav.quote">Cotizar</a>
+      <button class="pill ghost" id="lang" type="button" aria-label="Switch to English">EN</button>
+      <a class="pill solid" href="contacto/" data-i18n="nav.contact">Contacto</a>
     </div>
   </div>
 </header>
 
-<main id="inicio">
-  <section class="hero" id="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
-      <div class="planet big" id="pBig"><i class="surf"></i><i class="atmo"></i></div>
-      <div class="orbit"><i class="moon"></i></div>
-      <div class="planet ringed" id="pRing"><i class="ring back"></i><i class="ball"></i><i class="ring front"></i></div>
-    </div>
+<main>
+  <!-- HERO -->
+  <section class="hero">
     <div class="wrap">
-      <div>
-        <h1>
-          <span class="ln"><span data-i18n="hero.l1">Software</span></span>
-          <span class="ln"><span><em class="shine" data-i18n="hero.l2">sin límites,</em></span></span>
-          <span class="ln dim"><span data-i18n="hero.l3">para el universo.</span></span>
-        </h1>
-        <p class="lead" data-i18n-html="hero.lead"><b>gK1wi Developers</b> es un estudio de desarrollo de software: escritorio, móvil, web, nube, IA, multimedia y videojuegos. Del concepto al lanzamiento, trabajando directo con quien escribe el código.</p>
-        <div class="cta">
-          <a class="btn solid" href="#contacto" data-i18n="hero.cta1">Cotiza tu proyecto</a>
-          <a class="btn" href="#servicios" data-i18n="hero.cta2">Ver servicios</a>
-        </div>
+      <p class="eyebrow up" style="--d:.1s" data-i18n="hero.eyebrow">Estudio de desarrollo de software</p>
+      <h1>
+        <span class="ln"><span style="--d:.2s" data-i18n="hero.l1">Software a la medida,</span></span>
+        <span class="ln"><span style="--d:.32s"><em data-i18n="hero.l2">hecho para durar.</em></span></span>
+      </h1>
+      <p class="lead up" style="--d:.55s" data-i18n="hero.lead">Diseñamos y construimos sistemas, aplicaciones y plataformas para negocios que quieren crecer con tecnología confiable.</p>
+      <div class="cta up" style="--d:.7s">
+        <a class="btn solid" href="contacto/"><span data-i18n="hero.cta">Iniciar un proyecto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#servicios" data-i18n="hero.cta2">Ver servicios</a>
       </div>
+    </div>
+    <div class="wrap trust up" style="--d:.9s">
+      <span data-i18n="trust.1">Seguridad de nivel empresarial</span>
+      <span data-i18n="trust.2">Trato directo</span>
+      <span data-i18n="trust.3">Hecho en México, para el mundo</span>
+    </div>
+  </section>
 
-      <div class="demo" id="demo">
-        <div class="dtabs" id="dtabs" role="tablist" data-i18n-aria="aria.tabs" aria-label="Demos">
-          <button type="button" role="tab" aria-selected="true" data-tab="0" data-i18n="tab.pos">Punto de venta</button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="1" data-i18n="tab.cloud">Nube</button>
-          <i class="dtab-ind" id="dtabInd" aria-hidden="true"></i>
-        </div>
-        <div class="float f1" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><small data-i18n="fl1.s">Licencia</small><b data-i18n="fl1.b">Protegida y activa</b></span></div>
-        <div class="float f2" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><small data-i18n="fl2.s">Respaldo en la nube</small><b data-i18n="fl2.b">Sincronizado</b></span></div>
-        <div class="stage" id="stage">
-          <div class="pane on" role="tabpanel">
-            <div class="pos" id="pos">
-          <div class="pos-top"><span class="live" aria-hidden="true"></span><b data-i18n="pos.reg">Caja 1</b><span class="mute" data-i18n="pos.table">Mesa 4</span><span class="clock" id="clock"></span></div>
-          <div class="pos-body">
-            <div class="menu" id="menu" role="group" data-i18n-aria="aria.menu" aria-label="Productos"></div>
-            <div class="ticket" id="ticket">
-              <div class="t-head"><span><span data-i18n="pos.order">Orden</span> #<span id="ordNo">1042</span></span><span id="tCount"></span></div>
-              <ul class="t-list" id="tList" aria-live="polite"></ul>
-              <div class="t-total"><span class="mute" data-i18n="pos.total">Total</span><b id="tTotal">$0</b></div>
-              <button class="pay" id="pay" disabled data-i18n="pos.pay">Cobrar</button>
-            </div>
-          </div>
-          <div class="pos-foot">
-            <div><small data-i18n="pos.sales">Ventas de hoy</small><b id="sales"></b></div>
-            <svg class="spark" id="spark" viewBox="0 0 200 38" preserveAspectRatio="none" aria-hidden="true"><path class="area" id="sparkA"/><path id="sparkL"/></svg>
-          </div>
-          <div class="toast" id="toast" role="status"></div>
-        </div>
-          </div>
-          <div class="pane" role="tabpanel" inert>
-            <div class="pos" id="cloud">
-              <div class="pos-top"><span class="live" aria-hidden="true"></span><b>gk deploy</b><span class="mute" data-i18n="cl.env">Producción</span><span class="clock"></span></div>
-              <div class="term" id="term" aria-live="polite"></div>
-              <div class="regions" id="regions"></div>
-              <div class="pos-foot">
-                <div><small data-i18n="cl.req">Solicitudes / min</small><b id="clReq"></b></div>
-                <svg class="spark" viewBox="0 0 200 38" preserveAspectRatio="none" aria-hidden="true"><path class="area" id="clSparkA"/><path id="clSparkL"/></svg>
-                <button class="btn sm" type="button" id="clRun" data-i18n="cl.run">Desplegar</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="demo-note" data-i18n="demo.note">Demos reales: cobra y despliega.</p>
+  <!-- SERVICIOS -->
+  <section id="servicios" class="sec">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="eyebrow"><b>01</b> <span data-i18n="svc.k">Servicios</span></p>
+        <h2 data-i18n="svc.h">Lo que <em>construimos.</em></h2>
+      </div>
+      <ul class="svc">
+        <li class="rv"><span class="n">01</span><h3 data-i18n="s1.t">Sistemas para negocios</h3><p data-i18n="s1.d">Punto de venta, inventario y administración en un solo lugar.</p></li>
+        <li class="rv"><span class="n">02</span><h3 data-i18n="s2.t">Aplicaciones</h3><p data-i18n="s2.d">De escritorio y móviles, rápidas y fáciles de usar.</p></li>
+        <li class="rv"><span class="n">03</span><h3 data-i18n="s3.t">Web y nube</h3><p data-i18n="s3.d">Sitios, plataformas y paneles disponibles desde cualquier lugar.</p></li>
+        <li class="rv"><span class="n">04</span><h3 data-i18n="s4.t">A la medida</h3><p data-i18n="s4.d">Automatización, inteligencia artificial y lo que tu idea necesite.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PRINCIPIOS -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="eyebrow"><b>02</b> <span data-i18n="why.k">Por qué gK1wi</span></p>
+        <h2 data-i18n="why.h">Calidad que <em>se nota.</em></h2>
+      </div>
+      <div class="pillars">
+        <article class="rv">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3 data-i18n="p1.t">Seguro</h3>
+          <p data-i18n="p1.d">Tu información y tu sistema protegidos con licencias propias y cifrado.</p>
+        </article>
+        <article class="rv">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3z"/></svg>
+          <h3 data-i18n="p2.t">Confiable</h3>
+          <p data-i18n="p2.d">Software probado a fondo antes de llegar a tus manos.</p>
+        </article>
+        <article class="rv">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5z"/><path d="M8 10h8M8 13h5"/></svg>
+          <h3 data-i18n="p3.t">Cercano</h3>
+          <p data-i18n="p3.d">Hablas directo con quien construye tu sistema, de principio a fin.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <div class="strip" aria-hidden="true"><div class="strip-in" id="strip"></div></div>
-
-  <section id="servicios">
-    <div class="sky" aria-hidden="true"><i class="nebula nb2"></i><i class="p p-moon" data-par=".18"></i></div>
-    <div class="wrap">
-      <div class="head">
-        <h2 data-i18n="svc.h">Lo que necesitas, en cualquier pantalla.</h2>
-        <p data-i18n="svc.p">Toca un servicio para ver qué incluye. Si tu negocio lo usa en una pantalla, lo construimos de principio a fin.</p>
-      </div>
-      <div class="svc" id="svc"></div>
-    </div>
-  </section>
-
-  <section id="global">
-    <div class="sky" aria-hidden="true"><i class="nebula nb1"></i><i class="p p-small" data-par=".35"></i><div class="p p-ring" data-par=".22"><i class="ring"></i><i class="ball"></i><i class="ring front"></i></div></div>
-    <div class="wrap">
-      <div class="head"><h2 data-i18n="gl.h">Hecho en México. Para el mundo.</h2><p data-i18n="gl.p">Trabajamos de forma remota con clientes de cualquier país y publicamos tu software donde están tus usuarios.</p></div>
-      <div class="clocks" id="clocks"></div>
-      <div class="gl">
-        <div class="gcard"><small>01</small><div><h3 data-i18n="g1.h">Bilingüe</h3><p data-i18n="g1.p">Interfaz, documentación y soporte en español e inglés, listos para más idiomas.</p></div></div>
-        <div class="gcard"><small>02</small><div><h3 data-i18n="g2.h">Remoto</h3><p data-i18n="g2.p">Llamadas en tu zona horaria y avances que pruebas desde donde estés.</p></div></div>
-        <div class="gcard"><small>03</small><div><h3 data-i18n="g3.h">En cualquier tienda</h3><p data-i18n="g3.p">Microsoft Store, App Store, Google Play, la web o tus propios servidores.</p></div></div>
-        <div class="gcard"><small>04</small><div><h3 data-i18n="g4.h">Código protegido</h3><p data-i18n="g4.p">Licencias por equipo, cifrado y contratos claros sobre la propiedad de cada proyecto.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="proceso">
-    <div class="sky" aria-hidden="true"><span class="rocket"><svg viewBox="0 0 64 24"><path d="M2 12 12 4h30c10 0 18 4 20 8-2 4-10 8-20 8H12zM14 4 8 0h10l6 4zM14 20l-6 4h10l6-4z"/><circle cx="44" cy="12" r="3" fill="#000"/></svg></span></div>
-    <div class="wrap">
-      <div class="head"><h2 data-i18n="proc.h">De la idea al lanzamiento.</h2><p data-i18n="proc.p">Un proceso claro, con comunicación directa y avances que puedes probar en cada entrega.</p></div>
-      <div class="steps">
-        <div class="step"><small>01</small><h3 data-i18n="s1.h">Conversamos</h3><p data-i18n="s1.p">Entendemos tu negocio, tus objetivos y el problema que hay que resolver.</p></div>
-        <div class="step"><small>02</small><h3 data-i18n="s2.h">Diseñamos</h3><p data-i18n="s2.p">Definimos alcance, tiempos y costo, con una propuesta visual antes de programar.</p></div>
-        <div class="step"><small>03</small><h3 data-i18n="s3.h">Desarrollamos</h3><p data-i18n="s3.p">Construimos por etapas. En cada entrega pruebas el avance en tu propio equipo.</p></div>
-        <div class="step"><small>04</small><h3 data-i18n="s4.h">Lanzamos</h3><p data-i18n="s4.p">Instalamos, capacitamos a tu equipo y damos soporte después del lanzamiento.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="estilo">
-    <div class="sky" aria-hidden="true"><i class="p p-gas" data-par=".15"></i></div>
-    <div class="wrap">
-      <div class="head"><h2 data-i18n="style.h">Código con actitud.</h2><p data-i18n="style.p">Nuestro estilo viene de la cancha, la tabla, el ring y el control. Se nota en cada proyecto.</p></div>
-      <div class="big" id="big">
-        <div><h3 data-i18n="b1.h">Cancha.</h3><p data-i18n="b1.p">Equipo, ritmo y cierre fuerte en cada entrega.</p></div>
-        <div><h3 data-i18n="b2.h">Tabla.</h3><p data-i18n="b2.p">Estilo propio y soluciones que no se ven como las demás.</p></div>
-        <div><h3 data-i18n="b3.h">Ring.</h3><p data-i18n="b3.p">Constancia ante los retos hasta dejar el proyecto en pie.</p></div>
-        <div><h3 data-i18n="b4.h">Control.</h3><p data-i18n="b4.p">Detalle, rendimiento y experiencia de videojuego.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contacto">
-    <div class="sky" aria-hidden="true"><i class="nebula nb1" style="left:auto;right:-10%;top:30%"></i></div>
-    <div class="wrap">
-      <h2 data-i18n="contact.h">Hablemos de tu proyecto.</h2>
-      <div><a class="mail" id="bigMail" href="#"></a><span class="copied" id="copied" data-i18n="contact.copied">Correo copiado</span></div>
-      <div class="cgrid">
-        <form class="quote" id="quote" novalidate>
-          <h3 data-i18n="q.h">Cotiza en 3 toques.</h3>
-          <p data-i18n="q.p">Elige lo que necesitas y te armamos el mensaje listo para enviar.</p>
-          <fieldset class="q"><legend data-i18n="q.type">¿Qué quieres construir?</legend><div class="chips" id="qType"></div></fieldset>
-          <fieldset class="q"><legend data-i18n="q.when">¿Para cuándo lo necesitas?</legend><div class="chips" id="qWhen"></div></fieldset>
-          <label class="field"><span data-i18n="f.name">Tu nombre</span><input name="nombre" autocomplete="name"></label>
-          <label class="field"><span data-i18n="f.more">Cuéntanos un poco más (opcional)</span><textarea name="msg" data-i18n-ph="f.ph" placeholder="Ej. Una app para controlar inventario en 2 sucursales"></textarea></label>
-          <div class="send">
-            <button class="btn solid" type="button" id="sendWa" data-i18n="send.wa">Enviar por WhatsApp</button>
-            <button class="btn" type="button" id="sendMail" data-i18n="send.mail">Enviar por correo</button>
-          </div>
-          <p class="hint" id="hint" role="status"></p>
-        </form>
-
-        <div class="side">
-          <ul class="methods">
-            <li><a id="lnkTel" href="#"><span data-i18n="m.tel">Teléfono</span><span id="txtTel"></span></a></li>
-            <li><a id="lnkWa" href="#" target="_blank" rel="noopener"><span>WhatsApp</span><span data-i18n="m.wa">Escríbeme</span></a></li>
-            <li><a id="lnkIg" href="#" target="_blank" rel="noopener"><span data-i18n="m.social">Redes</span><span id="txtIg"></span></a></li>
-            <li><button id="btnVcf" type="button"><span data-i18n="m.contact">Contacto</span><span data-i18n="m.save">Guardar en mi teléfono</span></button></li>
-          </ul>
-          <div class="qr">
-            <div id="qrcode" data-i18n-aria="aria.qr" aria-label="Código QR de esta página"></div>
-            <div><p data-i18n="qr.p">Escanea para abrir esta página en otro teléfono.</p><button class="btn sm" id="btnQr" type="button" data-i18n="qr.btn">Descargar QR</button></div>
-          </div>
-        </div>
+  <!-- CTA FINAL -->
+  <section class="sec final">
+    <div class="wrap rv">
+      <h2 data-i18n="end.h">¿Tienes un proyecto <em>en mente?</em></h2>
+      <p class="lead" data-i18n="end.p">Cuéntanos tu idea y te respondemos personalmente.</p>
+      <div class="cta">
+        <a class="btn solid" href="contacto/"><span data-i18n="end.cta">Escríbenos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="btn" type="button" id="openQr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg><span data-i18n="end.qr">Código QR</span></button>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <i class="horizon" aria-hidden="true"></i>
   <div class="wrap">
-    <span>© <span id="yr"></span> gK1wi Developers. Irving Pardo Canales.</span>
-    <span><a href="https://gk1wi.com/" target="_blank" rel="noopener">gk1wi.com</a> · <a href="/privacy/" data-i18n="foot.priv">Privacidad y legal</a> · <span data-i18n="foot">Hecho con flow 🍃 v3.1</span></span>
+    <span>© <span id="yr"></span> gK1wi Developers</span>
+    <span><a href="privacy/" data-i18n="foot.priv">Privacidad y legal</a><a href="https://gk1wi.com/" target="_blank" rel="noopener">gk1wi.com</a></span>
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-/* ============ EDITA AQUÍ TUS DATOS ============ */
-const CONFIG = {
-  empresa:  "gK1wi Developers",
-  nombre:   "Irving Pardo Canales",
-  telefono: "+1 4804658632",
-  whatsapp: "14804658632",            // solo números, con lada
-  correo:   "developers@gk1wi.com",
-  redes:    "@gk1wi",
-  redesUrl: "https://www.instagram.com/gk1wi",
-  urlSitio: "https://developers.gk1wi.com"   // el QR y la tarjeta de contacto apuntan aquí
-};
+<!-- VENTANA QR -->
+<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card">
+    <button class="x" type="button" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="eyebrow" data-i18n="qr.k">Contacto</p>
+    <h3 id="qrTitle" data-i18n="qr.h">Escanea para escribirnos</h3>
+    <div class="qr-box"><div id="qrcode"></div></div>
+    <p class="mute" data-i18n="qr.p">Abre el formulario de contacto en tu teléfono.</p>
+    <button class="btn sm" type="button" id="dlQr" data-i18n="qr.dl">Descargar QR</button>
+  </div>
+</div>
 
+<script src="assets/qrcode.js"></script>
+<script src="assets/site.js"></script>
+<script>
 /* ============ TEXTOS (español / inglés) ============ */
-const I18N = {
+GK.i18n({
   es: {
-    locale: "es-MX", currency: "MXN", baseSales: 8420,
-    title: "gK1wi Developers | Desarrollo de software",
-    desc: "gK1wi Developers es un estudio de desarrollo de software: apps de escritorio y móviles, plataformas web y en la nube, sistemas empresariales, IA, multimedia y videojuegos, para clientes en cualquier país.",
-    t: {
-      "nav.svc":"Servicios","nav.global":"Global","nav.proc":"Proceso","nav.contact":"Contacto","nav.quote":"Cotizar",
-      "aria.lang":"Switch to English","aria.theme":"Cambiar entre modo claro y oscuro","aria.menu":"Productos","aria.qr":"Código QR de esta página",
-      "aria.tabs":"Demos",
-      "fl1.s":"Licencia","fl1.b":"Protegida y activa","fl2.s":"Respaldo en la nube","fl2.b":"Sincronizado","hero.l1":"Software","hero.l2":"sin límites,","hero.l3":"para el universo.",
-      "hero.lead":"<b>gK1wi Developers</b> es un estudio de desarrollo de software: escritorio, móvil, web, nube, IA, multimedia y videojuegos. Del concepto al lanzamiento, trabajando directo con quien escribe el código.",
-      "hero.cta1":"Cotiza tu proyecto","hero.cta2":"Ver servicios",
-      "tab.pos":"Punto de venta","tab.cloud":"Nube",
-      "pos.reg":"Caja 1","pos.table":"Mesa 4","pos.order":"Orden","pos.total":"Total","pos.pay":"Cobrar","pos.sales":"Ventas de hoy",
-      "cl.env":"Producción","cl.req":"Solicitudes / min","cl.run":"Desplegar",
-      "demo.note":"Demos reales: cobra y despliega.",
-      "svc.h":"Todo lo que abarca el software.","svc.p":"Toca un área para ver qué incluye. Si corre en una pantalla, un servidor o la nube, lo diseñamos y lo construimos.",
-      "gl.h":"Hecho en México. Para el mundo.","gl.p":"Trabajamos de forma remota con clientes de cualquier país y publicamos tu software donde están tus usuarios.",
-      "g1.h":"Bilingüe","g1.p":"Interfaz, documentación y soporte en español e inglés, listos para más idiomas.",
-      "g2.h":"Remoto","g2.p":"Llamadas en tu zona horaria y avances que pruebas desde donde estés.",
-      "g3.h":"En cualquier tienda","g3.p":"Microsoft Store, App Store, Google Play, la web o tus propios servidores.",
-      "g4.h":"Código protegido","g4.p":"Licencias por equipo, cifrado y contratos claros sobre la propiedad de cada proyecto.",
-      "proc.h":"De la idea al lanzamiento.","proc.p":"Un proceso claro, con comunicación directa y avances que puedes probar en cada entrega.",
-      "s1.h":"Conversamos","s1.p":"Entendemos tu idea, tus usuarios y el problema que hay que resolver.",
-      "s2.h":"Diseñamos","s2.p":"Definimos alcance, tiempos y costo, con una propuesta visual antes de programar.",
-      "s3.h":"Desarrollamos","s3.p":"Construimos por etapas. En cada entrega pruebas el avance en tus propios dispositivos.",
-      "s4.h":"Lanzamos","s4.p":"Publicamos en tiendas, en la nube o en tus equipos, y seguimos dando soporte.",
-      "style.h":"Código con actitud.","style.p":"Nuestro estilo viene de la cancha, la tabla, el ring y el control. Se nota en cada proyecto.",
-      "b1.h":"Cancha.","b1.p":"Equipo, ritmo y cierre fuerte en cada entrega.",
-      "b2.h":"Tabla.","b2.p":"Estilo propio y soluciones que no se ven como las demás.",
-      "b3.h":"Ring.","b3.p":"Constancia ante los retos hasta dejar el proyecto en pie.",
-      "b4.h":"Control.","b4.p":"Detalle, rendimiento y experiencia de videojuego.",
-      "contact.h":"Hablemos de tu proyecto.","contact.copied":"Correo copiado",
-      "q.h":"Cotiza en 3 toques.","q.p":"Elige lo que necesitas y te armamos el mensaje listo para enviar.",
-      "q.type":"¿Qué quieres construir?","q.when":"¿Para cuándo lo necesitas?",
-      "f.name":"Tu nombre","f.more":"Cuéntanos un poco más (opcional)","f.ph":"Ej. Una app para iOS y Android con panel web",
-      "send.wa":"Enviar por WhatsApp","send.mail":"Enviar por correo",
-      "m.tel":"Teléfono","m.wa":"Escríbeme","m.social":"Redes","m.contact":"Contacto","m.save":"Guardar en mi teléfono",
-      "qr.p":"Escanea para abrir esta página en otro teléfono.","qr.btn":"Descargar QR","foot":"Hecho con flow 🍃 v3.1","foot.priv":"Privacidad y legal"
-    },
-    empty: "Toca un producto para agregarlo.",
-    items: n => n + (n === 1 ? " producto" : " productos"),
-    paid: (n, m) => `Orden #${n} cobrada: ${m}`,
-    example: "Por ejemplo",
-    hint: "Elige al menos un tipo de proyecto para armar tu mensaje.",
-    waHello: "Hola Irving, vi la página de gK1wi Developers y quiero cotizar un proyecto.",
-    msg: (nombre, tipos, cuando, extra) => `Hola Irving${nombre ? ", soy " + nombre : ""}. Quiero cotizar: ${tipos}.` + (cuando ? `\nPara cuándo: ${cuando}.` : "") + (extra ? `\n\n${extra}` : ""),
-    subject: "Cotización - gK1wi Developers",
-    role: "Fundador y desarrollador principal",
-    tipos: ["Software empresarial / POS","App de escritorio","App móvil","Web / SaaS","Backend / API","IA / automatización","Videojuego","Multimedia","Otro"],
-    cuando: ["Lo antes posible","En 1 a 3 meses","Solo estoy explorando"],
-    productos: [{n:"Chilaquiles",p:95},{n:"Café de olla",p:35},{n:"Paleta de mango",p:28},{n:"Agua de jamaica",p:30},{n:"Enchiladas",p:110},{n:"Pan dulce",p:22}],
-    stack: ["Windows","macOS","iOS","Android","Web","Nube","IA","APIs","Videojuegos","Multimedia","Automatización","Seguridad"],
-    clocks: [{c:"Ciudad de México",z:"America/Mexico_City"},{c:"Nueva York",z:"America/New_York"},{c:"Madrid",z:"Europe/Madrid"},{c:"Tokio",z:"Asia/Tokyo"}],
-    cloud: {
-      cmd: "gk deploy --global",
-      steps: ["Compilando… listo en 2.1 s","148 pruebas aprobadas","Firmando y protegiendo el código","Publicando en 4 regiones"],
-      done: v => `v3.1.${v} en línea en todo el mundo`,
-      idle: v => `v3.1.${v} en línea · todo en orden`,
-      regions: ["Norteamérica","Sudamérica","Europa","Asia"]
-    },
-    servicios: [
-      { t:"Software empresarial", d:"Sistemas a la medida para operar, vender y decidir.", ej:"Punto de venta, inventario y reportes en tiempo real para varias sucursales.", inc:["Punto de venta","ERP y CRM","Inventarios","Reportes","Usuarios y permisos"] },
-      { t:"Apps de escritorio", d:"Software nativo para Windows y macOS, rápido y estable.", ej:"Un reproductor multimedia nativo, con aceleración por hardware y progreso guardado.", inc:["Windows (.NET / WinUI)","macOS","Microsoft Store","Instaladores","Modo sin conexión"] },
-      { t:"Apps móviles", d:"iOS y Android, nativas o multiplataforma.", ej:"Una app que funciona sin internet y se sincroniza al reconectar.", inc:["iOS (SwiftUI)","Android","Apps instalables (PWA)","Notificaciones","App Store y Google Play"] },
-      { t:"Web, SaaS y nube", d:"Plataformas web, paneles y productos por suscripción.", ej:"Un panel en la nube que administra clientes, licencias y pagos desde cualquier lugar.", inc:["Sitios y landing pages","Tiendas en línea","SaaS","Paneles administrativos","Dominios y hosting"] },
-      { t:"Backend y APIs", d:"La infraestructura que conecta todo, segura y escalable.", ej:"Una API que sincroniza datos entre apps, sucursales y servicios externos.", inc:["APIs REST","Bases de datos","Autenticación","Integraciones","Servidores y despliegue"] },
-      { t:"IA y automatización", d:"Asistentes, bots y procesos que trabajan solos.", ej:"Un bot que atiende clientes y publica contenido cada hora sin que toques nada.", inc:["IA local o en la nube","Bots (WhatsApp, Telegram, Discord)","Tareas programadas","Análisis de datos","Alertas"] },
-      { t:"Multimedia y videojuegos", d:"Juegos, reproductores y experiencias interactivas.", ej:"Un juego instalable, overlays para streaming o un reproductor de video premium.", inc:["Juegos web y PC","Reproductores","Video y audio","Animación","Streaming"] },
-      { t:"Seguridad y licenciamiento", d:"Protege tu software, tus datos y tus ingresos.", ej:"Licencias atadas a cada equipo, activación remota y código protegido contra copia.", inc:["Licencias por equipo","Cifrado","Verificación en dos pasos","Ofuscación de código","Auditoría"] },
-      { t:"Soporte y evolución", d:"Mantenimiento, mejoras y nuevas versiones.", ej:"Un solo contacto que conoce tu sistema y responde cuando lo necesitas.", inc:["Correcciones","Nuevas funciones","Respaldos","Monitoreo","Actualizaciones"] }
-    ]
+    title: "gK1wi Developers | Desarrollo de software a la medida",
+    "nav.contact": "Contacto",
+    "hero.eyebrow": "Estudio de desarrollo de software",
+    "hero.l1": "Software a la medida,", "hero.l2": "hecho para durar.",
+    "hero.lead": "Diseñamos y construimos sistemas, aplicaciones y plataformas para negocios que quieren crecer con tecnología confiable.",
+    "hero.cta": "Iniciar un proyecto", "hero.cta2": "Ver servicios",
+    "trust.1": "Seguridad de nivel empresarial", "trust.2": "Trato directo", "trust.3": "Hecho en México, para el mundo",
+    "svc.k": "Servicios", "svc.h": "Lo que <em>construimos.</em>",
+    "s1.t": "Sistemas para negocios", "s1.d": "Punto de venta, inventario y administración en un solo lugar.",
+    "s2.t": "Aplicaciones", "s2.d": "De escritorio y móviles, rápidas y fáciles de usar.",
+    "s3.t": "Web y nube", "s3.d": "Sitios, plataformas y paneles disponibles desde cualquier lugar.",
+    "s4.t": "A la medida", "s4.d": "Automatización, inteligencia artificial y lo que tu idea necesite.",
+    "why.k": "Por qué gK1wi", "why.h": "Calidad que <em>se nota.</em>",
+    "p1.t": "Seguro", "p1.d": "Tu información y tu sistema protegidos con licencias propias y cifrado.",
+    "p2.t": "Confiable", "p2.d": "Software probado a fondo antes de llegar a tus manos.",
+    "p3.t": "Cercano", "p3.d": "Hablas directo con quien construye tu sistema, de principio a fin.",
+    "end.h": "¿Tienes un proyecto <em>en mente?</em>", "end.p": "Cuéntanos tu idea y te respondemos personalmente.",
+    "end.cta": "Escríbenos", "end.qr": "Código QR",
+    "qr.k": "Contacto", "qr.h": "Escanea para escribirnos", "qr.p": "Abre el formulario de contacto en tu teléfono.", "qr.dl": "Descargar QR",
+    "foot.priv": "Privacidad y legal"
   },
   en: {
-    locale: "en-US", currency: "USD", baseSales: 1240,
-    title: "gK1wi Developers | Software development",
-    desc: "gK1wi Developers is a software development studio: desktop and mobile apps, web and cloud platforms, business systems, AI, media and games, for clients in any country.",
-    t: {
-      "nav.svc":"Services","nav.global":"Global","nav.proc":"Process","nav.contact":"Contact","nav.quote":"Quote",
-      "aria.lang":"Cambiar a español","aria.theme":"Switch between light and dark mode","aria.menu":"Products","aria.qr":"QR code for this page",
-      "aria.tabs":"Demos",
-      "fl1.s":"License","fl1.b":"Protected and active","fl2.s":"Cloud backup","fl2.b":"In sync","hero.l1":"Software","hero.l2":"without limits,","hero.l3":"for the universe.",
-      "hero.lead":"<b>gK1wi Developers</b> is a software development studio: desktop, mobile, web, cloud, AI, media and games. From concept to launch, working directly with the person who writes the code.",
-      "hero.cta1":"Get a quote","hero.cta2":"See services",
-      "tab.pos":"Point of sale","tab.cloud":"Cloud",
-      "pos.reg":"Register 1","pos.table":"Table 4","pos.order":"Order","pos.total":"Total","pos.pay":"Charge","pos.sales":"Today's sales",
-      "cl.env":"Production","cl.req":"Requests / min","cl.run":"Deploy",
-      "demo.note":"Live demos: charge and deploy.",
-      "svc.h":"Everything software covers.","svc.p":"Tap an area to see what's included. If it runs on a screen, a server or the cloud, we design and build it.",
-      "gl.h":"Made in Mexico. Built for the world.","gl.p":"We work remotely with clients in any country and ship your software wherever your users are.",
-      "g1.h":"Bilingual","g1.p":"Interface, documentation and support in English and Spanish, ready for more languages.",
-      "g2.h":"Remote","g2.p":"Calls in your time zone and progress you can test from wherever you are.",
-      "g3.h":"On any store","g3.p":"Microsoft Store, App Store, Google Play, the web or your own servers.",
-      "g4.h":"Protected code","g4.p":"Per-device licensing, encryption and clear contracts on who owns what.",
-      "proc.h":"From idea to launch.","proc.p":"A clear process, with direct communication and progress you can test at every delivery.",
-      "s1.h":"We talk","s1.p":"We get to know your idea, your users and the problem to solve.",
-      "s2.h":"We design","s2.p":"We define scope, timeline and cost, with a visual proposal before writing code.",
-      "s3.h":"We build","s3.p":"We build in stages. At every delivery you test the progress on your own devices.",
-      "s4.h":"We launch","s4.p":"We ship to app stores, the cloud or your own machines, and keep supporting you.",
-      "style.h":"Code with attitude.","style.p":"Our style comes from the court, the board, the ring and the controller. You can see it in every project.",
-      "b1.h":"Court.","b1.p":"Teamwork, rhythm and a strong finish on every delivery.",
-      "b2.h":"Board.","b2.p":"Our own style and solutions that don't look like everyone else's.",
-      "b3.h":"Ring.","b3.p":"Persistence through every challenge until the project stands.",
-      "b4.h":"Control.","b4.p":"Detail, performance and a video game feel.",
-      "contact.h":"Let's talk about your project.","contact.copied":"Email copied",
-      "q.h":"Get a quote in 3 taps.","q.p":"Pick what you need and we'll write the message for you, ready to send.",
-      "q.type":"What do you want to build?","q.when":"When do you need it?",
-      "f.name":"Your name","f.more":"Tell us a bit more (optional)","f.ph":"E.g. An iOS and Android app with a web dashboard",
-      "send.wa":"Send via WhatsApp","send.mail":"Send via email",
-      "m.tel":"Phone","m.wa":"Message me","m.social":"Social","m.contact":"Contact","m.save":"Save to my phone",
-      "qr.p":"Scan to open this page on another phone.","qr.btn":"Download QR","foot":"Made with flow 🍃 v3.1","foot.priv":"Privacy & legal"
-    },
-    empty: "Tap a product to add it.",
-    items: n => n + (n === 1 ? " item" : " items"),
-    paid: (n, m) => `Order #${n} paid: ${m}`,
-    example: "For example",
-    hint: "Pick at least one project type to build your message.",
-    waHello: "Hi Irving, I saw the gK1wi Developers website and I'd like a quote for a project.",
-    msg: (nombre, tipos, cuando, extra) => `Hi Irving${nombre ? ", I'm " + nombre : ""}. I'd like a quote for: ${tipos}.` + (cuando ? `\nTimeline: ${cuando}.` : "") + (extra ? `\n\n${extra}` : ""),
-    subject: "Quote request - gK1wi Developers",
-    role: "Founder and lead developer",
-    tipos: ["Business software / POS","Desktop app","Mobile app","Web / SaaS","Backend / API","AI / automation","Video game","Media","Other"],
-    cuando: ["As soon as possible","In 1 to 3 months","Just exploring"],
-    productos: [{n:"Chilaquiles",p:12},{n:"Mexican coffee",p:3.5},{n:"Mango ice pop",p:4},{n:"Hibiscus drink",p:3.5},{n:"Enchiladas",p:14},{n:"Sweet bread",p:3}],
-    stack: ["Windows","macOS","iOS","Android","Web","Cloud","AI","APIs","Games","Media","Automation","Security"],
-    clocks: [{c:"Mexico City",z:"America/Mexico_City"},{c:"New York",z:"America/New_York"},{c:"Madrid",z:"Europe/Madrid"},{c:"Tokyo",z:"Asia/Tokyo"}],
-    cloud: {
-      cmd: "gk deploy --global",
-      steps: ["Building… done in 2.1 s","148 tests passed","Signing and protecting the code","Shipping to 4 regions"],
-      done: v => `v3.1.${v} live worldwide`,
-      idle: v => `v3.1.${v} live · all systems normal`,
-      regions: ["North America","South America","Europe","Asia"]
-    },
-    servicios: [
-      { t:"Business software", d:"Custom systems to run, sell and decide.", ej:"Point of sale, inventory and real-time reports across several locations.", inc:["Point of sale","ERP and CRM","Inventory","Reports","Users and permissions"] },
-      { t:"Desktop apps", d:"Native software for Windows and macOS, fast and stable.", ej:"A native media player with hardware acceleration and saved progress.", inc:["Windows (.NET / WinUI)","macOS","Microsoft Store","Installers","Offline mode"] },
-      { t:"Mobile apps", d:"iOS and Android, native or cross-platform.", ej:"An app that works offline and syncs when it reconnects.", inc:["iOS (SwiftUI)","Android","Installable apps (PWA)","Notifications","App Store and Google Play"] },
-      { t:"Web, SaaS and cloud", d:"Web platforms, dashboards and subscription products.", ej:"A cloud dashboard that manages customers, licenses and payments from anywhere.", inc:["Websites and landing pages","Online stores","SaaS","Admin dashboards","Domains and hosting"] },
-      { t:"Backend and APIs", d:"The infrastructure that connects everything, secure and scalable.", ej:"An API that syncs data across apps, locations and external services.", inc:["REST APIs","Databases","Authentication","Integrations","Servers and deployment"] },
-      { t:"AI and automation", d:"Assistants, bots and processes that run on their own.", ej:"A bot that answers customers and publishes content every hour, hands-free.", inc:["Local or cloud AI","Bots (WhatsApp, Telegram, Discord)","Scheduled tasks","Data analysis","Alerts"] },
-      { t:"Media and games", d:"Games, players and interactive experiences.", ej:"An installable game, streaming overlays or a premium video player.", inc:["Web and PC games","Media players","Video and audio","Animation","Streaming"] },
-      { t:"Security and licensing", d:"Protect your software, your data and your revenue.", ej:"Licenses bound to each device, remote activation and copy-protected code.", inc:["Per-device licensing","Encryption","Two-step verification","Code obfuscation","Auditing"] },
-      { t:"Support and growth", d:"Maintenance, improvements and new versions.", ej:"One contact who knows your system and responds when you need it.", inc:["Fixes","New features","Backups","Monitoring","Updates"] }
-    ]
+    title: "gK1wi Developers | Custom software development",
+    "nav.contact": "Contact",
+    "hero.eyebrow": "Software development studio",
+    "hero.l1": "Custom software,", "hero.l2": "built to last.",
+    "hero.lead": "We design and build systems, apps and platforms for businesses that want to grow with technology they can trust.",
+    "hero.cta": "Start a project", "hero.cta2": "Our services",
+    "trust.1": "Enterprise-grade security", "trust.2": "Direct communication", "trust.3": "Made in Mexico, for the world",
+    "svc.k": "Services", "svc.h": "What we <em>build.</em>",
+    "s1.t": "Business systems", "s1.d": "Point of sale, inventory and management in one place.",
+    "s2.t": "Applications", "s2.d": "Desktop and mobile, fast and easy to use.",
+    "s3.t": "Web & cloud", "s3.d": "Websites, platforms and dashboards available anywhere.",
+    "s4.t": "Tailor-made", "s4.d": "Automation, artificial intelligence and whatever your idea needs.",
+    "why.k": "Why gK1wi", "why.h": "Quality you <em>can feel.</em>",
+    "p1.t": "Secure", "p1.d": "Your data and your system protected with our own licensing and encryption.",
+    "p2.t": "Reliable", "p2.d": "Software thoroughly tested before it reaches your hands.",
+    "p3.t": "Personal", "p3.d": "You talk directly with the people building your system, start to finish.",
+    "end.h": "Have a project <em>in mind?</em>", "end.p": "Tell us your idea and we'll get back to you personally.",
+    "end.cta": "Get in touch", "end.qr": "QR code",
+    "qr.k": "Contact", "qr.h": "Scan to reach us", "qr.p": "Opens the contact form on your phone.", "qr.dl": "Download QR",
+    "foot.priv": "Privacy & legal"
   }
-};
-
-/* ================================================ */
-
-const $ = id => document.getElementById(id);
-const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-$("yr").textContent = new Date().getFullYear();
-
-/* ---------- idioma ----------
-   1) lo que el visitante eligió con el botón ES/EN
-   2) el idioma de su navegador (español -> es, inglés -> en)
-   3) si no es ninguno, su zona horaria (México -> es, resto -> en) */
-function detectLang() {
-  try { const s = localStorage.getItem("gk-lang"); if (s === "es" || s === "en") return s; } catch (e) {}
-  const first = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
-  if (first.startsWith("es")) return "es";
-  if (first.startsWith("en")) return "en";
-  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "");
-  return /^America\/(Mexico_City|Monterrey|Merida|Cancun|Chihuahua|Ciudad_Juarez|Hermosillo|Mazatlan|Tijuana|Matamoros|Ojinaga|Bahia_Banderas)$/.test(tz) ? "es" : "en";
-}
-let lang = detectLang(), L = I18N[lang];
-let fmt;
-const money = n => fmt.format(n);
-
-function applyLang(next, save) {
-  lang = next; L = I18N[lang];
-  fmt = new Intl.NumberFormat(L.locale, { style: "currency", currency: L.currency, currencyDisplay: "narrowSymbol",
-    minimumFractionDigits: L.currency === "USD" ? 2 : 0, maximumFractionDigits: L.currency === "USD" ? 2 : 0 });
-  document.documentElement.lang = lang;
-  document.title = L.title;
-  document.querySelector("meta[name=description]").content = L.desc;
-  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = L.t[el.dataset.i18n]; });
-  document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = L.t[el.dataset.i18nHtml]; });
-  document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", L.t[el.dataset.i18nAria]));
-  document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = L.t[el.dataset.i18nPh]);
-  $("lang").textContent = lang === "es" ? "EN" : "ES";
-  $("lnkWa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(L.waHello);
-  $("hint").textContent = "";
-  buildMenu(); buildServices(); buildChips(); buildCloud(); buildGlobal(); moveInd(); tickClock();
-  if (save) try { localStorage.setItem("gk-lang", lang); } catch (e) {}
-}
-$("lang").addEventListener("click", () => applyLang(lang === "es" ? "en" : "es", true));
-
-/* ---------- demo POS ---------- */
-const order = new Map();      // índice de producto -> cantidad
-let ordNo = 1042, sales = 0, sparkData = [], lastTouch = 0, demoVisible = true;
-new IntersectionObserver(es => { demoVisible = es[0].isIntersecting; }).observe($("demo"));
-const SPARK = [.37, .46, .43, .57, .62, .59, .72, .82, .78, .88, 1];
-
-function buildMenu() {
-  order.clear();
-  sales = L.baseSales; sparkData = SPARK.map(k => k * sales);
-  $("sales").textContent = money(sales);
-  $("menu").innerHTML = "";
-  L.productos.forEach((pr, i) => {
-    const b = document.createElement("button");
-    b.className = "item"; b.type = "button"; b.dataset.i = i;
-    b.innerHTML = `<b>${pr.n}</b><span>${money(pr.p)}</span><em></em>`;
-    b.addEventListener("click", () => { touched(); add(i); });
-    $("menu").appendChild(b);
-  });
-  renderTicket(); drawSpark();
-}
-$("pay").addEventListener("click", () => { touched(); pay(); });
-
-function renderTicket() {
-  const list = $("tList");
-  let total = 0, count = 0;
-  list.innerHTML = "";
-  order.forEach((q, i) => {
-    const pr = L.productos[i]; total += q * pr.p; count += q;
-    const li = document.createElement("li");
-    li.innerHTML = `<span>${q} × ${pr.n}</span><span>${money(q * pr.p)}</span>`;
-    list.appendChild(li);
-  });
-  if (!count) list.innerHTML = `<li class="empty">${L.empty}</li>`;
-  document.querySelectorAll(".item").forEach(b => {
-    const q = order.get(+b.dataset.i) || 0, em = b.querySelector("em");
-    em.textContent = q; em.classList.toggle("on", q > 0);
-  });
-  $("tTotal").textContent = money(total);
-  $("tCount").textContent = L.items(count);
-  $("pay").disabled = !count;
-  return total;
-}
-function add(i) { order.set(i, (order.get(i) || 0) + 1); renderTicket(); }
-function countUp(el, from, to, ms) {
-  const t0 = performance.now();
-  const step = now => { const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = money(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-}
-let toastT;
-function toast(msg) {
-  const t = $("toast"); t.textContent = msg; t.classList.add("on");
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2200);
-}
-function pay() {
-  const total = renderTicket(); if (!total) return;
-  const tk = $("ticket"); tk.classList.remove("print"); void tk.offsetWidth; tk.classList.add("print");
-  toast(L.paid(ordNo, money(total)));
-  countUp($("sales"), sales, sales + total, 900);
-  sales += total; sparkData.push(sales); if (sparkData.length > 14) sparkData.shift();
-  drawSpark();
-  setTimeout(() => { order.clear(); ordNo++; $("ordNo").textContent = ordNo; renderTicket(); }, 280);
-}
-function drawSpark() {
-  const min = Math.min(...sparkData) * .9, max = Math.max(...sparkData), n = sparkData.length;
-  const pts = sparkData.map((v, i) => [i / (n - 1) * 200, 36 - (v - min) / (max - min || 1) * 32]);
-  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
-  $("sparkL").setAttribute("d", d);
-  $("sparkA").setAttribute("d", d + " L200 38 L0 38 Z");
-}
-function tickClock() {
-  const now = new Date(), t = now.toLocaleTimeString(L.locale, { hour: "numeric", minute: "2-digit" });
-  document.querySelectorAll(".clock").forEach(c => c.textContent = t);
-  document.querySelectorAll("[data-tz]").forEach(c => {
-    try { c.textContent = now.toLocaleTimeString(L.locale, { hour: "numeric", minute: "2-digit", timeZone: c.dataset.tz }); } catch (e) {}
-  });
-}
-setInterval(tickClock, 15000);
-
-/* reproducción automática mientras nadie toca la demo */
-function touched() { lastTouch = performance.now(); }
-function press(i) {
-  const b = document.querySelector(`.item[data-i="${i}"]`); if (!b) return;
-  b.classList.add("press"); setTimeout(() => b.classList.remove("press"), 180);
-  add(i);
-}
-async function autoplay() {
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  const busy = () => performance.now() - lastTouch < 9000;
-  await wait(2600);
-  while (true) {
-    if (busy() || document.hidden || !demoVisible || tab !== 0) { await wait(1500); continue; }
-    if (order.size) { order.clear(); renderTicket(); }
-    const picks = [...L.productos.keys()].sort(() => Math.random() - .5).slice(0, 2 + Math.floor(Math.random() * 2));
-    for (const i of picks) { if (busy() || tab !== 0) break; press(i); await wait(650); if (Math.random() < .3) { press(i); await wait(500); } }
-    if (busy() || tab !== 0) continue;
-    await wait(700); if (tab === 0) pay(); await wait(3400);
-  }
-}
-
-/* brillo que sigue al cursor en la demo */
-if (matchMedia("(hover:hover)").matches) document.querySelectorAll(".pos").forEach(el => el.addEventListener("pointermove", e => {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", (e.clientX - r.left) + "px");
-  e.currentTarget.style.setProperty("--my", (e.clientY - r.top) + "px");
-}));
-
-/* ---------- servicios (acordeón) ---------- */
-function buildServices() {
-  $("svc").innerHTML = L.servicios.map((s, i) => `
-    <div class="svc-row">
-      <button class="svc-btn" type="button" aria-expanded="false" aria-controls="svc${i}"><h3>${s.t}</h3><p>${s.d}</p><i class="pl" aria-hidden="true"></i></button>
-      <div class="svc-more" id="svc${i}"><div><div class="svc-in">
-        <p class="ex"><b>${L.example}</b>${s.ej}</p>
-        <div class="tags">${s.inc.map(x => `<span>${x}</span>`).join("")}</div>
-      </div></div></div>
-    </div>`).join("");
-}
-$("svc").addEventListener("click", e => {
-  const b = e.target.closest(".svc-btn"); if (!b) return;
-  const row = b.parentElement, open = !row.classList.contains("open");
-  document.querySelectorAll(".svc-row.open").forEach(r => { r.classList.remove("open"); r.querySelector(".svc-btn").setAttribute("aria-expanded", "false"); });
-  row.classList.toggle("open", open); b.setAttribute("aria-expanded", open);
 });
 
-/* ---------- contacto ---------- */
-const tel = CONFIG.telefono.replace(/[^\d+]/g, "");
-$("txtTel").textContent = CONFIG.telefono; $("lnkTel").href = "tel:" + tel;
-$("txtIg").textContent = CONFIG.redes; $("lnkIg").href = CONFIG.redesUrl;
-$("bigMail").textContent = CONFIG.correo; $("bigMail").href = "mailto:" + CONFIG.correo;
-$("bigMail").addEventListener("click", () => {
-  try { navigator.clipboard.writeText(CONFIG.correo).then(() => { $("copied").classList.add("on"); setTimeout(() => $("copied").classList.remove("on"), 2000); }); } catch (e) {}
-});
-
-/* cotizador */
-function buildChips() {
-  const fill = (el, items) => el.innerHTML = items.map(x => `<button type="button" class="chip" aria-pressed="false">${x}</button>`).join("");
-  fill($("qType"), L.tipos); fill($("qWhen"), L.cuando);
-}
-function onChip(el, multi) {
-  el.addEventListener("click", e => {
-    const c = e.target.closest(".chip"); if (!c) return;
-    if (!multi) el.querySelectorAll(".chip").forEach(o => o !== c && o.setAttribute("aria-pressed", "false"));
-    c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") !== "true");
-    $("hint").textContent = "";
-  });
-}
-onChip($("qType"), true); onChip($("qWhen"), false);
-const picked = el => [...el.querySelectorAll(".chip[aria-pressed=true]")].map(c => c.textContent);
-function buildMsg() {
-  const tipos = picked($("qType")), cuando = picked($("qWhen"))[0];
-  if (!tipos.length) { $("hint").textContent = L.hint; return null; }
-  const f = new FormData($("quote"));
-  return L.msg((f.get("nombre") || "").trim(), tipos.join(", "), cuando, (f.get("msg") || "").trim());
-}
-$("sendWa").addEventListener("click", () => { const m = buildMsg(); if (m) window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(m), "_blank", "noopener"); });
-$("sendMail").addEventListener("click", () => { const m = buildMsg(); if (m) location.href = "mailto:" + CONFIG.correo + "?subject=" + encodeURIComponent(L.subject) + "&body=" + encodeURIComponent(m); });
-
-$("btnVcf").addEventListener("click", () => {
-  const vcf = ["BEGIN:VCARD","VERSION:3.0","FN:" + CONFIG.nombre,"ORG:" + CONFIG.empresa,"TITLE:" + L.role,
-    "TEL;TYPE=CELL:" + tel,"EMAIL:" + CONFIG.correo,"URL:" + (CONFIG.urlSitio || location.href),"END:VCARD"].join("\r\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([vcf], { type: "text/vcard" }));
-  a.download = "gK1wi-Developers.vcf"; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-});
-
-const siteUrl = CONFIG.urlSitio || (location.origin + location.pathname);
-try { new QRCode($("qrcode"), { text: siteUrl, width: 240, height: 240, colorDark: "#000000", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H }); }
-catch (e) { $("qrcode").textContent = "QR"; }
-$("btnQr").addEventListener("click", () => {
-  const c = $("qrcode").querySelector("canvas"); if (!c) return;
-  const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = "QR-gK1wi-Developers.png"; a.click();
-});
-
-/* ---------- tema ---------- */
-$("theme").addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  document.querySelector("meta[name=theme-color]").content = next === "dark" ? "#000000" : "#f3f4f5";
-  try { localStorage.setItem("gk-theme", next); } catch (e) {}
-});
-
-/* ---------- vitrina: pestañas ---------- */
-let tab = 0, tabSince = performance.now(), holdUntil = 0;
-const tabBtns = [...document.querySelectorAll("#dtabs [role=tab]")], panes = [...document.querySelectorAll(".pane")];
-function moveInd() {
-  const b = tabBtns[tab], ind = $("dtabInd");
-  ind.style.width = b.offsetWidth + "px";
-  ind.style.transform = `translateX(${b.offsetLeft}px)`;
-}
-function setTab(i, user) {
-  if (i === tab) return;
-  tab = i; tabSince = performance.now();
-  tabBtns.forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; });
-  panes.forEach((p, k) => { p.classList.toggle("on", k === i); p.inert = k !== i; });
-  moveInd();
-  if (i === 1) deploy();
-}
-const hold = () => { holdUntil = performance.now() + 25000; };
-$("dtabs").addEventListener("click", e => { const b = e.target.closest("[role=tab]"); if (b) { hold(); setTab(+b.dataset.tab, true); } });
-$("dtabs").addEventListener("keydown", e => {
-  const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
-  e.preventDefault(); hold(); setTab((tab + d + 2) % 2, true); tabBtns[tab].focus();
-});
-$("demo").addEventListener("pointerdown", () => { touched(); hold(); });
-addEventListener("resize", moveInd);
-const TAB_MS = [16000, 11000];
-setInterval(() => {
-  if (calm || document.hidden || !demoVisible || performance.now() < holdUntil) return;
-  if (performance.now() - tabSince > TAB_MS[tab]) setTab((tab + 1) % 2, false);
-}, 500);
-
-function sparkPath(data, idL, idA) {
-  const min = Math.min(...data) * .9, max = Math.max(...data), n = data.length;
-  const d = data.map((v, i) => (i ? "L" : "M") + (i / (n - 1) * 200).toFixed(1) + " " + (36 - (v - min) / (max - min || 1) * 32).toFixed(1)).join(" ");
-  $(idL).setAttribute("d", d); $(idA).setAttribute("d", d + " L200 38 L0 38 Z");
-}
-
-/* ---------- demo: nube ---------- */
-const RG_BASE = [34, 118, 92, 158];
-let depRun = 0, depBusy = false, ver = 41, reqNow = 12480;
-const reqData = [.62, .7, .66, .78, .74, .83, .8, .9, .86, .95, 1].map(k => k * reqNow);
-function buildCloud() {
-  $("regions").innerHTML = L.cloud.regions.map(r => `<div class="rg up"><i class="dot"></i><span>${r}</span><span class="lb"><i></i></span><em>— ms</em></div>`).join("");
-  if (!depBusy) {
-    $("term").innerHTML = "";
-    const a = document.createElement("div"); a.className = "ok"; a.textContent = "✓ " + L.cloud.idle(ver);
-    const b = document.createElement("div"); b.className = "c"; b.innerHTML = '$ <span class="cur"></span>';
-    $("term").append(a, b);
-  }
-  rgUpdate(); reqDraw();
-}
-function rgUpdate() {
-  document.querySelectorAll(".rg").forEach((r, i) => {
-    const up = r.classList.contains("up"), ms = Math.round(RG_BASE[i] + (Math.random() - .5) * 14);
-    r.querySelector("em").textContent = up ? ms + " ms" : "— ms";
-    r.querySelector(".lb i").style.width = up ? Math.max(12, 100 - ms / 2) + "%" : "0%";
-  });
-}
-function reqDraw() {
-  $("clReq").textContent = Math.round(reqNow).toLocaleString(L.locale);
-  sparkPath(reqData, "clSparkL", "clSparkA");
-}
-setInterval(() => {
-  if (tab !== 1 || !demoVisible || document.hidden) return;
-  rgUpdate();
-  reqNow = Math.max(9000, reqNow + (Math.random() - .42) * 700);
-  reqData.push(reqNow); if (reqData.length > 14) reqData.shift();
-  reqDraw();
-}, 1400);
-async function deploy() {
-  const id = ++depRun, C = L.cloud, term = $("term");
-  const w = ms => new Promise(r => setTimeout(r, calm ? 0 : ms)), alive = () => id === depRun && tab === 1;
-  const line = (cls, txt) => { const d = document.createElement("div"); d.className = cls; d.textContent = txt; term.appendChild(d); while (term.children.length > 7) term.firstChild.remove(); return d; };
-  depBusy = true; ver++; term.innerHTML = ""; $("clRun").disabled = true;
-  document.querySelectorAll(".rg").forEach(r => r.classList.remove("up")); rgUpdate();
-  const cmd = line("c", "$ "), txt = document.createElement("span"), cur = document.createElement("span");
-  cur.className = "cur"; cmd.append(txt, cur);
-  await w(350);
-  for (const ch of C.cmd) { if (!alive()) return depEnd(id); txt.textContent += ch; await w(38); }
-  cur.remove();
-  for (const s of C.steps) { await w(520 + Math.random() * 300); if (!alive()) return depEnd(id); line("m", "› " + s); }
-  const rows = [...document.querySelectorAll(".rg")];
-  for (const r of rows) { await w(260); if (!alive()) return depEnd(id); r.classList.add("up"); rgUpdate(); }
-  await w(300); if (!alive()) return depEnd(id);
-  line("ok", "✓ " + C.done(ver));
-  const p = line("c", "$ "); p.innerHTML = '$ <span class="cur"></span>';
-  depEnd(id);
-}
-function depEnd(id) {
-  if (id !== depRun) return;
-  depBusy = false; $("clRun").disabled = false;
-  document.querySelectorAll(".rg").forEach(r => r.classList.add("up")); rgUpdate();
-}
-$("clRun").addEventListener("click", deploy);
-
-/* ---------- franja y relojes ---------- */
-function buildGlobal() {
-  const items = L.stack.map(s => `<span>${s}</span>`).join("");
-  $("strip").innerHTML = items + items;
-  $("clocks").innerHTML = L.clocks.map(c => `<div class="clk"><small>${c.c}</small><b data-tz="${c.z}"></b></div>`).join("");
-}
-
-
-
-/* ---------- estrellas (toda la página) ---------- */
+/* ============ VENTANA QR (apunta al formulario de contacto) ============ */
 (() => {
-  const cv = $("stars"), ctx = cv.getContext("2d"), hero = $("hero");
-  let W = 0, H = 0, S = [], shoot = null, nextShoot = 0, mx = 0, my = 0, tx = 0, ty = 0, sy = 0, col = "237,237,234";
-  const readCol = () => { const c = getComputedStyle(document.documentElement).getPropertyValue("--fg").trim();
-    const m = c.match(/^#(..)(..)(..)$/); col = m ? m.slice(1).map(x => parseInt(x, 16)).join(",") : "237,237,234"; };
-  function size() {
-    const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(W * H / 2400);
-    S = Array.from({ length: n }, () => { const z = Math.random();
-      return { x: Math.random() * W, y: Math.random() * H, z, r: z < .92 ? .35 + z * .65 : .9 + (z - .92) * 8, a: .25 + z * .6, t: Math.random() * 6.28, sp: .4 + Math.random() * 1.6 }; });
-    draw(performance.now());
+  const m = document.getElementById("qrModal"), box = document.getElementById("qrcode");
+  const url = GK.CONFIG.urlSitio.replace(/\/$/, "") + "/contacto/";
+  let made = false, last = null;
+  function open() {
+    if (!made) { made = true;
+      try {
+        const q = qrcode(0, "M"); q.addData(url); q.make();
+        const n = q.getModuleCount(), s = 16, c = document.createElement("canvas"); c.width = c.height = n * s;
+        const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#000";
+        for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(k * s, r * s, s, s);
+        c.setAttribute("role", "img"); c.setAttribute("aria-label", url); box.appendChild(c);
+      } catch (e) { box.textContent = url; } }
+    last = document.activeElement; m.hidden = false;
+    requestAnimationFrame(() => m.classList.add("on"));
+    document.documentElement.classList.add("lock");
+    m.querySelector(".x").focus();
   }
-  function draw(now) {
-    ctx.clearRect(0, 0, W, H);
-    tx += (mx - tx) * .05; ty += (my - ty) * .05;
-    const t = calm ? 0 : now / 1000;
-    for (const s of S) {
-      const tw = calm ? 1 : .55 + .45 * Math.sin(t * s.sp + s.t);
-      let x = s.x + tx * s.z * 22, y = s.y + ty * s.z * 16 - t * s.z * 3 - sy * (.04 + s.z * .22);
-      x = ((x % W) + W) % W; y = ((y % H) + H) % H;
-      ctx.globalAlpha = s.a * tw; ctx.fillStyle = `rgb(${col})`;
-      ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.283); ctx.fill();
-      if (s.r > 1) { const R = s.r * 5, g = ctx.createRadialGradient(x, y, 0, x, y, R);
-        g.addColorStop(0, `rgba(${col},${.35 * tw})`); g.addColorStop(1, `rgba(${col},0)`);
-        ctx.globalAlpha = s.a; ctx.fillStyle = g; ctx.fillRect(x - R, y - R, R * 2, R * 2);
-        ctx.globalAlpha = s.a * tw * .5; ctx.fillStyle = `rgb(${col})`; ctx.fillRect(x - R * .9, y - .35, R * 1.8, .7); ctx.fillRect(x - .35, y - R * .9, .7, R * 1.8); }
-    }
-    if (!calm) {
-      if (!shoot && now > nextShoot) { const fromL = Math.random() < .5;
-        shoot = { x: fromL ? Math.random() * W * .5 : W * .5 + Math.random() * W * .5, y: Math.random() * H * .4, vx: (fromL ? 1 : -1) * (7 + Math.random() * 4), vy: 3 + Math.random() * 2, life: 0 }; }
-      if (shoot) {
-        shoot.x += shoot.vx; shoot.y += shoot.vy; shoot.life++;
-        const k = Math.min(1, shoot.life / 8) * Math.max(0, 1 - shoot.life / 70);
-        const g = ctx.createLinearGradient(shoot.x, shoot.y, shoot.x - shoot.vx * 14, shoot.y - shoot.vy * 14);
-        g.addColorStop(0, `rgba(${col},${.9 * k})`); g.addColorStop(1, `rgba(${col},0)`);
-        ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(shoot.x, shoot.y); ctx.lineTo(shoot.x - shoot.vx * 14, shoot.y - shoot.vy * 14); ctx.stroke();
-        if (shoot.life > 70) { shoot = null; nextShoot = now + 3000 + Math.random() * 5000; }
-      }
-    }
-    ctx.globalAlpha = 1;
+  function close() {
+    m.classList.remove("on"); document.documentElement.classList.remove("lock");
+    setTimeout(() => { m.hidden = true; }, 380); if (last) last.focus();
   }
-  const par = [...document.querySelectorAll("[data-par]")];
-  function parallax() {
-    const vh = innerHeight;
-    par.forEach(el => { const r = el.parentElement.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) return;
-      el.style.translate = `0 ${((r.top + r.height / 2) - vh / 2) * -(+el.dataset.par)}px`; });
-  }
-  function loop(now) { if (!document.hidden) { sy = scrollY; draw(now); parallax(); } requestAnimationFrame(loop); }
-  addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
-  hero.addEventListener("pointermove", () => { if (!calm) { $("pBig").style.translate = `${-mx * 18}px ${-my * 14}px`; $("pRing").style.translate = `${mx * 30}px ${my * 24}px`; } });
-  new MutationObserver(() => { readCol(); draw(performance.now()); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  addEventListener("resize", size);
-  readCol(); size(); nextShoot = performance.now() + 2500;
-  if (!calm) requestAnimationFrame(loop); else addEventListener("scroll", () => { sy = scrollY; draw(0); }, { passive: true });
-})();
-
-/* ---------- hero vivo ---------- */
-(() => {
-  const hero = $("hero"), stage = $("stage");
-  if (matchMedia("(hover:hover)").matches && !calm) {
-    let raf = 0, ev = null;
-    hero.addEventListener("pointermove", e => { ev = e; if (!raf) raf = requestAnimationFrame(() => {
-      raf = 0; const r = hero.getBoundingClientRect();
-      hero.style.setProperty("--sx", (ev.clientX - r.left) + "px"); hero.style.setProperty("--sy", (ev.clientY - r.top) + "px");
-      const s = stage.getBoundingClientRect(), x = (ev.clientX - s.left) / s.width - .5, y = (ev.clientY - s.top) / s.height - .5;
-      const near = Math.abs(x) < .9 && Math.abs(y) < .9;
-      stage.style.transform = near ? `perspective(1200px) rotateY(${x * 5}deg) rotateX(${-y * 4}deg)` : "";
-    }); });
-    hero.addEventListener("pointerleave", () => { stage.style.transform = ""; });
-  }
-})();
-
-/* ---------- arranque ---------- */
-applyLang(lang, false);
-if (!calm) autoplay();
-if (document.fonts) document.fonts.ready.then(moveInd);
-
-/* ---------- scroll ---------- */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .3 });
-document.querySelectorAll(".step").forEach(el => io.observe(el));
-const bar = $("bar"), hdr = $("hdr"), big = [...document.querySelectorAll("#big div")];
-function onScroll() {
-  const h = document.documentElement;
-  bar.style.transform = "scaleX(" + (h.scrollTop / (h.scrollHeight - innerHeight || 1)) + ")";
-  hdr.classList.toggle("scrolled", h.scrollTop > 10);
-  big.forEach(d => { const r = d.getBoundingClientRect(), mid = r.top + r.height / 2; d.classList.toggle("on", mid > innerHeight * .25 && mid < innerHeight * .75); });
-}
-let ticking = false;
-addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, { passive: true }); onScroll();
-</script>
-<script>
-(() => {
-  const KIWI_PATH = {"BW":700.0,"BH":270.4032258064516,"pieces":[{"name":"K","bbox":[8.5,217.5,30.0,260.5],"strokes":[[[44.2,60.9,11.4],[42.1,64.3,14.4],[40.2,67.9,17.2],[38.6,71.6,19.4],[37.0,75.3,21.1],[35.7,79.1,22.8],[34.7,83.0,23.8],[34.1,87.0,24.9],[33.8,91.0,25.0],[34.0,95.1,25.5],[34.4,99.1,25.1],[34.5,103.1,25.2],[35.0,107.1,25.3],[35.0,111.1,25.2],[35.5,115.1,25.5],[36.0,119.1,25.5],[36.4,123.2,25.6],[36.9,127.1,25.9],[38.8,130.7,27.4],[41.3,133.8,29.5],[44.4,136.4,32.3],[47.6,138.9,35.2],[50.8,141.3,37.2],[54.0,143.7,38.5],[57.3,146.1,40.0],[60.5,148.6,41.7],[63.8,150.9,43.6],[67.0,153.3,45.8],[70.8,154.5,47.0],[74.8,154.5,47.3],[78.8,154.5,47.9],[82.9,154.5,48.9],[86.9,154.5,50.1],[90.9,154.5,51.5],[95.0,154.5,53.2],[99.0,154.5,54.0],[103.0,154.4,50.1],[106.1,151.9,48.0],[109.0,149.0,46.5],[110.9,145.6,46.4],[111.5,141.6,48.1],[111.8,137.6,50.3],[112.1,133.6,48.8],[113.0,129.7,47.5],[115.1,126.2,47.8],[117.1,122.7,48.4],[119.1,119.2,49.3],[121.2,115.8,50.6],[123.2,112.3,51.9],[125.3,108.8,53.3],[127.4,105.4,54.7],[129.5,101.9,56.0],[131.6,98.5,57.1],[133.8,95.1,58.3],[136.1,91.8,59.3],[138.5,88.5,57.8],[141.0,85.4,54.9],[143.6,82.4,51.9],[146.5,79.5,49.2],[149.4,76.8,46.8],[152.5,74.2,44.2],[156.0,72.1,42.2],[159.8,70.8,41.3],[163.6,69.5,40.0],[167.4,68.2,38.6],[171.3,67.1,37.2],[175.1,65.8,35.6],[179.0,64.7,34.0],[182.9,63.5,32.1],[186.7,62.4,29.2],[190.6,61.2,26.0]],[[104.4,154.9,48.6],[107.2,157.8,45.2],[109.2,161.4,42.5],[110.0,165.3,41.2],[110.0,169.3,41.0],[110.1,173.4,40.9],[110.5,177.4,41.0],[110.6,181.5,41.8],[111.0,185.5,42.5],[111.5,189.5,43.6],[112.1,193.5,44.1],[112.7,197.5,43.8],[113.3,201.5,43.9],[114.0,205.5,44.5],[115.6,209.2,46.0],[117.8,212.6,47.0],[120.3,215.8,44.2],[123.2,218.6,41.5],[126.3,221.2,39.0],[129.5,223.7,36.8],[132.8,226.0,34.5],[136.4,227.8,32.3],[140.2,229.4,30.6],[143.8,231.1,28.7],[147.5,232.7,26.8],[151.2,234.5,24.6],[154.8,236.2,22.2],[158.6,237.8,18.8]],[[64.6,240.9,3.4],[60.8,239.3,5.2],[57.3,237.3,7.2],[54.0,235.0,9.7],[51.2,232.1,12.4],[48.9,228.8,14.3],[47.3,225.1,15.0],[46.2,221.2,15.5],[45.6,217.2,15.9],[45.0,213.1,16.0],[44.5,209.1,16.6],[43.9,205.1,17.1],[43.4,201.1,17.7],[42.9,197.1,19.0],[42.5,193.0,21.0],[42.0,189.0,22.1],[41.5,185.0,22.3],[42.1,181.0,23.6],[44.6,177.9,26.6],[47.5,175.0,29.9],[50.4,172.1,31.8],[53.2,169.3,33.5],[56.1,166.4,35.7],[59.0,163.5,38.1],[61.8,160.7,40.8],[64.7,157.8,43.7],[67.6,154.9,46.6]],[[48.9,228.8,14.3],[44.6,231.7,12.0],[40.3,234.6,7.6],[36.0,237.5,5.0]],[[38.6,71.6,19.4],[34.7,69.8,18.7],[30.9,68.1,16.2],[27.0,66.3,13.3],[23.2,64.5,10.0],[19.4,62.8,6.1],[15.5,61.0,5.0]]]},{"name":"1","bbox":[231.5,351.0,29.5,258.5],"strokes":[[[259.7,80.1,23.5],[260.9,76.2,26.8],[262.4,72.5,29.6],[265.5,70.0,31.1],[269.4,69.2,30.3],[273.4,68.4,29.3],[277.4,67.7,28.7],[281.4,67.2,28.5],[285.4,66.6,28.9],[289.4,66.1,29.6],[293.4,65.7,30.6],[297.4,65.4,31.8],[301.4,65.0,33.4],[305.5,64.6,34.0],[309.5,64.5,34.2],[313.4,65.7,35.6],[316.6,68.0,32.9],[319.2,71.1,30.6],[321.1,74.6,28.9],[321.5,78.6,28.9],[322.0,82.7,28.5],[322.0,86.7,28.6],[322.5,90.7,28.5],[322.5,94.7,27.6],[322.5,98.8,27.1],[323.0,102.8,27.5],[322.5,106.8,27.5],[322.5,110.8,28.5],[322.5,114.9,28.3],[322.5,118.9,28.0],[322.3,123.0,28.2],[322.0,127.0,28.5],[320.8,130.8,29.3],[318.7,134.3,31.3],[316.5,137.6,33.4],[316.0,141.6,33.5],[316.0,145.7,33.3],[316.0,149.7,33.0],[316.0,153.7,32.7],[316.0,157.8,32.5],[316.0,161.8,32.0],[316.0,165.9,31.6],[316.0,169.9,31.1],[316.0,174.0,30.6],[316.0,178.0,30.2],[316.0,182.1,29.8],[315.9,186.1,29.2],[315.9,190.1,28.7],[315.6,194.1,28.1],[315.5,198.2,27.5],[315.5,202.2,27.0],[315.5,206.3,26.6],[315.2,210.3,25.8],[315.0,214.3,25.1],[315.0,218.3,24.6],[314.5,222.4,23.7],[314.2,226.4,22.9],[313.5,230.4,21.8],[312.6,234.3,20.3],[311.2,238.1,18.4]],[[315.6,137.8,34.1],[312.1,135.3,31.1],[308.7,132.6,28.0],[305.2,130.1,24.8],[301.8,127.4,21.8],[298.4,124.8,18.6],[294.9,122.2,15.5],[291.6,119.4,12.6],[288.3,116.7,9.4],[284.7,114.3,6.2],[281.4,111.4,3.4]],[[311.2,238.1,18.4],[308.8,242.1,15.3],[306.3,246.1,12.1],[303.9,250.1,7.9],[301.4,254.1,5.0]],[[262.4,72.5,29.6],[259.2,70.1,27.1],[256.0,67.7,24.5],[252.8,65.3,21.6],[249.6,62.9,18.6],[246.3,60.6,15.3],[243.1,58.2,11.7],[239.9,55.8,7.9],[236.7,53.4,5.0]],[[316.6,68.0,32.9],[318.9,64.4,30.2],[321.3,60.8,27.4],[323.6,57.2,24.6],[325.9,53.6,21.7],[328.2,50.0,18.7],[330.6,46.4,15.6],[332.9,42.8,12.0],[335.2,39.2,7.9],[337.5,35.7,5.0]],[[259.7,80.1,23.5],[257.0,83.1,20.8],[254.3,86.0,17.0],[251.6,89.0,13.3],[248.9,92.0,9.5],[246.2,95.0,5.6],[243.5,98.0,5.0]]]},{"name":"W","bbox":[360.0,582.5,27.5,256.5],"strokes":[[[455.9,67.4,39.6],[454.3,71.1,43.1],[452.5,74.7,45.6],[450.7,78.3,48.0],[449.0,82.0,50.0],[447.2,85.6,52.4],[445.5,89.2,54.4],[443.7,92.8,56.6],[441.1,95.8,59.7],[438.2,98.7,62.8],[435.4,101.6,65.9],[432.6,104.4,69.1],[429.8,107.4,68.5],[427.1,110.4,65.5],[424.3,113.2,62.4],[423.1,117.0,60.9],[422.5,121.0,60.0],[422.5,125.0,59.5],[423.0,129.0,59.6],[423.5,133.0,59.7],[424.0,137.0,59.7],[424.5,141.0,59.6],[425.1,145.0,57.7],[425.7,149.0,55.3],[426.3,152.9,53.0],[426.9,156.9,50.9],[427.6,160.9,49.0],[428.3,164.9,47.3],[429.1,168.8,45.8],[429.8,172.8,44.8],[430.6,176.7,44.0],[431.4,180.6,43.4],[432.3,184.6,43.1],[433.3,188.5,43.1],[434.3,192.4,43.4],[435.4,196.2,44.1],[436.5,200.1,45.0],[437.6,204.0,46.3],[439.1,207.7,47.3],[441.1,211.1,44.3],[444.5,213.3,42.5],[448.4,214.2,41.9],[452.1,212.7,42.4],[455.8,211.1,39.0],[459.5,209.4,35.7],[463.1,207.6,32.5],[466.8,206.0,29.4],[470.4,204.2,26.5],[474.0,202.5,23.9],[477.9,201.7,22.3],[482.0,201.5,22.0],[486.0,201.5,22.3],[490.0,201.5,23.2],[494.1,201.5,23.1],[498.1,201.5,22.5],[502.1,201.5,22.5],[506.1,201.2,22.9],[509.9,199.8,25.0],[513.6,198.2,27.6],[517.3,196.8,29.7],[521.3,196.5,28.2],[525.4,196.5,27.3],[529.4,196.6,27.1],[533.2,195.9,26.4],[536.7,193.8,24.6],[540.1,191.7,23.3],[543.5,189.6,22.6],[546.9,187.4,21.7],[549.7,184.6,19.7],[550.5,180.6,19.8],[550.9,176.6,18.6],[551.3,172.6,17.7],[551.7,168.6,17.7],[552.0,164.6,18.1],[552.5,160.6,19.4],[553.0,156.6,21.1],[553.3,152.6,22.3],[553.5,148.6,22.8],[553.5,144.6,23.5],[553.5,140.5,24.1],[553.0,136.5,25.1],[552.9,132.5,25.7],[552.5,128.5,26.6],[552.1,124.5,27.4],[551.9,120.5,28.1],[551.5,116.5,28.9],[551.0,112.5,29.6],[550.5,108.5,30.5],[550.1,104.5,31.4],[549.5,100.5,32.2],[549.0,96.5,33.0],[548.0,92.7,34.0],[546.0,89.2,32.0],[544.3,85.6,30.2],[542.3,82.1,27.8],[540.0,78.8,25.5],[537.7,75.5,23.2],[535.4,72.2,20.9],[533.1,68.9,18.6],[530.8,65.6,16.3],[528.5,62.2,13.6],[526.1,59.0,11.1],[524.2,55.4,9.2]],[[510.5,133.4,1.1],[510.5,137.5,2.7],[510.5,141.7,4.2],[510.5,145.8,5.8],[510.5,149.9,7.2],[510.3,154.0,8.8],[510.0,158.1,10.6],[510.0,162.2,12.0],[509.5,166.3,13.7],[509.2,170.4,15.1],[509.0,174.5,17.0],[508.4,178.5,19.6],[508.0,182.6,21.9],[508.8,186.6,24.7],[510.8,190.2,26.6],[513.7,193.2,27.8],[516.6,196.1,29.3]],[[529.4,196.6,27.1],[529.2,200.6,31.1],[529.0,204.6,31.0],[528.7,208.7,28.2],[528.5,212.7,25.7],[528.3,216.7,23.7],[528.1,220.8,22.2],[527.8,224.8,21.4],[527.6,228.8,20.8],[527.4,232.8,18.5],[527.2,236.9,14.8],[527.0,240.9,11.0],[526.7,244.9,7.2],[526.5,249.0,5.0]],[[542.3,82.1,27.8],[545.8,79.8,29.3],[549.3,77.5,26.3],[552.7,75.2,23.3],[556.2,72.9,20.4],[559.7,70.6,17.4],[563.2,68.3,14.4],[566.7,66.0,11.5],[570.2,63.7,8.0],[573.7,61.4,5.0]],[[424.3,113.2,62.4],[420.9,110.6,59.4],[417.6,108.0,56.2],[414.3,105.4,53.2],[411.0,102.8,50.0],[407.7,100.2,46.9],[404.4,97.7,43.8],[401.0,95.0,40.5],[397.7,92.5,37.4],[394.4,89.9,34.4],[391.1,87.3,31.1],[387.7,84.7,27.8],[384.4,82.1,24.6],[381.1,79.5,21.6],[377.8,76.9,18.2],[374.5,74.3,14.5],[371.1,71.7,11.0],[367.8,69.1,6.8],[364.5,66.5,5.0]],[[524.2,55.4,9.2],[521.4,51.7,6.4],[518.5,48.0,5.0]],[[518.5,48.0,5.0],[514.9,46.2,5.0],[511.3,44.3,5.0],[507.7,42.5,5.0],[504.1,40.7,5.0],[500.4,38.8,5.0],[496.8,37.0,5.0],[493.2,35.2,5.0],[489.6,33.3,5.0],[486.0,31.5,5.0]],[[526.5,249.0,5.0],[521.8,249.2,5.0],[517.2,249.3,5.0],[512.5,249.5,5.0]],[[512.5,249.5,5.0],[511.5,250.5,5.0]]]},{"name":"i","bbox":[597.5,692.0,123.0,262.5],"strokes":[[[652.6,162.9,38.9],[650.7,166.6,41.0],[648.9,170.4,43.1],[647.6,174.3,44.4],[647.5,178.5,44.5],[647.8,182.6,44.2],[648.0,186.8,44.0],[648.0,190.9,43.8],[648.0,195.1,43.5],[648.0,199.3,43.5],[648.0,203.5,43.5],[648.0,207.6,43.1],[648.2,211.8,42.7],[648.6,215.9,42.0],[649.0,220.1,41.2]],[[649.0,220.1,41.2],[651.8,223.1,38.2],[654.6,226.1,35.0],[657.4,229.1,31.9],[660.2,232.1,28.6],[663.0,235.1,25.2],[665.9,238.1,21.8],[668.7,241.1,18.2],[671.5,244.1,14.7],[674.3,247.1,11.0],[677.1,250.2,7.2],[679.9,253.2,5.0]],[[652.6,162.9,38.9],[648.9,161.0,37.6],[645.2,159.1,35.6],[641.5,157.2,33.3],[637.7,155.3,31.0],[634.0,153.4,28.7],[630.3,151.6,26.4],[626.5,149.7,24.1],[622.8,147.8,21.6],[619.1,145.9,19.0],[615.3,144.0,16.0],[611.6,142.1,12.2],[607.9,140.2,8.2],[604.1,138.3,5.0]],[[652.6,162.9,38.9],[655.6,159.8,35.9],[658.5,156.7,33.0],[661.4,153.5,30.1],[664.3,150.4,27.2],[667.2,147.2,24.2],[670.2,144.1,20.9],[673.1,140.9,17.9],[676.0,137.8,14.7],[678.9,134.7,11.4],[681.9,131.5,7.9],[684.8,128.4,5.0]],[[649.0,220.1,41.2],[645.9,222.9,39.5],[642.7,225.8,36.3],[639.6,228.6,32.6],[636.5,231.5,29.1],[633.3,234.4,25.5],[630.2,237.2,21.9],[627.0,240.1,18.3],[623.9,242.9,14.3],[620.8,245.8,10.1],[617.6,248.6,5.9],[614.5,251.5,5.0]]]},{"name":"hoja","bbox":[591.5,692.0,9.0,114.0],"strokes":[[[595.4,87.5,3.9],[599.5,87.7,5.6],[603.6,88.1,7.0],[607.7,88.5,8.0],[611.8,88.5,8.5],[615.8,89.0,9.8],[619.9,89.0,10.6],[623.8,88.1,12.6],[626.8,85.2,14.5],[629.7,82.3,16.4],[632.6,79.4,19.1]],[[640.6,81.9,23.9],[637.7,84.8,20.7],[634.9,87.8,17.7],[632.5,91.1,14.8],[629.6,93.9,12.4],[627.1,97.1,8.9],[625.0,100.7,6.6],[622.6,103.9,5.4],[618.9,105.6,3.9],[614.9,106.5,2.9]],[[644.7,81.9,22.7],[647.7,85.2,18.9],[650.8,88.3,15.7],[654.0,91.5,13.1],[657.1,94.6,9.4],[659.9,98.0,7.1],[663.3,100.7,5.3],[667.7,101.1,4.1],[672.1,101.9,2.3]],[[686.6,79.7,4.2],[682.3,80.4,5.6],[678.2,81.4,6.9],[674.0,82.3,7.8],[669.8,83.2,8.2],[665.6,83.8,9.2],[661.4,84.5,11.6],[657.3,83.8,13.8],[654.3,80.8,14.9],[651.2,77.7,17.0],[647.4,76.4,19.8]],[[649.9,75.6,18.1],[653.0,72.5,15.2],[656.1,69.4,13.0],[659.3,66.3,12.0],[662.5,63.3,11.9],[665.4,60.1,11.3],[668.5,56.9,10.1],[671.5,53.7,8.5],[674.4,50.4,6.5],[677.1,46.9,4.3]],[[635.0,11.4,2.5],[635.4,15.5,4.9],[635.5,19.6,6.5],[635.9,23.7,8.1],[636.0,27.8,9.1],[636.5,31.9,10.2],[636.5,36.0,10.6],[636.9,40.1,11.4],[637.5,44.1,11.9],[638.0,48.2,12.0],[638.5,52.3,12.1],[638.5,56.4,11.6],[639.0,60.5,12.1],[639.0,64.6,13.2],[639.3,68.7,15.6],[641.9,71.8,17.7],[644.8,74.8,19.0],[646.8,78.1,21.4],[644.1,81.1,23.6],[640.3,80.6,25.1],[636.6,79.0,22.2],[632.7,78.2,19.2],[629.8,75.3,16.5],[626.9,72.4,13.4],[623.9,69.6,11.1],[620.0,68.3,11.5],[616.4,66.3,11.7],[613.2,63.8,11.1],[610.0,61.2,9.8],[606.8,58.7,8.3],[603.7,55.9,6.4],[600.4,53.4,4.4]],[[682.3,80.4,5.6],[686.1,82.4,5.0]],[[599.5,87.7,5.6],[595.5,88.3,5.0]],[[677.1,46.9,5.0],[674.2,49.8,6.4],[671.3,52.7,8.0],[668.4,55.6,9.2],[665.4,58.6,10.3],[662.5,61.5,10.8],[659.6,64.4,11.0],[656.7,67.3,11.5],[653.8,70.2,13.4],[650.9,73.1,16.1],[648.0,76.0,19.3],[645.1,78.9,22.8],[642.2,81.8,23.5],[639.3,84.7,21.0],[636.4,87.6,17.9],[633.5,90.5,15.2],[630.6,93.4,13.2],[627.7,96.3,9.7],[624.8,99.2,6.3],[621.9,102.2,5.0]],[[600.4,53.4,5.0],[599.0,53.7,5.0]],[[659.9,98.0,7.1],[656.6,100.6,5.0],[653.3,103.2,5.0],[650.0,105.8,5.0],[646.8,108.4,5.0],[643.5,111.0,5.0]],[[635.0,11.4,5.0],[635.5,13.0,5.0]],[[614.9,106.5,5.0],[615.5,106.5,5.0]],[[672.1,101.9,5.0],[671.0,101.5,5.0]],[[686.6,79.7,5.0],[688.5,79.5,5.0]],[[672.1,101.9,5.0],[672.0,101.5,5.0]],[[599.0,53.7,5.0],[598.0,51.5,5.0]],[[614.9,106.5,5.0],[614.0,106.5,5.0]]]}]};
-  function KiwiGraffiti(o) {
-    const D = KIWI_PATH, BW = D.BW, BH = D.BH, S = Math.max(2, window.devicePixelRatio || 1), DT = 1 / 240;
-    const U = o.width / BW, K = U * S;
-    const START = o.start, DUR = o.dur, SHAKE = o.shake || 0, EXIT = 0.35;
-    const INWARD = !!o.inward;
-    const SETTLE = 0.3;                                                  // asentado final de la pintura                                           // lata espejada, del lado de adentro
-    const CS = Math.max(0.9, (o.canMinPx || 0) / (150 * U));             // escala de la lata (unidades por unidad del svg)
-    const PAD = 160;                                                     // margen del canvas del chorro (unidades)
-    const c01 = x => Math.min(1, Math.max(0, x));
-    const ss = (a, b, x) => { const t = c01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-    const lerp = (a, b, t) => a + (b - a) * t;
-    const wrap = o.wrap, logo = o.logo;
-
-    // ---------------------------------------------------------------- linea de tiempo
-    // muestras cada 1/240 s: posicion del punto de pintura, radio, si rocia, pieza
-    const TL = { t: [], x: [], y: [], r: [], sp: [], k: [], ph: [] };
-    (function build() {
-      const P = D.pieces, segs = [];
-      const len = s => { let L = 0; for (let i = 1; i < s.length; i++) L += Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]); return L; };
-      let prev = null;
-      P.forEach((pc, k) => {
-        pc.strokes.forEach((s, j) => {
-          if (prev) {
-            const d = Math.hypot(s[0][0] - prev[0], s[0][1] - prev[1]);
-            segs.push({ type: 'move', from: prev, to: s[0], k, raw: (j === 0 ? 0.10 : 0.055) + d / 2600 });
-          }
-          segs.push({ type: 'stroke', pts: s, k, raw: Math.max(0.09, len(s) / 430) });
-          prev = s[s.length - 1];
-        });
-        if (k === 1 && SHAKE > 0) segs.push({ type: 'shake', at: prev, k, fixed: SHAKE });
-      });
-      const APPROACH = 0.22;
-      const first = P[0].strokes[0][0];
-      segs.unshift({ type: 'move', from: [first[0] - 130, first[1] - 110, first[2]], to: first, k: 0, fixed: APPROACH, enter: true });
-      const fixed = segs.reduce((s, g) => s + (g.fixed || 0), 0), raw = segs.reduce((s, g) => s + (g.raw || 0), 0);
-      const sc = (DUR - fixed) / raw;
-      segs.forEach(g => { g.dur = g.fixed || g.raw * sc; });
-      let t0 = 0;
-      const N = Math.ceil(DUR / DT) + 1;
-      let si = 0;
-      for (let n = 0; n < N; n++) {
-        const t = Math.min(n * DT, DUR);
-        while (si < segs.length - 1 && t > t0 + segs[si].dur) { t0 += segs[si].dur; si++; }
-        const g = segs[si], u = c01((t - t0) / g.dur);
-        let x, y, r, sp = 0;
-        if (g.type === 'stroke') {
-          const e = u - 0.15 * Math.sin(2 * Math.PI * u) / (2 * Math.PI);   // un poco mas lento al entrar/salir
-          const s = g.pts; let L = 0; const acc = [0];
-          for (let i = 1; i < s.length; i++) { L += Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]); acc.push(L); }
-          const want = e * L; let i = 1; while (i < s.length - 1 && acc[i] < want) i++;
-          const f = acc[i] > acc[i - 1] ? (want - acc[i - 1]) / (acc[i] - acc[i - 1]) : 0;
-          x = lerp(s[i - 1][0], s[i][0], f); y = lerp(s[i - 1][1], s[i][1], f); r = lerp(s[i - 1][2], s[i][2], f); sp = 1;
-        } else if (g.type === 'move') {
-          const e = u * u * (3 - 2 * u);
-          x = lerp(g.from[0], g.to[0], e); y = lerp(g.from[1], g.to[1], e) - Math.sin(Math.PI * u) * Math.min(30, 8 + Math.hypot(g.to[0] - g.from[0], g.to[1] - g.from[1]) * 0.12);
-          r = lerp(g.from[2], g.to[2], e);
-        } else { x = g.at[0]; y = g.at[1]; r = g.at[2]; }
-        TL.t.push(t); TL.x.push(x); TL.y.push(y); TL.r.push(r); TL.sp.push(sp); TL.k.push(g.k);
-        TL.ph.push(g.type === 'shake' ? (t - t0) : -1);
-      }
-      TL.shake0 = 0; let acc = 0; segs.forEach(g => { if (g.type === 'shake') TL.shake0 = acc; acc += g.dur; });
-    })();
-    const NS = TL.t.length;
-
-    // celdas por pieza (cortadas a mitad de los huecos) => la pintura nunca se cuela en la pieza vecina
-    const cells = (function () {
-      const P = D.pieces, L = P.slice(0, 4), BIG = 1e4, out = [];
-      L.forEach((p, i) => out.push([i ? (L[i - 1].bbox[1] + p.bbox[0]) / 2 : -BIG, i < 3 ? (p.bbox[1] + L[i + 1].bbox[0]) / 2 : BIG, -BIG, BIG]));
-      const lf = P[4].bbox, hi = L.findIndex(p => p.bbox[0] < lf[1] && p.bbox[1] > lf[0]);
-      const mid = (lf[3] + L[hi].bbox[2]) / 2;
-      out[hi][2] = mid; out.push([out[hi][0], out[hi][1], -BIG, mid]);
-      return out;
-    })();
-
-    // ---------------------------------------------------------------- capas
-    const mk = (tag, css, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; e.style.cssText = css; return e; };
-    const gfPaint = mk('div', 'position:absolute;inset:0;background-color:transparent;display:none;pointer-events:none;', 'logoShape');
-    const paintCv = mk('canvas', 'position:absolute;left:0;top:0;width:100%;height:100%;');
-    gfPaint.appendChild(paintCv);
-    const jetCv = mk('canvas', `position:absolute;left:${-PAD * U}px;top:${-PAD * U}px;width:${(BW + 2 * PAD) * U}px;height:${(BH + 2 * PAD) * U}px;pointer-events:none;display:none;`);
-    const can = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    const NZX = 20.5, NZY = 11.5;                                         // boquilla en el svg de la lata
-    can.setAttribute('viewBox', '0 0 60 150');
-    can.style.cssText = `position:absolute;left:0;top:0;width:${60 * CS * U}px;height:${150 * CS * U}px;opacity:0;transform-origin:${NZX * CS * U}px ${NZY * CS * U}px;pointer-events:none;overflow:visible;`;
-    // misma forma/pose que la lata de la animacion, con el estilo de la lata original (contorno blanco, cuerpo oscuro)
-    can.innerHTML = '<g fill="rgba(0,0,0,0.72)" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">'
-      + '<path d="M7 46 Q7 27 30 25 Q53 27 53 46 V139 Q53 145 47 145 H13 Q7 145 7 139 Z"/>'
-      + '<rect x="19" y="18" width="22" height="9" rx="2"/></g>'
-      + '<g stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"><line x1="11" y1="76" x2="49" y2="76"/><line x1="11" y1="114" x2="49" y2="114"/></g>'
-      + `<g class="act"><rect x="20" y="5" width="20" height="14" rx="4" fill="rgba(0,0,0,0.72)" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><circle cx="${NZX}" cy="${NZY}" r="2.2" fill="#fff"/></g>`;
-    const act = can.querySelector('.act');
-    logo.after(gfPaint, jetCv, can);
-
-    const cctx = paintCv.getContext('2d'), jctx = jetCv.getContext('2d');
-    paintCv.width = Math.round(BW * K); paintCv.height = Math.round(BH * K);
-    jetCv.width = Math.round((BW + 2 * PAD) * K); jetCv.height = Math.round((BH + 2 * PAD) * K);
-    // sprite de pintura: nucleo plano (cubre) y borde suave (spray)
-    const SR = 128, sprite = document.createElement('canvas'); sprite.width = sprite.height = 2 * SR;
-    { const g = sprite.getContext('2d'), gr = g.createRadialGradient(SR, SR, 0, SR, SR, SR);
-      gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.82, 'rgba(255,255,255,0.96)');
-      gr.addColorStop(0.92, 'rgba(255,255,255,0.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-      g.fillStyle = gr; g.fillRect(0, 0, 2 * SR, 2 * SR);
-      // grano del aerosol en el borde del abanico
-      let q = 4242; const rnd = () => (q = (q * 16807) % 2147483647) / 2147483647;
-      g.fillStyle = '#fff';
-      for (let i = 0; i < 1400; i++) {
-        const rr = SR * (0.78 + 0.22 * Math.pow(rnd(), 0.7)), a = rnd() * 6.2832;
-        g.globalAlpha = 0.25 + 0.6 * (1 - (rr / SR - 0.78) / 0.22) * rnd();
-        g.beginPath(); g.arc(SR + Math.cos(a) * rr, SR + Math.sin(a) * rr, 0.6 + rnd() * 1.6, 0, 6.2832); g.fill();
-      }
-      g.globalAlpha = 1; }
-    // particulas del chorro (deterministas)
-    const JET = []; { let s = 90210; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-      for (let i = 0; i < 240; i++) JET.push({ o: rnd(), rate: 5.5 + rnd() * 4, a: rnd() * 6.2832, d: Math.sqrt(rnd()), sz: 0.6 + rnd() * 1.5, w: (rnd() - 0.5) }); }
-
-    const G = { drawn: 0, k: -1, clipped: false, shown: false, clipStr: null, complete: false };
-    // la pintura de TODAS las piezas se queda en el canvas (nada aparece de golpe); cada toque se recorta
-    // a la celda de su pieza para no manchar la letra vecina. El logo vectorial solo entra al final.
-    function dab(i) {
-      if (!TL.sp[i]) return;
-      const k = TL.k[i];
-      if (k !== G.k) {
-        if (G.clipped) cctx.restore();
-        G.k = k; const c = cells[k];
-        cctx.save(); cctx.beginPath(); cctx.rect(c[0] * K, c[2] * K, (c[1] - c[0]) * K, (c[3] - c[2]) * K); cctx.clip(); G.clipped = true;
-      }
-      const rr = (TL.r[i] * 1.3 + 4) * K;                                 // grosor = grosor local de la letra
-      cctx.globalAlpha = 0.35;
-      cctx.drawImage(sprite, TL.x[i] * K - rr, TL.y[i] * K - rr, 2 * rr, 2 * rr);
-      cctx.globalAlpha = 1;
-    }
-    function reset() {
-      if (G.clipped) { cctx.restore(); G.clipped = false; }
-      cctx.clearRect(0, 0, paintCv.width, paintCv.height);
-      G.drawn = 0; G.k = -1; G.complete = false;
-    }
-    function showVector(all) {
-      if (G.clipStr !== 'none') { logo.style.clipPath = 'none'; G.clipStr = 'none'; }
-      logo.style.opacity = all ? 1 : 0;
-    }
-    function hide() { gfPaint.style.display = 'none'; jetCv.style.display = 'none'; can.style.opacity = 0; G.shown = false; reset(); }
-
-    // estado de la lata en el tiempo local tl
-    function sample(arr, f) { const i = Math.min(NS - 2, Math.max(0, Math.floor(f))), w = f - i; return arr[i] + (arr[i + 1] - arr[i]) * c01(w); }
-    function canState(tl) {
-      const f = Math.min(NS - 1, Math.max(0, tl / DT));
-      const x = sample(TL.x, f), y = sample(TL.y, f), r = sample(TL.r, f);
-      const i = Math.round(f), a = Math.max(0, i - 6), b = Math.min(NS - 1, i + 6);
-      const vx = (TL.x[b] - TL.x[a]) / ((b - a) * DT || 1), vy = (TL.y[b] - TL.y[a]) / ((b - a) * DT || 1);
-      let spr = 0; for (let j = Math.max(0, i - 7); j <= Math.min(NS - 1, i + 7); j++) spr += TL.sp[j]; spr /= 15;   // presion del boton (~30 ms)
-      const shT = TL.ph[i];
-      const shEnv = shT >= 0 ? ss(0, 0.06, shT) * (1 - ss(SHAKE - 0.08, SHAKE, shT)) : 0;
-      const sh = shT >= 0 ? Math.sin(shT * 2 * Math.PI * 7) * shEnv : 0;
-      return { x, y, r, vx, vy, spr, sh, shEnv };
-    }
-
-    function render(t) {
-      const tl = t - START;
-      if (tl < 0 || tl > DUR + EXIT) {
-        if (G.shown) hide();
-        showVector(tl > 0);
-        return tl > 0 ? 'done' : 'before';
-      }
-      if (!G.shown) { gfPaint.style.display = 'block'; jetCv.style.display = 'block'; G.shown = true; }
-      const target = tl >= DUR ? NS : Math.min(NS, Math.floor(tl / DT) + 1);
-      if (target < G.drawn) reset();
-      while (G.drawn < target) dab(G.drawn++);
-      if (tl >= DUR && !G.complete) G.complete = true;
-      // al terminar: el logo exacto se asienta sobre la pintura en 0.3 s (sin saltos)
-      const settle = ss(DUR, DUR + SETTLE, tl);
-      gfPaint.style.display = tl >= DUR + SETTLE ? 'none' : 'block';
-      if (G.clipStr !== 'none') { logo.style.clipPath = 'none'; G.clipStr = 'none'; }
-      logo.style.opacity = settle;
-
-      // ---- lata ----
-      const st = canState(Math.min(tl, DUR));
-      const ex = ss(DUR, DUR + EXIT, tl);                                 // salida al terminar
-      const enter = ss(0, 0.14, tl);
-      const lift = 1 - st.spr;                                            // sin rociar: se separa de la pared
-      const lagx = Math.max(-22, Math.min(22, -st.vx * 0.03)), lagy = Math.max(-22, Math.min(22, -st.vy * 0.03));
-      // INWARD (corner): la lata pinta desde adentro (abajo-izquierda, espejada) para no salirse de pantalla
-      const ox = INWARD ? -(98 + 14 * lift + 60 * ex) + lagx : 98 + 14 * lift + lagx + 60 * ex;   // boquilla respecto al punto
-      const oy = INWARD ? 40 + 10 * lift + lagy + 50 * ex : -58 - 10 * lift + lagy - 80 * ex;
-      const th0 = Math.atan2(oy, ox), ax = Math.sin(th0), ay = -Math.cos(th0);   // eje de la lata
-      const nx = st.x + ox + st.sh * 9 * ax, ny = st.y + oy + st.sh * 9 * ay;
-      const th = (INWARD ? Math.atan2(st.y - ny, st.x - nx) : Math.atan2(-(st.y - ny), -(st.x - nx))) * 180 / Math.PI + st.sh * 5;   // el chorro apunta al punto
-      const hand = Math.sin(tl * 13.7) * 0.6 + Math.sin(tl * 29 + 1.3) * 0.35;
-      can.style.opacity = (enter * (1 - ex)).toFixed(3);
-      can.style.transform = `translate(${nx * U - NZX * CS * U}px, ${ny * U - NZY * CS * U + hand}px) rotate(${th.toFixed(2)}deg) scale(${((INWARD ? -1 : 1) * (1 + 0.06 * lift)).toFixed(3)}, ${(1 + 0.06 * lift).toFixed(3)})`;
-      act.setAttribute('transform', `translate(0 ${(1.6 * st.spr).toFixed(2)})`);   // el boton se presiona al rociar
-
-      // ---- chorro de spray (en el aire, de la boquilla al punto; no deja nada fuera del logo) ----
-      jctx.clearRect(0, 0, jetCv.width, jetCv.height);
-      const amt = st.spr * enter * (1 - ex);
-      if (amt > 0.02) {
-        const X = v => (v + PAD) * K, Y = v => (v + PAD) * K;
-        const dx = st.x - nx, dy = st.y - ny, L = Math.hypot(dx, dy) || 1, px = -dy / L, py = dx / L;
-        const wEnd = st.r * 0.75 + 6;
-        // neblina del cono
-        const g = jctx.createLinearGradient(X(nx), Y(ny), X(st.x), Y(st.y));
-        g.addColorStop(0, `rgba(255,255,255,${0.8 * amt})`); g.addColorStop(0.3, `rgba(255,255,255,${0.34 * amt})`); g.addColorStop(1, `rgba(255,255,255,${0.1 * amt})`);
-        jctx.fillStyle = g; jctx.beginPath();
-        jctx.moveTo(X(nx + px * 1.2), Y(ny + py * 1.2));
-        jctx.quadraticCurveTo(X(nx + dx * 0.6 + px * wEnd * 0.75), Y(ny + dy * 0.6 + py * wEnd * 0.75), X(st.x + px * wEnd), Y(st.y + py * wEnd));
-        jctx.lineTo(X(st.x - px * wEnd), Y(st.y - py * wEnd));
-        jctx.quadraticCurveTo(X(nx + dx * 0.6 - px * wEnd * 0.75), Y(ny + dy * 0.6 - py * wEnd * 0.75), X(nx - px * 1.2), Y(ny - py * 1.2));
-        jctx.closePath(); jctx.fill();
-        // neblina en el punto de impacto
-        const ig = jctx.createRadialGradient(X(st.x), Y(st.y), 0, X(st.x), Y(st.y), wEnd * 1.25 * K);
-        ig.addColorStop(0, `rgba(255,255,255,${0.32 * amt})`); ig.addColorStop(1, 'rgba(255,255,255,0)');
-        jctx.fillStyle = ig; jctx.beginPath(); jctx.arc(X(st.x), Y(st.y), wEnd * 1.25 * K, 0, 6.2832); jctx.fill();
-        // gotitas atomizadas
-        jctx.fillStyle = '#fff';
-        JET.forEach(p => {
-          const ph = (tl * p.rate + p.o) % 1, e = 1 - Math.pow(1 - ph, 1.6);
-          const spread = wEnd * p.d * e * (p.w < 0 ? -1 : 1);
-          const qx = nx + dx * e + px * spread, qy = ny + dy * e + py * spread;
-          jctx.globalAlpha = Math.pow(Math.sin(Math.PI * ph), 0.8) * 0.75 * amt;
-          jctx.beginPath(); jctx.arc(X(qx), Y(qy), p.sz * K * (0.6 + 0.6 * e), 0, 6.2832); jctx.fill();
-        });
-        jctx.globalAlpha = 1;
-      }
-      return tl >= DUR + SETTLE ? 'done' : 'paint';
-    }
-    return { render, END: START + DUR + EXIT, TL, canState };
-  }
-  const START = 0.15, DUR = 4.0, SHAKE = 0.3, END = START + DUR + 0.35;
-  const logo = document.getElementById('gkLogo'), wrap = document.getElementById('gkLogoWrap');
-  // la animación se arma con el ancho REAL del logo (en celular es más chico que en PC)
-  let gf = null, gfW = 0, lastT = 0;
-  function build() {
-    gfW = wrap.getBoundingClientRect().width;
-    [...wrap.children].forEach(c => { if (c !== logo) c.remove(); });
-    gf = KiwiGraffiti({ wrap, logo, width: gfW, start: START, dur: DUR, shake: SHAKE });
-  }
-  build();
-  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => {
-    if (Math.abs(wrap.getBoundingClientRect().width - gfW) < 0.5) return;
-    build(); gf.render(playing ? lastT : END + 1);
-  }, 120); });
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { gf.render(END + 1); return; }
-  let t0 = null, playing = false;
-  function loop(now) {
-    if (t0 === null) t0 = now;
-    const e = (now - t0) / 1000;
-    lastT = Math.min(e, END + 0.05); gf.render(lastT);
-    if (e < END + 0.05) requestAnimationFrame(loop); else playing = false;
-  }
-  const brand = document.getElementById('brand');
-  function play() { if (playing) return; playing = true; t0 = null; gf.render(0); requestAnimationFrame(loop); }
-  play();
-  brand.addEventListener('mouseenter', play);
+  document.getElementById("openQr").addEventListener("click", open);
+  m.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", close));
+  addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden) close(); });
+  document.getElementById("dlQr").addEventListener("click", () => {
+    const c = box.querySelector("canvas"); if (!c) return;
+    const pad = 48, o = document.createElement("canvas"); o.width = o.height = c.width + pad * 2;   // margen blanco para que se escanee bien impreso
+    const g = o.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, o.width, o.height); g.drawImage(c, pad, pad);
+    const a = document.createElement("a"); a.href = o.toDataURL("image/png"); a.download = "QR-gK1wi-Developers-Contacto.png"; a.click();
+  });
 })();
 </script>
+<script src="assets/kiwi-logo.js"></script>
 </body>
 </html>

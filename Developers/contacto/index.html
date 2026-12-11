@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contacto | gK1wi Developers</title>
+<meta name="description" content="Escríbele a gK1wi Developers. Cuéntanos qué necesitas y te contactamos.">
+<meta name="theme-color" content="#070707">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kiwi-logo.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="contact">
+<div class="grain" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="../" class="brand" id="brand" aria-label="gK1wi Developers"><span class="brand-logo" id="gkLogoWrap"><span id="gkLogo" class="logoShape"></span></span><span class="bt">Developers</span></a>
+    <div class="tools">
+      <button class="pill ghost" id="lang" type="button" aria-label="Switch to English">EN</button>
+      <a class="pill ghost" href="../" data-i18n="nav.site">Ver sitio</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="c-card">
+      <p class="eyebrow up" style="--d:.1s" data-i18n="c.k">Contacto</p>
+      <h1><span class="ln"><span style="--d:.2s" data-i18n="c.h">Hablemos de tu <em>proyecto.</em></span></span></h1>
+      <p class="lead up" style="--d:.4s" data-i18n="c.p">Déjanos tus datos y te contactamos. Toma menos de un minuto.</p>
+
+      <form class="form up" style="--d:.55s" id="form" novalidate>
+        <div class="field">
+          <label for="nombre" data-i18n="f.name">Tu nombre</label>
+          <input class="input" id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" data-i18n-ph="f.nameph" placeholder="Nombre y apellido">
+        </div>
+        <fieldset class="field">
+          <legend data-i18n="f.need">¿Qué necesitas?</legend>
+          <div class="opts" id="opts">
+            <button type="button" class="opt" aria-pressed="false" data-i18n="o1">Un sistema para mi negocio</button>
+            <button type="button" class="opt" aria-pressed="false" data-i18n="o2">Una aplicación</button>
+            <button type="button" class="opt" aria-pressed="false" data-i18n="o3">Una página web</button>
+            <button type="button" class="opt" aria-pressed="false" data-i18n="o4">Otra cosa</button>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="msg" data-i18n="f.msg">Cuéntanos un poco <span class="mute">(opcional)</span></label>
+          <textarea class="input" id="msg" name="msg" maxlength="800" data-i18n-ph="f.msgph" placeholder="Ej. Tengo una tienda y quiero controlar mis ventas."></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn solid block" type="submit" id="sendWa">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4.1A8 8 0 1 1 20 12z"/></svg>
+            <span data-i18n="f.wa">Enviar por WhatsApp</span>
+          </button>
+          <button class="btn block" type="button" id="sendMail">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+            <span data-i18n="f.mail">Enviar por correo</span>
+          </button>
+          <p class="hint" id="hint" role="status"></p>
+        </div>
+      </form>
+
+      <div class="alt rv">
+        <p data-i18n="c.alt">¿Quieres conocernos primero?</p>
+        <a class="link" href="../"><span data-i18n="c.go">Conocer gK1wi Developers</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> gK1wi Developers</span>
+    <span><a href="../privacy/" data-i18n="foot.priv">Privacidad y legal</a></span>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script>
+GK.i18n({
+  es: {
+    title: "Contacto | gK1wi Developers",
+    "nav.site": "Ver sitio", "c.k": "Contacto",
+    "c.h": "Hablemos de tu <em>proyecto.</em>",
+    "c.p": "Déjanos tus datos y te contactamos. Toma menos de un minuto.",
+    "f.name": "Tu nombre", "f.nameph": "Nombre y apellido",
+    "f.need": "¿Qué necesitas?",
+    o1: "Un sistema para mi negocio", o2: "Una aplicación", o3: "Una página web", o4: "Otra cosa",
+    "f.msg": "Cuéntanos un poco <span class=\"mute\">(opcional)</span>",
+    "f.msgph": "Ej. Tengo una tienda y quiero controlar mis ventas.",
+    "f.wa": "Enviar por WhatsApp", "f.mail": "Enviar por correo",
+    "c.alt": "¿Quieres conocernos primero?", "c.go": "Conocer gK1wi Developers",
+    "foot.priv": "Privacidad y legal",
+    errName: "Escribe tu nombre para continuar.", errNeed: "Elige qué necesitas.",
+    subject: "Nuevo proyecto",
+    msg: (n, need, m) => `Hola, soy ${n}. Me interesa: ${need}.` + (m ? `\n\n${m}` : "") + `\n\n(Enviado desde developers.gk1wi.com)`
+  },
+  en: {
+    title: "Contact | gK1wi Developers",
+    "nav.site": "Visit site", "c.k": "Contact",
+    "c.h": "Let's talk about your <em>project.</em>",
+    "c.p": "Leave your details and we'll reach out. It takes less than a minute.",
+    "f.name": "Your name", "f.nameph": "First and last name",
+    "f.need": "What do you need?",
+    o1: "A system for my business", o2: "An app", o3: "A website", o4: "Something else",
+    "f.msg": "Tell us a little <span class=\"mute\">(optional)</span>",
+    "f.msgph": "E.g. I have a store and want to keep track of my sales.",
+    "f.wa": "Send via WhatsApp", "f.mail": "Send via email",
+    "c.alt": "Want to know us first?", "c.go": "Discover gK1wi Developers",
+    "foot.priv": "Privacy & legal",
+    errName: "Please enter your name.", errNeed: "Choose what you need.",
+    subject: "New project",
+    msg: (n, need, m) => `Hi, I'm ${n}. I'm interested in: ${need}.` + (m ? `\n\n${m}` : "") + `\n\n(Sent from developers.gk1wi.com)`
+  }
+});
+
+(() => {
+  const $ = id => document.getElementById(id), opts = $("opts"), hint = $("hint");
+  opts.addEventListener("click", e => {
+    const b = e.target.closest(".opt"); if (!b) return;
+    opts.querySelectorAll(".opt").forEach(o => o.setAttribute("aria-pressed", o === b));
+    hint.textContent = "";
+  });
+  $("nombre").addEventListener("input", () => hint.textContent = "");
+  function build() {
+    const n = $("nombre").value.trim(), sel = opts.querySelector("[aria-pressed=true]");
+    if (!n) { hint.textContent = GK.t("errName"); $("nombre").focus(); return null; }
+    if (!sel) { hint.textContent = GK.t("errNeed"); return null; }
+    return GK.t("msg")(n, sel.textContent.trim().toLowerCase(), $("msg").value.trim());
+  }
+  $("form").addEventListener("submit", e => {
+    e.preventDefault(); const m = build(); if (!m) return;
+    window.open("https://wa.me/" + GK.CONFIG.whatsapp + "?text=" + encodeURIComponent(m), "_blank", "noopener");
+  });
+  $("sendMail").addEventListener("click", () => {
+    const m = build(); if (!m) return;
+    location.href = "mailto:" + GK.CONFIG.correo + "?subject=" + encodeURIComponent(GK.t("subject") + " — " + $("nombre").value.trim()) + "&body=" + encodeURIComponent(m);
+  });
+})();
+</script>
+<script src="../assets/kiwi-logo.js"></script>
+</body>
+</html>
