@@ -37,6 +37,19 @@ window.GK = (() => {
     const b = $("lang"); if (b) b.addEventListener("click", () => apply(lang === "es" ? "en" : "es", true));
   }
 
+  /* tema blanco / negro (se recuerda entre visitas) */
+  const th = $("theme");
+  function setTheme(t) {
+    document.documentElement.dataset.theme = t;
+    const m = document.querySelector("meta[name=theme-color]"); if (m) m.content = t === "light" ? "#f5f5f3" : "#070707";
+    if (th) th.setAttribute("aria-label", (lang === "en" ? (t === "light" ? "Switch to dark mode" : "Switch to light mode") : (t === "light" ? "Cambiar a modo oscuro" : "Cambiar a modo claro")));
+  }
+  if (th) th.addEventListener("click", () => {
+    const t = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    setTheme(t); try { localStorage.setItem("gk-theme", t); } catch (e) {}
+  });
+  document.addEventListener("gk:lang", () => setTheme(document.documentElement.dataset.theme || "dark"));
+
   /* encabezado con fondo al hacer scroll */
   const hdr = $("hdr");
   if (hdr) { const f = () => hdr.classList.toggle("scrolled", scrollY > 8); addEventListener("scroll", f, { passive: true }); f(); }

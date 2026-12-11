@@ -1,19 +1,89 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>gK1wi Developers | Desarrollo de software a la medida</title>
-<meta name="description" content="gK1wi Developers diseña y construye software a la medida: sistemas para negocios, aplicaciones y plataformas web seguras y confiables.">
+<title>gK1wi Developers | Desarrollo de software a la medida en México</title>
+<meta name="description" content="gK1wi Developers diseña y construye software a la medida: sistemas de punto de venta, aplicaciones de escritorio y móviles, páginas web y plataformas en la nube. Seguro, confiable y con trato directo.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="gK1wi Developers">
 <meta name="theme-color" content="#070707">
-<meta property="og:title" content="gK1wi Developers">
-<meta property="og:description" content="Software a la medida, hecho para durar.">
+<script>try{var t=localStorage.getItem("gk-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;document.querySelector("meta[name=theme-color]").content=t==="light"?"#f5f5f3":"#070707"}}catch(e){}</script>
+<link rel="canonical" href="https://developers.gk1wi.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gK1wi Developers">
+<meta property="og:locale" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://developers.gk1wi.com/">
+<meta property="og:title" content="gK1wi Developers | Software a la medida">
+<meta property="og:description" content="Sistemas, aplicaciones y plataformas para negocios que quieren crecer con tecnología confiable.">
+<meta property="og:image" content="https://developers.gk1wi.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="gK1wi Developers — Software a la medida">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="gK1wi Developers | Software a la medida">
+<meta name="twitter:description" content="Sistemas, aplicaciones y plataformas para negocios que quieren crecer con tecnología confiable.">
+<meta name="twitter:image" content="https://developers.gk1wi.com/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://developers.gk1wi.com/#empresa",
+      "name": "gK1wi Developers",
+      "alternateName": "gK1wi",
+      "url": "https://developers.gk1wi.com/",
+      "logo": "https://developers.gk1wi.com/apple-touch-icon.png",
+      "image": "https://developers.gk1wi.com/og-image.png",
+      "description": "Estudio de desarrollo de software a la medida: sistemas para negocios y punto de venta, aplicaciones de escritorio y móviles, páginas web y plataformas en la nube.",
+      "email": "developers@gk1wi.com",
+      "founder": { "@type": "Person", "name": "Irving Pardo Canales" },
+      "address": { "@type": "PostalAddress", "addressCountry": "MX" },
+      "areaServed": "Worldwide",
+      "knowsLanguage": ["es", "en"],
+      "sameAs": [
+        "https://www.instagram.com/gk1wi",
+        "https://www.youtube.com/@gk1wi",
+        "https://www.threads.net/@gk1wi",
+        "https://gk1wi.com/"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "developers@gk1wi.com",
+        "url": "https://developers.gk1wi.com/contacto/",
+        "availableLanguage": ["Spanish", "English"]
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistemas para negocios y punto de venta" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aplicaciones de escritorio y móviles" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Páginas web y plataformas en la nube" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Software a la medida, automatización e IA" } }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://developers.gk1wi.com/#sitio",
+      "url": "https://developers.gk1wi.com/",
+      "name": "gK1wi Developers",
+      "inLanguage": "es-MX",
+      "publisher": { "@id": "https://developers.gk1wi.com/#empresa" }
+    }
+  ]
+}
+</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/kiwi-logo.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -26,6 +96,7 @@
     <a href="./" class="brand" id="brand" aria-label="gK1wi Developers"><span class="brand-logo" id="gkLogoWrap"><span id="gkLogo" class="logoShape"></span></span><span class="bt">Developers</span></a>
     <div class="tools">
       <button class="pill ghost" id="lang" type="button" aria-label="Switch to English">EN</button>
+      <button class="pill ghost theme" id="theme" type="button" aria-label="Cambiar a modo claro"><i></i></button>
       <a class="pill solid" href="contacto/" data-i18n="nav.contact">Contacto</a>
     </div>
   </div>
@@ -37,8 +108,7 @@
     <div class="wrap">
       <p class="eyebrow up" style="--d:.1s" data-i18n="hero.eyebrow">Estudio de desarrollo de software</p>
       <h1>
-        <span class="ln"><span style="--d:.2s" data-i18n="hero.l1">Software a la medida,</span></span>
-        <span class="ln"><span style="--d:.32s"><em data-i18n="hero.l2">hecho para durar.</em></span></span>
+        <span class="ln"><span style="--d:.2s" data-i18n="hero.h">Software <em>a la medida</em></span></span>
       </h1>
       <p class="lead up" style="--d:.55s" data-i18n="hero.lead">Diseñamos y construimos sistemas, aplicaciones y plataformas para negocios que quieren crecer con tecnología confiable.</p>
       <div class="cta up" style="--d:.7s">
@@ -135,10 +205,10 @@
 /* ============ TEXTOS (español / inglés) ============ */
 GK.i18n({
   es: {
-    title: "gK1wi Developers | Desarrollo de software a la medida",
+    title: "gK1wi Developers | Desarrollo de software a la medida en México",
     "nav.contact": "Contacto",
     "hero.eyebrow": "Estudio de desarrollo de software",
-    "hero.l1": "Software a la medida,", "hero.l2": "hecho para durar.",
+    "hero.h": "Software <em>a la medida</em>",
     "hero.lead": "Diseñamos y construimos sistemas, aplicaciones y plataformas para negocios que quieren crecer con tecnología confiable.",
     "hero.cta": "Iniciar un proyecto", "hero.cta2": "Ver servicios",
     "trust.1": "Seguridad de nivel empresarial", "trust.2": "Trato directo", "trust.3": "Hecho en México, para el mundo",
@@ -160,7 +230,7 @@ GK.i18n({
     title: "gK1wi Developers | Custom software development",
     "nav.contact": "Contact",
     "hero.eyebrow": "Software development studio",
-    "hero.l1": "Custom software,", "hero.l2": "built to last.",
+    "hero.h": "Custom <em>Software</em>",
     "hero.lead": "We design and build systems, apps and platforms for businesses that want to grow with technology they can trust.",
     "hero.cta": "Start a project", "hero.cta2": "Our services",
     "trust.1": "Enterprise-grade security", "trust.2": "Direct communication", "trust.3": "Made in Mexico, for the world",
