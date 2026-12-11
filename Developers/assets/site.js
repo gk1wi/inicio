@@ -2,7 +2,7 @@
 window.GK = (() => {
   /* ============ EDITA AQUÍ TUS DATOS ============ */
   const CONFIG = {
-    version:  "4.0.0",                         // versión del sitio (se muestra en el pie de página)
+    version:  "4.0.1",                         // versión del sitio (se muestra en el pie de página)
     empresa:  "gK1wi Developers",
     nombre:   "Irving Pardo Canales",
     whatsapp: "14804658632",                    // solo números, con lada
