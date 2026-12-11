@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/kiwi-logo.css?v=4.0.1">
-<link rel="stylesheet" href="../assets/site.css?v=4.0.1">
+<link rel="stylesheet" href="../assets/kiwi-logo.css?v=4.1.2">
+<link rel="stylesheet" href="../assets/site.css?v=4.1.2">
 </head>
 <body class="contact">
 <div class="grain" aria-hidden="true"></div>
@@ -47,12 +47,20 @@
     <div class="c-card">
       <p class="eyebrow up" style="--d:.1s" data-i18n="c.k">Contacto</p>
       <h1><span class="ln"><span style="--d:.2s" data-i18n="c.h">Hablemos de tu <em>proyecto.</em></span></span></h1>
-      <p class="lead up" style="--d:.4s" data-i18n="c.p">Déjanos tus datos y te contactamos. Toma menos de un minuto.</p>
+      <p class="lead up" style="--d:.4s" data-i18n="c.p">Déjanos tus datos y te contactamos personalmente. Toma menos de un minuto.</p>
 
       <form class="form up" style="--d:.55s" id="form" novalidate>
         <div class="field">
           <label for="nombre" data-i18n="f.name">Tu nombre</label>
-          <input class="input" id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" data-i18n-ph="f.nameph" placeholder="Nombre y apellido">
+          <input class="input" id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required data-i18n-ph="f.nameph" placeholder="Nombre y apellido">
+        </div>
+        <div class="field">
+          <label for="telefono" data-i18n="f.tel">Tu WhatsApp</label>
+          <input class="input" id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required data-i18n-ph="f.telph" placeholder="Ej. 771 123 4567">
+        </div>
+        <div class="field">
+          <label for="correo" data-i18n="f.mail2">Tu correo <span class="mute">(opcional)</span></label>
+          <input class="input" id="correo" name="correo" type="email" inputmode="email" autocomplete="email" maxlength="120" data-i18n-ph="f.mailph" placeholder="tucorreo@ejemplo.com">
         </div>
         <fieldset class="field">
           <legend data-i18n="f.need">¿Qué necesitas?</legend>
@@ -65,20 +73,28 @@
         </fieldset>
         <div class="field">
           <label for="msg" data-i18n="f.msg">Cuéntanos un poco <span class="mute">(opcional)</span></label>
-          <textarea class="input" id="msg" name="msg" maxlength="800" data-i18n-ph="f.msgph" placeholder="Ej. Tengo una tienda y quiero controlar mis ventas."></textarea>
+          <textarea class="input" id="msg" name="msg" maxlength="1500" data-i18n-ph="f.msgph" placeholder="Ej. Tengo una tienda y quiero controlar mis ventas."></textarea>
         </div>
+        <div class="hp" aria-hidden="true"><label>Web <input type="text" name="web" id="web" tabindex="-1" autocomplete="off"></label></div>
         <div class="actions">
-          <button class="btn solid block" type="submit" id="sendWa">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4.1A8 8 0 1 1 20 12z"/></svg>
-            <span data-i18n="f.wa">Enviar por WhatsApp</span>
+          <button class="btn solid block" type="submit" id="send">
+            <span class="spin" aria-hidden="true"></span>
+            <span data-i18n="f.send">Enviar solicitud</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <button class="btn block" type="button" id="sendMail">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
-            <span data-i18n="f.mail">Enviar por correo</span>
-          </button>
-          <p class="hint" id="hint" role="status"></p>
+          <p class="hint" id="hint" role="status" aria-live="polite"></p>
+          <p class="or"><span data-i18n="f.or">¿Prefieres escribirnos ahora?</span> <a href="#" id="waLink" target="_blank" rel="noopener" data-i18n="f.wa">Abrir WhatsApp</a></p>
         </div>
       </form>
+
+      <div class="done" id="done" hidden tabindex="-1">
+        <svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+        <h2 id="doneTitle">¡Listo!</h2>
+        <p class="lead" id="doneText"></p>
+        <div class="cta">
+          <a class="btn solid" href="../"><span data-i18n="d.home">Conocer gK1wi Developers</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
 
       <div class="alt rv">
         <p data-i18n="c.alt">¿Quieres conocernos primero?</p>
@@ -90,25 +106,32 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> gK1wi Developers · <span class="ver" id="ver">v4.0.1</span></span>
+    <span>© <span id="yr"></span> gK1wi Developers · <span class="ver" id="ver">v4.1.2</span></span>
     <span><a href="../privacy/" data-i18n="foot.priv">Privacidad y legal</a></span>
   </div>
 </footer>
 
-<script src="../assets/site.js?v=4.0.1"></script>
+<script src="../assets/site.js?v=4.1.2"></script>
 <script>
 GK.i18n({
   es: {
     title: "Contacto | gK1wi Developers",
     "nav.site": "Ver sitio", "c.k": "Contacto",
     "c.h": "Hablemos de tu <em>proyecto.</em>",
-    "c.p": "Déjanos tus datos y te contactamos. Toma menos de un minuto.",
+    "c.p": "Déjanos tus datos y te contactamos personalmente. Toma menos de un minuto.",
     "f.name": "Tu nombre", "f.nameph": "Nombre y apellido",
     "f.need": "¿Qué necesitas?",
     o1: "Un sistema para mi negocio", o2: "Una aplicación", o3: "Una página web", o4: "Otra cosa",
     "f.msg": "Cuéntanos un poco <span class=\"mute\">(opcional)</span>",
     "f.msgph": "Ej. Tengo una tienda y quiero controlar mis ventas.",
-    "f.wa": "Enviar por WhatsApp", "f.mail": "Enviar por correo",
+    "f.tel": "Tu WhatsApp", "f.telph": "Ej. 771 123 4567",
+    "f.mail2": "Tu correo <span class=\"mute\">(opcional)</span>", "f.mailph": "tucorreo@ejemplo.com",
+    "f.send": "Enviar solicitud", "f.or": "¿Prefieres escribirnos ahora?", "f.wa": "Abrir WhatsApp",
+    "d.home": "Conocer gK1wi Developers",
+    sending: "Enviando…", errTel: "Escribe un WhatsApp o teléfono válido.", errMail: "Revisa tu correo.",
+    errSend: "No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp.",
+    doneT: n => `¡Listo, ${n}!`,
+    doneP: () => "Recibimos tu solicitud. Te contactaremos muy pronto por WhatsApp.",
     "c.alt": "¿Quieres conocernos primero?", "c.go": "Conocer gK1wi Developers",
     "foot.priv": "Privacidad y legal",
     errName: "Escribe tu nombre para continuar.", errNeed: "Elige qué necesitas.",
@@ -119,13 +142,20 @@ GK.i18n({
     title: "Contact | gK1wi Developers",
     "nav.site": "Visit site", "c.k": "Contact",
     "c.h": "Let's talk about your <em>project.</em>",
-    "c.p": "Leave your details and we'll reach out. It takes less than a minute.",
+    "c.p": "Leave your details and we'll reach out personally. It takes less than a minute.",
     "f.name": "Your name", "f.nameph": "First and last name",
     "f.need": "What do you need?",
     o1: "A system for my business", o2: "An app", o3: "A website", o4: "Something else",
     "f.msg": "Tell us a little <span class=\"mute\">(optional)</span>",
     "f.msgph": "E.g. I have a store and want to keep track of my sales.",
-    "f.wa": "Send via WhatsApp", "f.mail": "Send via email",
+    "f.tel": "Your WhatsApp", "f.telph": "E.g. +1 480 123 4567",
+    "f.mail2": "Your email <span class=\"mute\">(optional)</span>", "f.mailph": "you@example.com",
+    "f.send": "Send request", "f.or": "Rather talk now?", "f.wa": "Open WhatsApp",
+    "d.home": "Discover gK1wi Developers",
+    sending: "Sending…", errTel: "Please enter a valid WhatsApp or phone number.", errMail: "Please check your email.",
+    errSend: "We couldn't send your request. Please try again or message us on WhatsApp.",
+    doneT: n => `All set, ${n}!`,
+    doneP: () => "We received your request. We'll reach out very soon on WhatsApp.",
     "c.alt": "Want to know us first?", "c.go": "Discover gK1wi Developers",
     "foot.priv": "Privacy & legal",
     errName: "Please enter your name.", errNeed: "Choose what you need.",
@@ -135,29 +165,58 @@ GK.i18n({
 });
 
 (() => {
-  const $ = id => document.getElementById(id), opts = $("opts"), hint = $("hint");
+  const $ = id => document.getElementById(id), opts = $("opts"), hint = $("hint"), form = $("form"), send = $("send");
+  const t0 = Date.now();
+  const err = (k, el) => { hint.textContent = GK.t(k); if (el) el.focus(); };
   opts.addEventListener("click", e => {
     const b = e.target.closest(".opt"); if (!b) return;
     opts.querySelectorAll(".opt").forEach(o => o.setAttribute("aria-pressed", o === b));
     hint.textContent = "";
   });
-  $("nombre").addEventListener("input", () => hint.textContent = "");
-  function build() {
-    const n = $("nombre").value.trim(), sel = opts.querySelector("[aria-pressed=true]");
-    if (!n) { hint.textContent = GK.t("errName"); $("nombre").focus(); return null; }
-    if (!sel) { hint.textContent = GK.t("errNeed"); return null; }
-    return GK.t("msg")(n, sel.textContent.trim().toLowerCase(), $("msg").value.trim());
-  }
-  $("form").addEventListener("submit", e => {
-    e.preventDefault(); const m = build(); if (!m) return;
-    window.open("https://wa.me/" + GK.CONFIG.whatsapp + "?text=" + encodeURIComponent(m), "_blank", "noopener");
+  form.addEventListener("input", () => hint.textContent = "");
+
+  const datos = () => ({
+    nombre: $("nombre").value.trim(), telefono: $("telefono").value.trim(), correo: $("correo").value.trim(),
+    necesidad: (opts.querySelector("[aria-pressed=true]") || {}).textContent?.trim() || "", mensaje: $("msg").value.trim()
   });
-  $("sendMail").addEventListener("click", () => {
-    const m = build(); if (!m) return;
-    location.href = "mailto:" + GK.CONFIG.correo + "?subject=" + encodeURIComponent(GK.t("subject") + " — " + $("nombre").value.trim()) + "&body=" + encodeURIComponent(m);
+  function validar(d) {
+    if (d.nombre.length < 2) return err("errName", $("nombre")), false;
+    const dig = d.telefono.replace(/\D/g, "");
+    if (dig.length < 8 || dig.length > 15) return err("errTel", $("telefono")), false;
+    if (d.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.correo)) return err("errMail", $("correo")), false;
+    if (!d.necesidad) return err("errNeed"), false;
+    return true;
+  }
+  /* WhatsApp directo (opción secundaria y respaldo si falla el envío) */
+  function waUrl() {
+    const d = datos();
+    const m = d.nombre && d.necesidad ? GK.t("msg")(d.nombre, d.necesidad.toLowerCase(), d.mensaje) : (GK.lang === "en" ? "Hi! I'd like information about your services." : "¡Hola! Me gustaría información sobre sus servicios.");
+    return "https://wa.me/" + GK.CONFIG.whatsapp + "?text=" + encodeURIComponent(m);
+  }
+  $("waLink").addEventListener("click", e => { e.currentTarget.href = waUrl(); });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const d = datos(); if (!validar(d)) return;
+    send.classList.add("busy"); send.disabled = true; hint.textContent = "";
+    try {
+      const r = await fetch(GK.CONFIG.apiContacto, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...d, lang: GK.lang, web: $("web").value, t: t0 })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || r.status);
+      $("doneTitle").textContent = GK.t("doneT")(d.nombre.split(" ")[0]);
+      $("doneText").textContent = GK.t("doneP")(!!d.correo);
+      form.hidden = true; document.querySelectorAll(".c-card > h1, .c-card > .lead, .c-card > .alt").forEach(el => el.hidden = true);
+      $("done").hidden = false; requestAnimationFrame(() => $("done").classList.add("in"));
+      $("done").focus({ preventScroll: true }); scrollTo({ top: 0, behavior: "smooth" });
+    } catch (x) {
+      err("errSend");
+    } finally { send.classList.remove("busy"); send.disabled = false; }
   });
 })();
 </script>
-<script src="../assets/kiwi-logo.js?v=4.0.1"></script>
+<script src="../assets/kiwi-logo.js?v=4.1.2"></script>
 </body>
 </html>
